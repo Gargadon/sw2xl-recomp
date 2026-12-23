@@ -4,4 +4,4 @@
 
 #include "samurai_warriors_2_app.h"
 
-REX_DEFINE_APP(samurai_warriors_2, SamuraiWarriors2App::Create)
+REX_TITLE_APP(SamuraiWarriors2App)

@@ -1,10 +1,17 @@
 #pragma once
 
-namespace rex::system {
-class KernelState;
+#include <filesystem>
+#include <string>
+
+namespace rex::kernel {
+class TitleRuntime;
 }
 
-// Installs every STFS package below --sw2_dlc_root. Does nothing when the
-// option is omitted.
-bool sw2_install_requested_dlc(rex::system::KernelState* kernel_state,
-                               bool show_message = true);
+struct Sw2DlcReport {
+  bool success = false;
+  std::string message;
+};
+
+// Installs every STFS package below root into the content folder of the loaded
+// title. Packages that are already installed are left as they are.
+Sw2DlcReport sw2_install_dlc(rex::kernel::TitleRuntime& title, const std::filesystem::path& root);

@@ -1,6 +1,8 @@
 #include <rex/ppc/context.h>
-#include <rex/logging.h>
+#include <rex/kernel/title_runtime.h>
+#include <rex/logging/log_category.h>
 #include <array>
+#include <cstddef>
 #include <cstdlib>
 #include <cstdio>
 #include <functional>
@@ -12,8 +14,6 @@
 #include <Windows.h>
 #else
 #include <execinfo.h>
-#include <sys/uio.h>
-#include <unistd.h>
 #endif
 
 namespace {
@@ -43,29 +43,16 @@ bool DiagnosticsEnabled() {
 }
 
 void Snapshot(FILE* file, const char* label, uint32_t guest) {
-  // This build's arena base is confirmed by the runtime logs and crash dump.
-  // ReadProcessMemory safely reports unavailable pages rather than faulting.
-  std::array<unsigned char, 128> bytes{};
-  size_t read = 0;
-  const auto host = reinterpret_cast<const void*>(0x100000000ULL + guest);
+  // Checked access reports unavailable pages rather than faulting.
+  std::array<std::byte, 128> bytes{};
   std::fprintf(file, "%s guest=%08X\n", label, guest);
-#ifdef _WIN32
-  if (!ReadProcessMemory(GetCurrentProcess(), host, bytes.data(), bytes.size(), &read)) {
-    std::fprintf(file, "unreadable error=%lu\n", GetLastError());
-    return;
-  }
-#else
-  iovec local{bytes.data(), bytes.size()};
-  iovec remote{const_cast<void*>(host), bytes.size()};
-  const ssize_t result = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
-  if (result < 0) {
+  auto* memory = REX_GUEST_MEMORY();
+  if (!memory || !memory->CopyFrom(guest, bytes)) {
     std::fprintf(file, "unreadable\n");
     return;
   }
-  read = static_cast<size_t>(result);
-#endif
-  for (size_t i = 0; i < read; ++i) {
-    std::fprintf(file, "%02X%s", bytes[i], (i % 16 == 15) ? "\n" : " ");
+  for (size_t i = 0; i < bytes.size(); ++i) {
+    std::fprintf(file, "%02X%s", std::to_integer<unsigned>(bytes[i]), (i % 16 == 15) ? "\n" : " ");
   }
 }
 

@@ -27,7 +27,7 @@ done
 mkdir -p -- "$(dirname -- "$output")"
 output=$(cd -- "$(dirname -- "$output")" && pwd)/$(basename -- "$output")
 [[ "$output" != / ]] || { echo 'Refusing to use / as the output directory.' >&2; exit 1; }
-required=(samurai_warriors_2 libsamurai_warriors_2_SW2XL_US.so librexruntime.so librexgpu-xenos.so)
+required=(samurai_warriors_2 libsamurai_warriors_2_SW2XL_US.so librexkernel.so librexgpu-xenos-vulkan.so)
 for file in "${required[@]}"; do
     [[ -f "$build_dir/$file" ]] || { echo "Missing $file. Run ./build.sh first." >&2; exit 1; }
 done
@@ -36,7 +36,8 @@ if [[ -e "$output" ]]; then
     rm -rf -- "$output"
 fi
 mkdir -p -- "$output"
-cp -- "${required[@]/#/$build_dir/}" "$output/"
+# The SDK loads its modules at run time, so every staged library belongs in the bundle.
+cp -- "$build_dir/samurai_warriors_2" "$build_dir"/*.so* "$output/"
 
 if ! $skip_game_data; then
     [[ -d "$game_dir" ]] || { echo "Game data was not found at $game_dir." >&2; exit 1; }

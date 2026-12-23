@@ -1,6 +1,6 @@
 # sw2xl-recomp - Samurai Warriors 2: Xtreme Legends for ReXGlue
 #
-# SDK boilerplate lives in generated/rexglue.cmake.
+# The SDK provides rexglue_project and the rexglue_setup_* functions (0.15.0+).
 
 cmake_minimum_required(VERSION 3.25)
 project(sw2xl_recomp LANGUAGES CXX)
@@ -19,18 +19,30 @@ set(SW2_PGO_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/pgo/sw2.profdata" CACHE FILEPAT
 if(NOT DEFINED REXGLUE_HOST_TARGET)
     set(REXGLUE_HOST_TARGET samurai_warriors_2)
 endif()
-include(generated/rexglue.cmake)
+set(REXSDK_DIR "" CACHE PATH "Path to the rexglue-sdk source tree")
+if(REXSDK_DIR)
+    # The SDK tree is never edited by hand; its fixes live in this script.
+    include("${CMAKE_CURRENT_SOURCE_DIR}/patch-sdk.cmake")
+    add_subdirectory("${REXSDK_DIR}" rexglue-sdk)
+else()
+    find_package(rexglue 0.15.0 REQUIRED CONFIG)
+endif()
+rexglue_project(samurai_warriors_2 OUTPUT_DIR generated/default)
 
 set(sw2_game_root "${CMAKE_CURRENT_SOURCE_DIR}/../Samurai Warriors 2 (USA, Europe)")
 set(sw2_tu_directory "${sw2_game_root}/Samurai Warriors 2 Title Update #3")
 option(SW2_PREPARE_GAME "Prepare Title Update and XL from original packages" ON)
 
+# Console tools. They share the output folder of the game, where
+# sw2_prepare_xl stages the SDK modules that both load at runtime.
+add_executable(sw2_prepare_xl EXCLUDE_FROM_ALL src/prepare_xl.cpp)
+target_link_libraries(sw2_prepare_xl PRIVATE rex::sdk)
+rexglue_configure_target(sw2_prepare_xl)
 add_executable(sw2_install_dlc EXCLUDE_FROM_ALL src/install_dlc_main.cpp src/dlc_installer.cpp)
-target_link_libraries(sw2_install_dlc PRIVATE rex::runtime)
-add_custom_command(TARGET sw2_install_dlc POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:rex::runtime>
-        $<TARGET_FILE_DIR:sw2_install_dlc>
-    VERBATIM)
+target_link_libraries(sw2_install_dlc PRIVATE rex::sdk)
+rexglue_configure_target(sw2_install_dlc NO_COPY)
+# One target stages at a time, so parallel builds never copy the same DLL twice.
+add_dependencies(sw2_install_dlc sw2_prepare_xl)
 
 # Codegen requires the original Xbox module, before the native XL DLL exists.
 if(SW2_PREPARE_GAME)
@@ -40,11 +52,6 @@ else()
     set(sw2_default_dlc_root "${CMAKE_CURRENT_SOURCE_DIR}/../Samurai Warriors 2 XL")
 endif()
 set(SW2_DLC_ROOT "${sw2_default_dlc_root}" CACHE PATH "Local XL STFS packages")
-add_executable(sw2_prepare_xl EXCLUDE_FROM_ALL src/prepare_xl.cpp)
-target_link_libraries(sw2_prepare_xl PRIVATE rex::filesystem rex::core)
-if(WIN32)
-    target_link_libraries(sw2_prepare_xl PRIVATE ws2_32)
-endif()
 add_custom_target(sw2_prepare_xl_module
     COMMAND $<TARGET_FILE:sw2_prepare_xl> "${SW2_DLC_ROOT}"
         "${CMAKE_CURRENT_SOURCE_DIR}/../Samurai Warriors 2 (USA, Europe)/SW2XL_US.dll"
@@ -85,46 +92,6 @@ else()
     endforeach()
 endif()
 
-# Git for Windows can check out the cabextract compatibility symlinks in
-# libmspack as plain text files when symlink support is unavailable.  Use the
-# canonical sources that those links reference, without changing the SDK
-# checkout.  A normal symlink-capable checkout keeps the SDK's default setup.
-if(REXSDK_DIR AND TARGET mspack)
-    set(sw2_mspack_cabextract_dir
-        "${REXSDK_DIR}/thirdparty/libmspack/cabextract/mspack")
-    set(sw2_mspack_canonical_dir
-        "${REXSDK_DIR}/thirdparty/libmspack/libmspack/mspack")
-    set(sw2_mspack_link_stub "${sw2_mspack_cabextract_dir}/lzxd.c")
-
-    if(EXISTS "${sw2_mspack_canonical_dir}/lzxd.c" AND EXISTS "${sw2_mspack_link_stub}")
-        file(READ "${sw2_mspack_link_stub}" sw2_mspack_link_contents LIMIT 256)
-        if(sw2_mspack_link_contents MATCHES
-                "^[ \t\r\n]*\\.\\./\\.\\./libmspack/mspack/lzxd\\.c[ \t\r\n]*$")
-            # The SDK target contains exactly this one source.  Replacing its
-            # source list is necessary because CMake has already created the
-            # target by the time this project can inspect the checkout.
-            set_property(TARGET mspack PROPERTY SOURCES
-                "${sw2_mspack_canonical_dir}/lzxd.c")
-            target_include_directories(mspack BEFORE PUBLIC
-                "$<BUILD_INTERFACE:${sw2_mspack_canonical_dir}>")
-            message(STATUS "Using canonical libmspack sources (SDK symlinks unavailable)")
-        endif()
-    endif()
-endif()
-
-# The source-tree ReXGlue SDK uses SSSE3 byte-shuffle intrinsics in the core,
-# XMA audio, and Xenos graphics targets. Apply the required AMD64 feature from
-# this project, leaving the SDK checkout unmodified. These concrete targets
-# exist only when REXSDK_DIR is used; an installed SDK supplies its own
-# compile settings.
-if(CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64")
-    foreach(sw2_sdk_target IN ITEMS rexcore rexaudio rexgpu-xenos)
-        if(TARGET ${sw2_sdk_target})
-            target_compile_options(${sw2_sdk_target} PRIVATE -mssse3)
-        endif()
-    endforeach()
-endif()
-
 # Sources
 set(SAMURAIWARRIORS2_SOURCES
     src/main.cpp
@@ -140,21 +107,14 @@ else()
     add_executable(samurai_warriors_2 ${SAMURAIWARRIORS2_SOURCES})
 endif()
 
-rexglue_setup_target(samurai_warriors_2 GPU_PLUGINS xenos)
-
-# rex::runtime uses ImGui privately, but the host target also compiles runtime
-# UI sources and includes rex/ui/style.h.  Propagate ImGui's public include
-# directory to that compilation without changing the SDK's CMake files.
-if(TARGET imgui)
-    target_link_libraries(samurai_warriors_2 PRIVATE imgui)
-endif()
+rexglue_setup_target(samurai_warriors_2)
 
 # The installed SDK toolchain leaves CMAKE_CXX_FLAGS_RELEASE empty. Generated
 # guest code is prohibitively slow without compiler optimization, affecting
 # video playback, simulation speed, and how often the game polls input.
 foreach(sw2_target IN ITEMS
         samurai_warriors_2
-        samurai_warriors_2_recomp
+        samurai_warriors_2_recompiled
         samurai_warriors_2_SW2XL_US)
     if(TARGET ${sw2_target})
         target_compile_options(${sw2_target} PRIVATE

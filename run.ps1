@@ -2,35 +2,35 @@ $ErrorActionPreference = 'Stop'
 $sdkRoot = Split-Path -Parent $PSScriptRoot
 $exe = Join-Path $PSScriptRoot 'out\build\win-amd64-release\samurai_warriors_2.exe'
 if (!(Test-Path -LiteralPath $exe)) { throw 'Run build.ps1 first.' }
-$env:PATH = "$sdkRoot\bin;" + $env:PATH
 $launchArgs = @($args)
 $localUserData = Join-Path $PSScriptRoot 'userdata'
 $localCache = Join-Path $PSScriptRoot 'cache'
-# Boolean flags use --no-fullscreen, not the two tokens --fullscreen false.
-if (!($launchArgs | Where-Object { $_ -eq '--fullscreen' -or $_ -like '--fullscreen=*' -or $_ -eq '--no-fullscreen' })) {
-    $launchArgs += '--no-fullscreen'
+# True when the user already gave a setting, by its current or its pre-0.15 name.
+function Test-LaunchOption([string[]]$Names) {
+    foreach ($name in $Names) {
+        if ($launchArgs | Where-Object { $_ -eq "--$name" -or $_ -like "--$name=*" -or $_ -eq "--no-$name" }) { return $true }
+    }
+    return $false
 }
+if (!(Test-LaunchOption 'ui.fullscreen', 'fullscreen')) { $launchArgs += '--no-ui.fullscreen' }
 # ReXGlue's MnK driver is a synthetic Xbox 360 controller. It is merged with
 # the physical XInput pad for player one, so either device can be used.
-if (!($launchArgs | Where-Object { $_ -eq '--mnk_mode' -or $_ -like '--mnk_mode=*' -or $_ -eq '--no-mnk_mode' })) {
-    $launchArgs += '--mnk_mode'
-}
+if (!(Test-LaunchOption 'hid.mnk_mode', 'mnk_mode')) { $launchArgs += '--hid.mnk_mode' }
 # Explicit command-line options take precedence over these play defaults.
-$defaults = [ordered]@{
-    input_backend = 'xinput'
-    log_level = 'warn'
-    render_target_path_d3d12 = 'rtv'
-    user_data_root = $localUserData
-    cache_root = $localCache
-}
-foreach ($option in $defaults.Keys) {
-    if (!($launchArgs | Where-Object { $_ -eq "--$option" -or $_ -like "--$option=*" })) {
-        $launchArgs += @("--$option", $defaults[$option])
-    }
+$defaults = @(
+    @('hid.drivers', 'xinput'),
+    @('log.level', 'warn', 'log_level'),
+    @('gpu.d3d12.render_target_path', 'rtv'),
+    @('app.user_root', $localUserData, 'user_data_root'),
+    @('app.cache_root', $localCache, 'cache_root')
+)
+foreach ($default in $defaults) {
+    $names = @($default[0]) + @($default | Select-Object -Skip 2)
+    if (!(Test-LaunchOption $names)) { $launchArgs += "--$($default[0])=$($default[1])" }
 }
 Push-Location (Split-Path -Parent $exe)
 try {
-    & $exe --game_data_root "$sdkRoot\Samurai Warriors 2 (USA, Europe)" --gpu_plugin xenos @launchArgs
+    & $exe "--title.game_root=$sdkRoot\Samurai Warriors 2 (USA, Europe)" @launchArgs
     $gameExitCode = $LASTEXITCODE
 } finally {
     Pop-Location

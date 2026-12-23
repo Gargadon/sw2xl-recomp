@@ -1,3 +1,3 @@
 $ErrorActionPreference = 'Stop'
-& (Join-Path $PSScriptRoot 'run.ps1') --render_target_path_d3d12 rtv @args
+& (Join-Path $PSScriptRoot 'run.ps1') '--gpu.d3d12.render_target_path=rtv' @args
 exit $LASTEXITCODE

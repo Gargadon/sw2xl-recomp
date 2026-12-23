@@ -21,11 +21,13 @@ $labels = @(
     'sub_8819AD00', 'sub_881A4040', 'sub_8819C7D0'
 )
 
+# r10 holds the byte offset into the jump table (index * 4), not the index.
 $changed = $false
 for ($index = 1; $index -lt $labels.Count; $index++) {
-    $oldCase = "case ${index}:`n`t`t$($labels[$index])"
+    $target = "REX_MUSTTAIL return $($labels[$index])("
+    $oldCase = "case ${index}:`n`t`t$target"
     $scaled = $index * 4
-    $newCase = "case ${scaled}:`n`t`t$($labels[$index])"
+    $newCase = "case ${scaled}:`n`t`t$target"
     if ($functionText.Contains($newCase)) { continue }
     if (!$functionText.Contains($oldCase)) {
         throw "The XL switch case for $($labels[$index]) no longer matches the expected output."

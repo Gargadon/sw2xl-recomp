@@ -11,7 +11,7 @@ $sdkRoot = Split-Path -Parent $PSScriptRoot
 $buildDir = Join-Path $PSScriptRoot 'out\build\win-amd64-release'
 $gameDir = Join-Path $sdkRoot 'Samurai Warriors 2 (USA, Europe)'
 $output = [IO.Path]::GetFullPath($OutputDir)
-$required = @('samurai_warriors_2.exe', 'samurai_warriors_2_SW2XL_US.dll', 'rexruntime.dll', 'rexgpu-xenos.dll')
+$required = @('samurai_warriors_2.exe', 'samurai_warriors_2_SW2XL_US.dll', 'rexkernel.dll', 'rexgpu-xenos-d3d12.dll', 'SDL3.dll')
 
 foreach ($file in $required) {
     if (!(Test-Path -LiteralPath (Join-Path $buildDir $file))) {
@@ -23,9 +23,9 @@ if (Test-Path -LiteralPath $output) {
     Remove-Item -LiteralPath $output -Recurse -Force
 }
 New-Item -ItemType Directory -Path $output | Out-Null
-foreach ($file in $required) {
-    Copy-Item -LiteralPath (Join-Path $buildDir $file) -Destination $output
-}
+# The SDK loads its modules at run time, so every staged DLL belongs in the bundle.
+Copy-Item -LiteralPath (Join-Path $buildDir 'samurai_warriors_2.exe') -Destination $output
+Get-ChildItem -LiteralPath $buildDir -Filter '*.dll' -File | Copy-Item -Destination $output
 
 if (!$SkipGameData) {
     if (!(Test-Path -LiteralPath $gameDir)) { throw "Game data was not found at $gameDir." }
@@ -48,27 +48,29 @@ if (!(Test-Path -LiteralPath (Join-Path $game 'default.xex'))) {
     throw 'Game data is missing from the bundle\game directory.'
 }
 $launchArgs = @($args)
-if (!($launchArgs | Where-Object { $_ -eq '--fullscreen' -or $_ -like '--fullscreen=*' -or $_ -eq '--no-fullscreen' })) {
-    $launchArgs += '--no-fullscreen'
-}
-if (!($launchArgs | Where-Object { $_ -eq '--mnk_mode' -or $_ -like '--mnk_mode=*' -or $_ -eq '--no-mnk_mode' })) {
-    $launchArgs += '--mnk_mode'
-}
-$defaults = [ordered]@{
-    input_backend = 'xinput'
-    log_level = 'warn'
-    render_target_path_d3d12 = 'rtv'
-    user_data_root = (Join-Path $root 'userdata')
-    cache_root = (Join-Path $root 'cache')
-}
-foreach ($option in $defaults.Keys) {
-    if (!($launchArgs | Where-Object { $_ -eq "--$option" -or $_ -like "--$option=*" })) {
-        $launchArgs += @("--$option", $defaults[$option])
+# True when the user already gave a setting, by its current or its pre-0.15 name.
+function Test-LaunchOption([string[]]$Names) {
+    foreach ($name in $Names) {
+        if ($launchArgs | Where-Object { $_ -eq "--$name" -or $_ -like "--$name=*" -or $_ -eq "--no-$name" }) { return $true }
     }
+    return $false
+}
+if (!(Test-LaunchOption 'ui.fullscreen', 'fullscreen')) { $launchArgs += '--no-ui.fullscreen' }
+if (!(Test-LaunchOption 'hid.mnk_mode', 'mnk_mode')) { $launchArgs += '--hid.mnk_mode' }
+$defaults = @(
+    @('hid.drivers', 'xinput'),
+    @('log.level', 'warn', 'log_level'),
+    @('gpu.d3d12.render_target_path', 'rtv'),
+    @('app.user_root', (Join-Path $root 'userdata'), 'user_data_root'),
+    @('app.cache_root', (Join-Path $root 'cache'), 'cache_root')
+)
+foreach ($default in $defaults) {
+    $names = @($default[0]) + @($default | Select-Object -Skip 2)
+    if (!(Test-LaunchOption $names)) { $launchArgs += "--$($default[0])=$($default[1])" }
 }
 Push-Location $root
 try {
-    & $exe --game_data_root $game --gpu_plugin xenos @launchArgs
+    & $exe "--title.game_root=$game" @launchArgs
 } finally {
     Pop-Location
 }

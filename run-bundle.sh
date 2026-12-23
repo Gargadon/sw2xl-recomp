@@ -8,20 +8,23 @@ game="$root/game"
 export LD_LIBRARY_PATH="$root${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 args=("$@")
+# True when the user already gave a setting, by its current or its pre-0.15 name.
 has_option() {
-    local option=$1 arg
-    for arg in "${args[@]}"; do
-        [[ "$arg" == "--$option" || "$arg" == "--$option="* ]] && return 0
+    local option arg
+    for option in "$@"; do
+        for arg in "${args[@]}"; do
+            [[ "$arg" == "--$option" || "$arg" == "--$option="* || "$arg" == "--no-$option" ]] && return 0
+        done
     done
     return 1
 }
-if ! has_option fullscreen && ! has_option no-fullscreen; then args+=(--no-fullscreen); fi
-if ! has_option mnk_mode && ! has_option no-mnk_mode; then args+=(--mnk_mode); fi
-has_option input_backend || args+=(--input_backend sdl)
-has_option log_level || args+=(--log_level warn)
-has_option render_target_path_vulkan || args+=(--render_target_path_vulkan fbo)
-has_option user_data_root || args+=(--user_data_root "$root/userdata")
-has_option cache_root || args+=(--cache_root "$root/cache")
+has_option ui.fullscreen fullscreen || args+=(--no-ui.fullscreen)
+has_option hid.mnk_mode mnk_mode || args+=(--hid.mnk_mode)
+has_option hid.drivers || args+=(--hid.drivers=sdl3)
+has_option log.level log_level || args+=(--log.level=warn)
+has_option gpu.vulkan.render_target_path || args+=(--gpu.vulkan.render_target_path=fbo)
+has_option app.user_root user_data_root || args+=("--app.user_root=$root/userdata")
+has_option app.cache_root cache_root || args+=("--app.cache_root=$root/cache")
 
 cd -- "$root"
-exec "$exe" --game_data_root "$game" --gpu_plugin xenos "${args[@]}"
+exec "$exe" "--title.game_root=$game" "${args[@]}"

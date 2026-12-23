@@ -5,38 +5,28 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 sdk_root=$(dirname -- "$script_dir")
 build_dir="$script_dir/out/build/linux-amd64-release"
 exe="$build_dir/samurai_warriors_2"
-sdk_runtime_dir="$sdk_root/out/linux-amd64"
 
 [[ -x "$exe" ]] || { echo 'Run build.sh first.' >&2; exit 1; }
-[[ -f "$sdk_runtime_dir/librexruntime.so" ]] || {
-    echo "ReXGlue runtime library not found: $sdk_runtime_dir/librexruntime.so" >&2
-    exit 1
-}
-export LD_LIBRARY_PATH="$sdk_runtime_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-
 launch_args=("$@")
+# True when the user already gave a setting, by its current or its pre-0.15 name.
 has_option() {
-    local option=$1 arg
-    for arg in "${launch_args[@]}"; do
-        [[ "$arg" == "--$option" || "$arg" == "--$option="* ]] && return 0
+    local option arg
+    for option in "$@"; do
+        for arg in "${launch_args[@]}"; do
+            [[ "$arg" == "--$option" || "$arg" == "--$option="* || "$arg" == "--no-$option" ]] && return 0
+        done
     done
     return 1
 }
-
-if ! has_option fullscreen && ! has_option no-fullscreen; then
-    launch_args+=(--no-fullscreen)
-fi
-if ! has_option mnk_mode && ! has_option no-mnk_mode; then
-    launch_args+=(--mnk_mode)
-fi
-
-has_option input_backend || launch_args+=(--input_backend sdl)
-has_option log_level || launch_args+=(--log_level warn)
-has_option render_target_path_vulkan || launch_args+=(--render_target_path_vulkan fbo)
-has_option user_data_root || launch_args+=(--user_data_root "$script_dir/userdata")
-has_option cache_root || launch_args+=(--cache_root "$script_dir/cache")
+has_option ui.fullscreen fullscreen || launch_args+=(--no-ui.fullscreen)
+has_option hid.mnk_mode mnk_mode || launch_args+=(--hid.mnk_mode)
+has_option hid.drivers || launch_args+=(--hid.drivers=sdl3)
+has_option log.level log_level || launch_args+=(--log.level=warn)
+has_option gpu.vulkan.render_target_path || launch_args+=(--gpu.vulkan.render_target_path=fbo)
+has_option app.user_root user_data_root || launch_args+=("--app.user_root=$script_dir/userdata")
+has_option app.cache_root cache_root || launch_args+=("--app.cache_root=$script_dir/cache")
 
 cd -- "$build_dir"
 exec "$exe" \
-    --game_data_root "$sdk_root/Samurai Warriors 2 (USA, Europe)" \
-    --gpu_plugin xenos "${launch_args[@]}"
+    "--title.game_root=$sdk_root/Samurai Warriors 2 (USA, Europe)" \
+    "${launch_args[@]}"

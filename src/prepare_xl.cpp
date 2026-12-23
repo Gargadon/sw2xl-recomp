@@ -1,42 +1,53 @@
-#include <rex/filesystem/devices/stfs_container_device.h>
-#include <rex/filesystem/entry.h>
-#include <rex/filesystem/file.h>
+#include <rex/filesystem/file_system_factory.h>
+#include <rex/filesystem/stfs.h>
+#include <rex/init.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <span>
 #include <stdexcept>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace fs = std::filesystem;
 
-rex::filesystem::Entry* FindModule(rex::filesystem::Entry* entry,
-                                   std::string_view name) {
-  if (!entry) return nullptr;
-  if (entry->name() == name) return entry;
-  for (const auto& child : entry->children()) {
-    if (auto* result = FindModule(child.get(), name)) return result;
+// Runs only the filesystem module of the SDK, which parses the packages.
+class FileSystemSession {
+ public:
+  FileSystemSession() {
+    rex::Config config;
+    config.core_modules = {"rexfilesystem"};
+    if (auto started = rex::Init(config); !started)
+      throw std::runtime_error("Cannot start the ReXGlue filesystem: " +
+                               started.error().GetDescription());
   }
-  return nullptr;
-}
+  ~FileSystemSession() { rex::Shutdown(); }
+  FileSystemSession(const FileSystemSession&) = delete;
+  FileSystemSession& operator=(const FileSystemSession&) = delete;
+};
 
 bool Extract(const fs::path& package, const fs::path& destination,
              std::string_view name = "SW2XL_US.dll") {
-  using rex::X_STATUS;
-  using namespace rex::filesystem;
-  if (!StfsContainerDevice::ReadPackageHeader(package)) return false;
-  StfsContainerDevice device("", package);
-  if (!device.Initialize()) return false;
-  auto* entry = FindModule(device.ResolvePath(""), name);
-  if (!entry) return false;
-  File* file = nullptr;
-  if (entry->Open(0, &file) != X_STATUS_SUCCESS || !file)
-    throw std::runtime_error("Cannot open " + std::string(name) + " in " + package.string());
-  std::vector<uint8_t> bytes(entry->size());
+  auto* files = REX_FILES();
+  if (!files) throw std::runtime_error("The ReXGlue filesystem module is not running.");
+  if (!files->ReadPackageHeader(package)) return false;
+  const auto container = files->OpenContainer(package);
+  if (!container) return false;
+  const auto nodes = (*container)->GetNodes();
+  const auto node = std::ranges::find_if(
+      nodes, [&](const auto& candidate) { return candidate.info.name == name; });
+  if (node == nodes.end()) return false;
+  std::vector<uint8_t> bytes(node->info.size);
   size_t count = 0;
-  const auto status = file->ReadSync(bytes, 0, &count);
-  file->Destroy();
-  if (status != X_STATUS_SUCCESS || count != bytes.size() ||
+  while (count < bytes.size()) {
+    const auto read = (*container)->Read(*node, count, std::span(bytes).subspan(count));
+    if (!read || *read == 0) break;
+    count += *read;
+  }
+  if (count != bytes.size() ||
       bytes.size() < 4 || bytes[0] != 'X' || bytes[1] != 'E' ||
       bytes[2] != 'X' || bytes[3] != '2')
     throw std::runtime_error("Invalid or incomplete " + std::string(name) + " in " + package.string());
@@ -56,6 +67,7 @@ bool Extract(const fs::path& package, const fs::path& destination,
 
 int main(int argc, char** argv) {
   try {
+    const FileSystemSession session;
     if (argc == 5 && std::string_view(argv[1]) == "--tu") {
       const fs::path package(argv[2]), base(argv[3]), directory(argv[4]);
       const auto executable = directory / "default.xex";

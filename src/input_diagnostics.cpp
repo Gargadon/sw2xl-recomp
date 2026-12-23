@@ -1,7 +1,7 @@
 #include <rex/ppc/context.h>
-#include <rex/system/kernel_state.h>
-#include <rex/memory.h>
-#include <rex/logging.h>
+#include <rex/kernel/title_runtime.h>
+#include <rex/logging/log_category.h>
+#include <rex/types.h>
 #include <chrono>
 #include <algorithm>
 #include <cstdlib>
@@ -19,9 +19,10 @@ bool InputDiagnosticsEnabled() {
 // Observe the state already read by the game. Never inject or buffer buttons.
 void sw2_observe_input(PPCRegister& object, PPCRegister& success, PPCRegister& buttons) {
   if (!InputDiagnosticsEnabled()) return;
-  auto* memory = REX_KERNEL_STATE()->memory();
-  const auto user = *memory->TranslateVirtual<rex::be<uint32_t>*>(object.u32 + 8);
-  if (user != 0) return;
+  auto* memory = REX_GUEST_MEMORY();
+  if (!memory) return;
+  const auto user = memory->Load<rex::be_u32>(object.u32 + 8);
+  if (!user || *user != 0) return;
   using Clock = std::chrono::steady_clock;
   struct State {
     Clock::time_point previous{}, interval{};
