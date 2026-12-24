@@ -6,10 +6,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$sdkRoot = Split-Path -Parent $PSScriptRoot
-$vsRoot = 'C:\Program Files\Microsoft Visual Studio\18\Community'
-& "$vsRoot\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-$env:PATH = "$vsRoot\VC\Tools\Llvm\x64\bin;" + $env:PATH
+. (Join-Path $PSScriptRoot 'build-env.ps1')
 $buildDir = Join-Path $PSScriptRoot 'out\build\win-amd64-perf'
 Push-Location $PSScriptRoot
 try {

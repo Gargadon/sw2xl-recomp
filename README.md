@@ -10,10 +10,33 @@ Recompilación para PC de **Samurai Warriors 2: Xtreme Legends** (USA/Europe) co
 
 Los identificadores generados `samurai_warriors_2` y `samurai_warriors_2_SW2XL_US` se conservan porque forman parte de la ABI y del código generado de ReXGlue. El nombre público del repositorio, el bundle y la documentación es `sw2xl-recomp`.
 
+### Launcher (Windows)
+
+La forma más sencilla de instalar y jugar:
+
+1. Haz doble clic en `launcher.cmd`.
+2. Si faltan Visual Studio 2026, Git o Python 3, pulsa **Instalar lo que falta**. Se abre el instalador oficial de Visual Studio con lo necesario ya marcado; pulsa **Instalar** allí y espera a que termine.
+3. Arrastra a la ventana el ISO del juego, el archivo de Title Update #3 y la carpeta de DLC, juntos o por separado. El launcher reconoce cada uno y rechaza los de otros juegos o versiones.
+4. Pulsa **Instalar** y, cuando termine, **Jugar**.
+
+El launcher descarga ReXGlue SDK con sus submódulos en `rexglue-sdk`, extrae el ISO en `Samurai Warriors 2 (USA, Europe)`, junto a la carpeta del proyecto, y ejecuta `build.ps1`. Si el proyecto ya está dentro del SDK, usa ese. Los archivos originales no se modifican. Si cancelas o algo falla, la siguiente instalación aprovecha lo que ya estaba hecho; el registro queda en `out/launcher/logs`.
+
+En **Configuración** se eligen el modo de pantalla (ventana, pantalla completa sin bordes o exclusiva), el tamaño de la ventana, el monitor, la resolución interna, el suavizado, el filtrado anisotrópico, Direct3D 12 o Vulkan, el mando, la sincronización vertical y el sonido en segundo plano. Se guarda en `launcher.ini` y solo se aplica al jugar desde el launcher.
+
+Las secciones siguientes explican el mismo proceso a mano.
+
 ### Requisitos
 
 - Código fuente de ReXGlue SDK 0.15.0 para Windows AMD64 o Linux AMD64.
 - Visual Studio 2026 Community con C++ (Windows), LLVM/Clang, CMake 3.25+ y Ninja.
+- Git y Python 3. ReXGlue usa Python para compilar glslang.
+
+  Para instalarlo todo a mano en Windows, descarga [vs_community.exe](https://aka.ms/vs/stable/vs_community.exe) y ejecuta en su carpeta:
+
+  ```powershell
+  .\vs_community.exe --add Microsoft.VisualStudio.Workload.NativeDesktop --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Llvm.Clang --add Microsoft.VisualStudio.Component.VC.CMake.Project --add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Component.Git --add Component.CPython39.x64
+  ```
+
 - Una extracción legal de **Samurai Warriors 2 (USA, Europe)**.
 - El contenedor original de **Title Update #3** correspondiente a esa versión: `TU_15KU1UL_000000C000000.00000000000O3`.
 - Una carpeta con los paquetes STFS (`LIVE`, `PIRS` o `CON`) de una copia legal de **Samurai Warriors 2: Xtreme Legends**, incluido el paquete que contiene `SW2XL_US.dll`.
@@ -53,7 +76,7 @@ ReXGlue busca el archivo hermano `default.xexp` y aplica el parche en memoria al
 
 El ejecutable resultante sigue llamándose `samurai_warriors_2.exe` por compatibilidad con el código generado y queda en `sw2xl-recomp/out/build/win-amd64-release/`.
 
-`build.ps1` espera Visual Studio en `C:\Program Files\Microsoft Visual Studio\18\Community`. Ajusta `$vsRoot` si tu instalación está en otra ruta.
+`build-env.ps1` localiza Visual Studio 2026 y el SDK para todos los scripts de compilación.
 
 ### Recompilar después de una mejora
 
@@ -148,6 +171,7 @@ El binario Linux es `out/build/linux-amd64-release/samurai_warriors_2`. Hay scri
 
 | Archivo | Propósito |
 | --- | --- |
+| `launcher.cmd`, `launcher/` | Instalador gráfico, configuración y botón de jugar |
 | `build.ps1` / `build.sh` | Compilación Release de sw2xl-recomp |
 | `rebuild.ps1` / `rebuild.sh` | Recompilación incremental sin preparar TU ni XL |
 | `run.ps1` / `run.sh` | Lanzador con rutas de datos locales |
@@ -168,10 +192,33 @@ PC recompilation of **Samurai Warriors 2: Xtreme Legends** (USA/Europe) using Re
 
 The generated identifiers `samurai_warriors_2` and `samurai_warriors_2_SW2XL_US` are kept because they are part of ReXGlue's ABI and generated code. The public name of the repository, bundle and documentation is `sw2xl-recomp`.
 
+### Launcher (Windows)
+
+The easiest way to install and play:
+
+1. Double-click `launcher.cmd`.
+2. If Visual Studio 2026, Git or Python 3 is missing, press **Install what is missing**. The official Visual Studio installer opens with everything needed already selected; press **Install** there and wait until it finishes.
+3. Drop the game ISO, the Title Update #3 file and the DLC folder on the window, together or one by one. The launcher recognizes each one and rejects those of other games or versions.
+4. Press **Install** and, when it finishes, **Play**.
+
+The launcher downloads the ReXGlue SDK with its submodules to `rexglue-sdk`, extracts the ISO to `Samurai Warriors 2 (USA, Europe)`, next to the project folder, and runs `build.ps1`. If the project is already inside the SDK, it uses that one. The original files are not modified. If you cancel or something fails, the next installation reuses what was already done; the log is in `out/launcher/logs`.
+
+**Settings** has the display mode (windowed, borderless or exclusive fullscreen), window size, monitor, internal resolution, antialiasing, anisotropic filtering, Direct3D 12 or Vulkan, controller, vertical sync and background sound. It is saved in `launcher.ini` and only applies when you play from the launcher.
+
+The following sections explain the same process by hand.
+
 ### Requirements
 
 - ReXGlue SDK 0.15.0 source code for Windows AMD64 or Linux AMD64.
 - Visual Studio 2026 Community with C++ (Windows), LLVM/Clang, CMake 3.25+ and Ninja.
+- Git and Python 3. ReXGlue uses Python to build glslang.
+
+  To install everything by hand on Windows, download [vs_community.exe](https://aka.ms/vs/stable/vs_community.exe) and run this in its folder:
+
+  ```powershell
+  .\vs_community.exe --add Microsoft.VisualStudio.Workload.NativeDesktop --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Llvm.Clang --add Microsoft.VisualStudio.Component.VC.CMake.Project --add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Component.Git --add Component.CPython39.x64
+  ```
+
 - A legal extraction of **Samurai Warriors 2 (USA, Europe)**.
 - The original **Title Update #3** container for that version: `TU_15KU1UL_000000C000000.00000000000O3`.
 - A folder with the STFS packages (`LIVE`, `PIRS` or `CON`) from a legal copy of **Samurai Warriors 2: Xtreme Legends**, including the package that contains `SW2XL_US.dll`.
@@ -211,7 +258,7 @@ ReXGlue looks for the sibling file `default.xexp` and applies the patch in memor
 
 The resulting executable is still called `samurai_warriors_2.exe` for compatibility with the generated code, and is placed in `sw2xl-recomp/out/build/win-amd64-release/`.
 
-`build.ps1` expects Visual Studio in `C:\Program Files\Microsoft Visual Studio\18\Community`. Change `$vsRoot` if yours is installed elsewhere.
+`build-env.ps1` finds Visual Studio 2026 and the SDK for every build script.
 
 ### Rebuild after a change
 
@@ -301,6 +348,7 @@ The Linux binary is `out/build/linux-amd64-release/samurai_warriors_2`. There ar
 
 | File | Purpose |
 | --- | --- |
+| `launcher.cmd`, `launcher/` | Graphical installer, settings and play button |
 | `build.ps1` / `build.sh` | Release build of sw2xl-recomp |
 | `rebuild.ps1` / `rebuild.sh` | Incremental rebuild without preparing TU or XL |
 | `run.ps1` / `run.sh` | Launcher with local data paths |

@@ -15,10 +15,7 @@ if (!(Test-Path -LiteralPath $DlcRoot -PathType Container)) {
 # Resolve relative input paths before changing to the project directory.
 $TitleUpdatePackage = (Resolve-Path -LiteralPath $TitleUpdatePackage).ProviderPath
 $DlcRoot = (Resolve-Path -LiteralPath $DlcRoot).ProviderPath
-$sdkRoot = Split-Path -Parent $PSScriptRoot
-$vsRoot = 'C:\Program Files\Microsoft Visual Studio\18\Community'
-& "$vsRoot\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-$env:PATH = "$vsRoot\VC\Tools\Llvm\x64\bin;" + $env:PATH
+. (Join-Path $PSScriptRoot 'build-env.ps1')
 Push-Location $PSScriptRoot
 try {
     cmake --preset win-amd64-release "-DREXSDK_DIR=$sdkRoot" -DSW2_PGO=AUTO -DSW2_PREPARE_GAME=ON "-DSW2_DLC_ROOT=$DlcRoot" "-DSW2_TU_PACKAGE=$TitleUpdatePackage"
@@ -28,6 +25,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Code generation failed.' }
     cmake --preset win-amd64-release
     if ($LASTEXITCODE -ne 0) { throw 'CMake configuration after codegen failed.' }
+    # launcher.cmd shows this as a new step.
+    Write-Host 'SW2-STEP compile'
     cmake --build --preset win-amd64-release -j 6
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 } finally {

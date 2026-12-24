@@ -16,9 +16,7 @@ foreach ($file in @(
     }
 }
 
-$vsRoot = 'C:\Program Files\Microsoft Visual Studio\18\Community'
-& "$vsRoot\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-$env:PATH = "$vsRoot\VC\Tools\Llvm\x64\bin;" + $env:PATH
+. (Join-Path $PSScriptRoot 'build-env.ps1')
 Push-Location $PSScriptRoot
 try {
     # Keep the SDK, PGO mode and profile already stored in CMakeCache.txt.

@@ -59,3 +59,8 @@ allocation-diagnostics.txt
 *~
 .DS_Store
 Thumbs.db
+
+# launcher.cmd: the SDK it downloads and the choices of the player.
+/rexglue-sdk/
+/rexglue-sdk.partial/
+/launcher.ini
