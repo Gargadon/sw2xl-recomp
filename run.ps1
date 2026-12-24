@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $sdkRoot = Split-Path -Parent $PSScriptRoot
-$exe = Join-Path $PSScriptRoot 'out\build\win-amd64-release\samurai_warriors_2.exe'
+# run-perf.ps1 selects the instrumented build with SW2_BUILD_NAME.
+$buildName = if ($env:SW2_BUILD_NAME) { $env:SW2_BUILD_NAME } else { 'win-amd64-release' }
+$exe = Join-Path $PSScriptRoot "out\build\$buildName\samurai_warriors_2.exe"
 if (!(Test-Path -LiteralPath $exe)) { throw 'Run build.ps1 first.' }
 $launchArgs = @($args)
 $localUserData = Join-Path $PSScriptRoot 'userdata'
@@ -30,7 +32,8 @@ foreach ($default in $defaults) {
 }
 Push-Location (Split-Path -Parent $exe)
 try {
-    & $exe "--title.game_root=$sdkRoot\Samurai Warriors 2 (USA, Europe)" @launchArgs
+    # The pipe makes PowerShell wait for a windowed program and set its exit code.
+    & $exe "--title.game_root=$sdkRoot\Samurai Warriors 2 (USA, Europe)" @launchArgs | Out-Default
     $gameExitCode = $LASTEXITCODE
 } finally {
     Pop-Location

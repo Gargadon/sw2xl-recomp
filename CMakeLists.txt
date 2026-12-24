@@ -20,10 +20,36 @@ if(NOT DEFINED REXGLUE_HOST_TARGET)
     set(REXGLUE_HOST_TARGET samurai_warriors_2)
 endif()
 set(REXSDK_DIR "" CACHE PATH "Path to the rexglue-sdk source tree")
+option(SW2_PERF_COUNTERS "Release build with the SDK per frame counters (needs REXSDK_DIR)" OFF)
+if(SW2_PERF_COUNTERS)
+    # The SDK only defines this outside Release, where the game code is slower.
+    add_compile_definitions(REXGLUE_ENABLE_PERF_COUNTERS)
+endif()
 if(REXSDK_DIR)
     # The SDK tree is never edited by hand; its fixes live in this script.
     include("${CMAKE_CURRENT_SOURCE_DIR}/patch-sdk.cmake")
     add_subdirectory("${REXSDK_DIR}" rexglue-sdk)
+    if(SW2_PERF_COUNTERS)
+        # The SDK writes its binaries to one folder for every build. Keep the
+        # instrumented ones apart, so they never replace those of the normal build.
+        function(sw2_isolate_outputs directory)
+            get_property(targets DIRECTORY "${directory}" PROPERTY BUILDSYSTEM_TARGETS)
+            foreach(target IN LISTS targets)
+                get_target_property(type ${target} TYPE)
+                if(type MATCHES "^(EXECUTABLE|SHARED_LIBRARY|MODULE_LIBRARY|STATIC_LIBRARY)$")
+                    set_target_properties(${target} PROPERTIES
+                        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sdk-bin"
+                        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sdk-bin"
+                        ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sdk-bin")
+                endif()
+            endforeach()
+            get_property(children DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
+            foreach(child IN LISTS children)
+                sw2_isolate_outputs("${child}")
+            endforeach()
+        endfunction()
+        sw2_isolate_outputs("${REXSDK_DIR}")
+    endif()
 else()
     find_package(rexglue 0.15.0 REQUIRED CONFIG)
 endif()
@@ -97,6 +123,7 @@ set(SAMURAIWARRIORS2_SOURCES
     src/main.cpp
     src/heap_diagnostics.cpp
     src/event_fix.cpp
+    src/gpu_wait.cpp
     src/input_diagnostics.cpp
     src/dlc_installer.cpp
 )
@@ -157,7 +184,7 @@ foreach(sw2_link_target IN ITEMS samurai_warriors_2 samurai_warriors_2_SW2XL_US)
 endforeach()
 
 if(TARGET samurai_warriors_2_SW2XL_US)
-    target_sources(samurai_warriors_2_SW2XL_US PRIVATE src/event_fix.cpp)
+    target_sources(samurai_warriors_2_SW2XL_US PRIVATE src/event_fix.cpp src/gpu_wait_xl.cpp)
     if(WIN32)
         add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/sw2_patch_xl_codegen.stamp"
             COMMAND powershell -NoProfile -ExecutionPolicy Bypass
