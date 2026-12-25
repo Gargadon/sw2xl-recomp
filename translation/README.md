@@ -4,7 +4,7 @@ Estado: traducidos todos los textos que se encontraron en el juego. Probada solo
 
 ## Cómo funciona
 
-Es un parche: aquí no hay ningún archivo del juego. `build_translation.py` lee tu propia copia, ya instalada en `userdata`, y crea `userdata-es` con los textos, la fuente y el módulo `SW2XL_US.dll` modificados. Los archivos de `es/` solo tienen la traducción y una huella de cada texto original, que sirve para encontrarlo en tu copia.
+Es un parche: aquí no hay ningún archivo del juego. `build_translation.py` lee tu propia copia, ya instalada en `userdata`, y crea `userdata-es` con los textos, los rótulos, la fuente y el módulo `SW2XL_US.dll` modificados. Los archivos de `es/` solo tienen la traducción y una huella de cada texto original, que sirve para encontrarlo en tu copia.
 
 ## Jugar en español
 
@@ -49,7 +49,7 @@ Las páginas de información usan la traducción oficial al español, que ya ven
 ## Qué sigue en inglés
 
 - Las voces.
-- Los textos dibujados dentro de imágenes o vídeos (logotipos, algunos títulos).
+- Los logotipos, los textos dentro de los vídeos y algunos signos muy cortos (`KO`, `EXP`, `Lv UP`, `ON`/`OFF`, `F` de piso).
 - Los nombres propios de personas, provincias y algunas armas.
 - Los mensajes de la consola que muestra ReXGlue, no el juego.
 
@@ -105,4 +105,5 @@ python translation/build_translation.py --preview fuente.png
 - **Oficiales:** bloque 66, registros de 44 bytes que empiezan con los números de apellido y nombre.
 - **Interfaz:** está en `SW2XL_US.dll`, que el juego carga desde los datos de usuario. La herramienta lo descifra, escribe cada texto en su sitio si cabe y, si no, en el espacio libre entre secciones, corrigiendo las direcciones. La copia de la carpeta del juego, que usa la compilación, no se toca.
 - **Fuente:** bloque 19, textura DXT5 de 512x256 con celdas de 20x24. Los bytes 0xB1 a 0xCE dibujan las letras acentuadas. El juego no mide esos bytes al partir líneas (cuentan como ancho cero), y por eso los globos saltaban tarde. `á é í ó ú ñ ¿ ¡` ocupan ahora los signos ``^ _ ` } = $ > <``, que sí se miden y que los textos del juego no usan. Solo las mayúsculas acentuadas y `ü` siguen sin medirse.
+- **Imágenes:** los menús, títulos, nombres de batallas, marcadores y botones son texturas DXT5 (`G1TG`) dentro de 22 bloques, casi todos comprimidos con LZP2. `images.bin` contiene esos rótulos dibujados de nuevo en español con tipografías libres (Paprika, Zen Maru Gothic, Merienda, Caveat Brush, Kaushan Script y Salsa, con licencia OFL) y las posiciones donde van; el resto de cada bloque se copia de tu juego. Si la huella de un bloque no coincide, la herramienta se detiene.
 - **Vocales largas:** el juego escribe `ō`, `ū` y `Ō` como `|`, `~` y `{`. En los TSV se usan las letras normales.

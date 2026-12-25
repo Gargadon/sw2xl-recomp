@@ -9,10 +9,12 @@ Usage: python translation/build_translation.py [option]
 
 The original userdata is only read. Saves already in userdata-es are kept.
 Nothing of the game is in this repository: translation/es has a fingerprint of each
-English text and its Spanish text. The rest comes from userdata.
+English text and its Spanish text, and images.bin has our drawings of the titles and
+buttons. The rest comes from userdata.
 Needs Python 3. The cryptography package or the openssl command make it faster.
 """
 import hashlib
+import lzma
 import re
 import shutil
 import struct
@@ -25,6 +27,7 @@ SOURCE, TARGET = ROOT / "userdata", ROOT / "userdata-es"
 SECTOR = 2048
 FONT = 19                 # 512x256 DXT5, cells of 20x24, 16 per row, from 0x20
 TEXTS = ROOT / "translation" / "es"
+IMAGES = ROOT / "translation" / "images.bin"    # titles and buttons drawn as pictures
 SUBTITLES = range(3001, 3300)                   # where the cutscene subtitles are
 PHRASES, LOOSE_SCRIPT = 65, 2276                # generic battle lines, script without dialogue
 OFFICERS = 66                                   # records of 44 bytes: surname, given name
@@ -616,10 +619,44 @@ def write_originals(names, texts):
     print(f"Written to {folder}. It has the texts of the game: do not publish it.")
 
 
+def load_images():
+    """The blocks with pictures: {block: (sha1 of the original, size, pieces)}.
+
+    A piece is (offset, size), copied from the original block, or our own bytes. They
+    keep the LZP2 compression of the game, so nothing has to be decompressed here.
+    """
+    data = lzma.decompress(IMAGES.read_bytes())
+    count, size = struct.unpack_from(">2I", data)
+    at, drawn, blocks = 8, 8 + size, {}
+    for _ in range(count):
+        block, digest, total, pieces = struct.unpack_from(">I20s2I", data, at)
+        at += 32
+        blocks[block] = digest, total, []
+        for _ in range(pieces):
+            start, length = struct.unpack_from(">2I", data, at)
+            at += 8
+            if start == 0xFFFFFFFF:
+                blocks[block][2].append(data[drawn:drawn + length])
+                drawn += length
+            else:
+                blocks[block][2].append((start, length))
+    return blocks
+
+
+def draw_images(data, image):
+    digest, total, pieces = image
+    if hashlib.sha1(data).digest() != digest:
+        raise ValueError("The pictures of the game are not the expected ones.")
+    new = b"".join(p if isinstance(p, bytes) else data[p[0]:p[0] + p[1]] for p in pieces)
+    if len(new) != total:
+        raise ValueError("translation/images.bin is damaged.")
+    return new
+
+
 def state(files):
     """Changes when the translation, this tool or the data of the game change."""
     digest = hashlib.sha1()
-    for path in [Path(__file__), *sorted(TEXTS.glob("*.tsv"))]:
+    for path in [Path(__file__), IMAGES, *sorted(TEXTS.glob("*.tsv"))]:
         digest.update(path.read_bytes())
     for path in files:
         digest.update(f"{path.stat().st_size} {path.stat().st_mtime_ns}".encode())
@@ -646,13 +683,16 @@ def main():
         [Table(name + ".tsv") for name in names]
     module, words = translate_module(module_path.read_bytes(), screen)
 
-    changed = {}
+    changed, images = {}, load_images()
     with link_path.open("rb") as link:
         def read(i):
             link.seek(entries[i][0] * SECTOR)
             return link.read(entries[i][2])
 
         for i, entry in enumerate(entries):
+            if i in images:
+                changed[i] = draw_images(read(i), images[i])
+                continue
             if not 12 <= entry[2] <= 3_000_000:
                 continue
             data = read(i)
@@ -724,7 +764,7 @@ def main():
     out_index.write_bytes(index[:8] + struct.pack(">I", sector) + index[12:16] + b"".join(new))
     (TARGET / module_path.relative_to(SOURCE)).write_bytes(module)
     stamp.write_text(now)
-    print(f"{sum(len(t.used) for t in texts)} texts in {len(changed)} blocks. Play with --app.user_root={TARGET}")
+    print(f"{sum(len(t.used) for t in texts)} texts and {len(images)} blocks of pictures. Play with --app.user_root={TARGET}")
 
 
 if __name__ == "__main__":
