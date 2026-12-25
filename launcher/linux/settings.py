@@ -1,5 +1,4 @@
 """Choices of the settings page, saved in launcher.ini. Each one becomes options of run.sh."""
-import texts
 from texts import get
 
 CHOICES = {                                     # key: (default, values, name of each value)
@@ -26,7 +25,9 @@ class Settings:
         default, _, label = CHOICES["monitor"]
         self.choices["monitor"] = default, tuple(str(i) for i in range(min(max(monitors, 1), 16))), label
         _, values, label = CHOICES["texts"]
-        self.choices["texts"] = "es" if texts.spanish else "original", values, label
+        # The stamp says that the Spanish patch is installed.
+        patched = (file.parent / "userdata-es/translation.stamp").is_file()
+        self.choices["texts"] = "es" if patched else "original", values, label
         if file.is_file():
             for line in file.read_text("utf-8-sig").splitlines():
                 key, equal, value = line.partition("=")

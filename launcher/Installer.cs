@@ -90,6 +90,20 @@ namespace Sw2Launcher
                        File.Exists(At(@"out\build\win-amd64-release\samurai_warriors_2_SW2XL_US.dll"));
             }
         }
+        // The Spanish patch reads the installed game and writes userdata-es.
+        public string SpanishData { get { return At("userdata-es"); } }
+        public string TranslationTool { get { return At(@"translation\build_translation.py"); } }
+        public bool CanTranslate
+        {
+            get
+            {
+                var data = At("userdata");
+                return File.Exists(TranslationTool) && Directory.Exists(data) && Directory.GetDirectories(data)
+                    .Select(d => Path.Combine(d, @"4B4F07D5\00000002")).Where(Directory.Exists)
+                    .Any(d => Directory.GetDirectories(d).Any(p => File.Exists(Path.Combine(p, "SW2XL_US.dll"))));
+            }
+        }
+        public bool Translated { get { return File.Exists(Path.Combine(SpanishData, "translation.stamp")); } }
         public bool CanInstallDlc { get { return File.Exists(At(@"out\build\win-amd64-release\sw2_install_dlc.exe")); } }
     }
 
@@ -207,6 +221,26 @@ namespace Sw2Launcher
             }
             File.Delete(file);
             throw new UserError("err.signature");
+        }
+
+        // Installs or updates the Spanish patch. Only again repeats it when it is up to date.
+        public void Translate(Project project, bool again)
+        {
+            if (Python == null) throw new UserError("err.nopython");
+            var info = new ProcessStartInfo(Python, "-X utf8 " + Quote(project.TranslationTool) + (again ? "" : " --if-needed"))
+            {
+                UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = project.Root,
+                RedirectStandardError = true, RedirectStandardOutput = true, StandardErrorEncoding = Encoding.UTF8
+            };
+            using (var process = new Process { StartInfo = info })
+            {
+                process.OutputDataReceived += (s, e) => { };
+                process.Start();
+                process.BeginOutputReadLine();
+                var error = process.StandardError.ReadToEnd().Trim();
+                process.WaitForExit();
+                if (process.ExitCode != 0) throw new UserError("err.translation", error.Split('\n').Last().Trim());
+            }
         }
 
         static string PowerShell { get { return Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"); } }

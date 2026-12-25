@@ -8,7 +8,7 @@ Es un parche: aquí no hay ningún archivo del juego. `build_translation.py` lee
 
 ## Jugar en español
 
-Con el juego ya instalado, en Linux abre `./launcher.sh` y elige **Configuración > Textos del juego > Español**. El launcher aplica el parche al pulsar **Jugar** y lo actualiza cuando cambia la traducción. El launcher de Windows no tiene esa opción.
+Con el juego ya instalado, abre el launcher (`launcher.cmd` en Windows, `./launcher.sh` en Linux) y pulsa **Instalar parche a Español**. Desde entonces **Jugar** abre el juego en español y actualiza el parche si cambia la traducción. Para volver al inglés, usa **Configuración > Textos del juego**. En una terminal de Linux: `./launcher.sh --spanish`.
 
 A mano, crea primero `userdata-es` (unos segundos, 2,5 GB):
 
@@ -16,7 +16,7 @@ A mano, crea primero `userdata-es` (unos segundos, 2,5 GB):
 python translation/build_translation.py
 ```
 
-Necesita Python 3 y el paquete `cryptography` (`pip install cryptography`) o el programa `openssl`, además del código fuente de ReXGlue SDK que ya usa la compilación. No hace falta recompilar el juego. Después, en Windows:
+Necesita Python 3 y el código fuente de ReXGlue SDK que ya usa la compilación. Con el paquete `cryptography` o el programa `openssl` termina antes. No hace falta recompilar el juego. Después, en Windows:
 
 ```powershell
 .\run.ps1 "--app.user_root=$PWD\userdata-es"

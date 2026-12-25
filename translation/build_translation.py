@@ -10,7 +10,7 @@ Usage: python translation/build_translation.py [option]
 The original userdata is only read. Saves already in userdata-es are kept.
 Nothing of the game is in this repository: translation/es has a fingerprint of each
 English text and its Spanish text. The rest comes from userdata.
-Needs Python 3, and the cryptography package or the openssl command.
+Needs Python 3. The cryptography package or the openssl command make it faster.
 """
 import hashlib
 import re
@@ -440,13 +440,70 @@ def console_key():
     raise ValueError("The source code of the ReXGlue SDK was not found next to the project.")
 
 
+def slow_aes(key, data, encrypt):
+    """AES-128-CBC without other programs. Takes several seconds."""
+    double = lambda v: v << 1 ^ (0x11B if v & 0x80 else 0)
+    power, log, value = [0] * 510, [0] * 256, 1
+    for i in range(255):
+        power[i] = power[i + 255] = value
+        log[value] = i
+        value ^= double(value)
+    times = lambda a, b: power[log[a] + log[b]] if a and b else 0
+    box = [0] * 256
+    for i in range(256):
+        value = power[255 - log[i]] if i else 0
+        box[i] = 0x63
+        for shift in range(5):
+            box[i] ^= (value << shift | value >> 8 - shift) & 0xFF
+    inverse = [0] * 256
+    for i, value in enumerate(box):
+        inverse[value] = i
+
+    words, round_value = list(struct.unpack(">4I", key)), 1
+    for i in range(4, 44):
+        word = words[-1]
+        if i % 4 == 0:
+            word = (word << 8 | word >> 24) & 0xFFFFFFFF
+            word = int.from_bytes(bytes(box[b] for b in word.to_bytes(4, "big")), "big") ^ round_value << 24
+            round_value = double(round_value)
+        words.append(words[i - 4] ^ word)
+
+    final, mix, step = (box, (2, 1, 1, 3), 1) if encrypt else (inverse, (14, 9, 13, 11), 3)
+    column = lambda v: int.from_bytes(bytes(times(v, m) for m in mix), "big")
+    t0 = [column(v) for v in final]
+    t1, t2, t3 = ([v >> n | (v << 32 - n) & 0xFFFFFFFF for v in t0] for n in (8, 16, 24))
+    if not encrypt:
+        plain = [column(v) for v in range(256)]
+        unmix = lambda w: plain[w >> 24] ^ (lambda a, b, c: (a >> 8 | a << 24 & 0xFFFFFFFF) ^ (b >> 16 | b << 16 & 0xFFFFFFFF)
+                                            ^ (c >> 24 | c << 8 & 0xFFFFFFFF))(plain[w >> 16 & 255], plain[w >> 8 & 255], plain[w & 255])
+        rounds = [words[i:i + 4] for i in range(40, -1, -4)]
+        words = rounds[0] + [unmix(w) for r in rounds[1:10] for w in r] + rounds[10]
+    order = [(i, (i + step) % 4, (i + 2) % 4, (i + 3 * step) % 4) for i in range(4)]
+
+    out, previous = [], (0, 0, 0, 0)
+    for block in struct.iter_unpack(">4I", data):
+        s = [b ^ k for b, k in zip(block, words)]
+        if encrypt:
+            s = [a ^ b for a, b in zip(s, previous)]
+        for at in range(4, 40, 4):
+            s = [t0[s[a] >> 24] ^ t1[s[b] >> 16 & 255] ^ t2[s[c] >> 8 & 255] ^ t3[s[d] & 255] ^ words[at + a]
+                 for a, b, c, d in order]
+        s = [(final[s[a] >> 24] << 24 | final[s[b] >> 16 & 255] << 16 | final[s[c] >> 8 & 255] << 8 | final[s[d] & 255])
+             ^ words[40 + a] for a, b, c, d in order]
+        if not encrypt:
+            s = [a ^ b for a, b in zip(s, previous)]
+        previous = s if encrypt else block
+        out += s
+    return struct.pack(f">{len(out)}I", *out)
+
+
 def aes(key, data, encrypt=False):
     try:
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
     except ImportError:
         openssl = shutil.which("openssl")
         if not openssl:
-            raise ValueError("Install the cryptography package (pip install cryptography) or openssl.")
+            return slow_aes(key, data, encrypt)
         return subprocess.run([openssl, "enc", "-e" if encrypt else "-d", "-aes-128-cbc", "-nopad", "-K", key.hex(),
                                "-iv", "0" * 32], input=data, stdout=subprocess.PIPE, check=True).stdout
     cipher = Cipher(algorithms.AES(key), modes.CBC(bytes(16)))
@@ -555,7 +612,7 @@ def write_originals(names, texts):
     folder.mkdir(exist_ok=True)
     for name, table in zip(names, texts):
         lines = [f"{key}\t{table.used[key]}\t{table[key]}".replace("\n", "\\n") for key in table]
-        (folder / (name + ".tsv")).write_text("\n".join(lines) + "\n", "utf-8", newline="\n")
+        (folder / (name + ".tsv")).write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"Written to {folder}. It has the texts of the game: do not publish it.")
 
 

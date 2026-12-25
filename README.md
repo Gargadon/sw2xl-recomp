@@ -38,7 +38,7 @@ Las secciones siguientes explican el mismo proceso a mano.
 
 ### Traducción al español
 
-La carpeta `translation` parchea tu propia copia instalada para jugar con los textos en español. Consulta [translation/README.md](translation/README.md).
+Con el juego instalado, pulsa **Instalar parche a Español** en el launcher. Parchea tu propia copia, en una carpeta aparte y con partidas aparte. Consulta [translation/README.md](translation/README.md).
 
 ### Requisitos
 
@@ -233,7 +233,7 @@ The following sections explain the same process by hand.
 
 ### Spanish translation
 
-The `translation` folder patches your own installed copy to play with Spanish texts. See [translation/README.md](translation/README.md) (in Spanish).
+With the game installed, press **Install Spanish patch** in the launcher. It patches your own copy, in a separate folder with separate saved games. See [translation/README.md](translation/README.md) (in Spanish).
 
 ### Requirements
 

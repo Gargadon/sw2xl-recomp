@@ -211,6 +211,7 @@
       <Button x:Name="MainButton" DockPanel.Dock="Right" Style="{StaticResource Main}" MinWidth="190"/>
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,12,0">
         <Button x:Name="OtherButton" Style="{StaticResource Link}"/>
+        <Button x:Name="PatchButton" Style="{StaticResource Link}" Margin="8,0,0,0"/>
         <Button x:Name="LogButton" Style="{StaticResource Link}" Margin="8,0,0,0"/>
       </StackPanel>
       <StackPanel VerticalAlignment="Center">

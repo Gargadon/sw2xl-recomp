@@ -82,6 +82,10 @@ class Project:
         return self.has("translation/build_translation.py") and any(
             (self.root / "userdata").glob("*/4B4F07D5/00000002/*/SW2XL_US.dll"))
 
+    @property
+    def translated(self):
+        return self.has("userdata-es/translation.stamp")
+
 
 # Program or library that the build needs, and its package in each family of systems.
 PACKAGES = {
@@ -261,10 +265,10 @@ class Installer:
             self.on_progress(int(ninja[1]) / int(ninja[2]), f"{ninja[1]} / {ninja[2]}")
 
 
-def translate(project):
-    """Builds or updates the Spanish data. Does nothing when it is up to date."""
-    result = subprocess.run([sys.executable, str(project.root / "translation/build_translation.py"), "--if-needed"],
-                            capture_output=True, text=True, errors="replace")
+def translate(project, again=False):
+    """Installs or updates the Spanish patch. Only again=True repeats it when it is up to date."""
+    result = subprocess.run([sys.executable, str(project.root / "translation/build_translation.py")] +
+                            ([] if again else ["--if-needed"]), capture_output=True, text=True, errors="replace")
     if result.returncode:
         raise UserError("err.translation", (result.stderr.strip() or result.stdout.strip()).split("\n")[-1])
 

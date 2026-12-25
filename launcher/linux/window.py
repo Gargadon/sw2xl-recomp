@@ -9,7 +9,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
 import texts  # noqa: E402
-from installer import Canceled, Installer, missing_tools, plan, play  # noqa: E402
+from installer import Canceled, Installer, missing_tools, plan, play, translate  # noqa: E402
 from settings import COLUMNS, Settings  # noqa: E402
 from sources import explain, inspect  # noqa: E402
 from texts import get  # noqa: E402
@@ -146,10 +146,12 @@ class Launcher:
         self.status = label("soft", hexpand=True)
         self.log_button = button("flat2", self.open_log)
         self.other_button = button("flat2", self.other_action)
+        self.patch_button = button("flat2", self.install_patch)
         self.main_button = button("main", self.main_action)
-        for item in (self.log_button, self.other_button):
+        for item in (self.log_button, self.other_button, self.patch_button):
             item.set_valign(Gtk.Align.CENTER)
-        footer = box(True, 10, self.bar, box(False, 10, self.status, self.log_button, self.other_button, self.main_button))
+        footer = box(True, 10, self.bar, box(False, 10, self.status, self.log_button, self.other_button,
+                                           self.patch_button, self.main_button))
         footer.add_css_class("footer")
         self.window.set_child(box(True, 0, header, self.pages, footer))
 
@@ -276,10 +278,8 @@ class Launcher:
         self.refresh()
 
     def toggle_language(self):
-        chosen = self.settings["texts"]         # its default follows the language: keep it
         texts.spanish = not texts.spanish
         self.settings["language"] = "es" if texts.spanish else "en"
-        self.settings["texts"] = chosen
         self.message = ""
         self.build_settings()
         self.refresh()
@@ -385,6 +385,14 @@ class Launcher:
         self.background("translating" if spanish else "playing",
                         lambda: play(self.project, self.settings.game_options(), spanish), done)
 
+    def install_patch(self):
+        def done(_):
+            self.settings["texts"] = "es"
+            self.build_settings()
+            self.message = get("status.patched")
+
+        self.background("translating", lambda: translate(self.project, again=True), done)
+
     def open_log(self):
         Gtk.FileLauncher.new(Gio.File.new_for_path(str(self.log_path))).launch(self.window, None, None)
 
@@ -453,6 +461,8 @@ class Launcher:
         self.other_button.set_label(get("reset" if self.show_settings else "rebuild"))
         self.other_button.set_visible(self.show_settings or (
             built and not self.busy and self.tools is not None and not needed and project.can_rebuild))
+        self.patch_button.set_label(get("patch.again" if project.translated else "patch.install"))
+        self.patch_button.set_visible(built and project.can_translate and not self.busy and not self.show_settings)
         self.log_button.set_label(get("openlog"))
         self.log_button.set_visible(self.log_path is not None and not working and not self.show_settings)
         if working:

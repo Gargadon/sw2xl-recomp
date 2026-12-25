@@ -1,7 +1,7 @@
-"""Usage: launcher.sh [--install] [--play] [--no-window] [ISO, patch or DLC folder ...]
+"""Usage: launcher.sh [--install] [--spanish] [--play] [--no-window] [ISO, patch or DLC folder ...]
 
-Without arguments it opens the window. --install and --play work in the terminal,
-also without a graphical toolkit.
+Without arguments it opens the window. --install, --spanish (installs the Spanish
+patch) and --play work in the terminal, also without a graphical toolkit.
 """
 import locale
 import os
@@ -11,7 +11,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 import texts
-from installer import Installer, Project, missing_tools, plan, play
+from installer import Installer, Project, missing_tools, plan, play, translate
 from settings import Settings
 from sources import UserError, explain, inspect
 from texts import get
@@ -62,6 +62,13 @@ def console(project, settings, args):
         except (UserError, OSError) as error:
             sys.exit(f"\n{explain(error)}\n{installer.log_path}")
         print("\n" + get("status.done"))
+    if "--spanish" in args:
+        if not project.can_translate:
+            raise UserError("err.notinstalled")
+        print(get("status.translating"))
+        translate(project, again=True)
+        settings["texts"] = "es"
+        print(get("status.patched"))
     if "--play" in args:
         code, error = play(project, settings.game_options(), settings["texts"] == "es" and project.can_translate)
         if code:
@@ -80,7 +87,7 @@ def main():
     if language:
         texts.spanish = language == "es"
     try:
-        if {"--install", "--play", "--no-window"} & set(args):
+        if {"--install", "--spanish", "--play", "--no-window"} & set(args):
             console(project, Settings(file), args)
             return
         try:
