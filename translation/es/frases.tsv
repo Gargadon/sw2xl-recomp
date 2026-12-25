@@ -1,0 +1,628 @@
+21999bcc3065	¡El ejército [03%s] ha entrado en batalla con el ejército [01%s]!
+3c89a64309ce	¡El ejército [03%s] ha entrado en batalla con el ejército [04%s]!
+9dea983f4b07	¡El ejército [01%s] ha entrado en batalla con el ejército [01%s]!
+ffa10bdbd018	¡El [03comandante] está en apuros! ¡Ayúdalo de inmediato!
+7d86d07d7aff	¡[03%s] está en apuros!
+fbc88930f57b	¡Ha caído tu guardia, [03%s]!
+9134732125ad	¡[03%s] ha derrotado a %d enemigos!
+96eb5557cd01	¡[03%s] ha derrotado a [01%s]!
+b583981e4a61	¡[03%s] ha derrotado a [04%s]!
+bf4ce036f8b9	¡[01%s] ha caído!
+b63a3f4b779c	¡[04%s] ha caído!
+b953e9165cc7	¡[03%s] huye ante [01%s]!
+bff6f67353d9	¡[04%s] huye ante [01%s]!
+aa1af9235cd9	¡[03%s] huye ante [04%s]!
+35fed671822e	¡[01%s] huye ante [04%s]!
+3dd3f7eb6f4b	¡[03%s] ha caído!
+27822fbb2aa6	¡Se acabó el tiempo!
+dfa17aed86ea	¡El tiempo ha vencido a [03%s]!
+3f71f65b2151	¡El bastión de [01%s] ha sido ocupado!
+3c4cfcde75fa	¡El bastión de [04%s] ha sido ocupado!
+feabce9494fb	¡El bastión de [03%s] ha caído!
+c6122a4dc7c6	¡El bastión de [01%s] ha caído!
+9f4f48eb77a0	¡El bastión de [04%s] ha caído!
+384e725d30c3	¡Sube la moral de la unidad de [03%s]!
+2e1a45bac02b	¡Sube la moral de la unidad de [01%s]!
+3b126afd384a	¡Sube la moral de la unidad de [04%s]!
+7b00627c059c	¡Baja la moral de la unidad de [03%s]!
+54a51b0f3790	¡Baja la moral de la unidad de [01%s]!
+78ccf111c49a	¡Baja la moral de la unidad de [04%s]!
+8533f52c7e59	¡[01%s] ha derrotado a %d enemigos!
+f07c3cf14888	¡[04%s] ha derrotado a %d enemigos!
+3c43eae7b5da	¡Ningún enemigo me superará jamás!
+453a6d56e9fd	¡Mi poder pasará a la leyenda!
+ce2ca873d071	¡Tu poder pasará a la leyenda!
+4483628beb89	¡Contemplen el poder de los Sanada!
+f511d1e1d6e4	¡Ya nada puede detenerme!
+5eb5668db57d	¡De verdad asombroso!
+b9e3a622047a	¡Impresionante!
+8e1fc77e8b47	¡Combates con gran destreza!
+de9a59abc288	Me niego a acabar así...
+5eab99250350	Estoy en deuda contigo...
+a56e9a5055fc	¡Agradezco tu ayuda!
+a8951eb85d9d	¡Nunca vi semejante destreza!
+e151934dfa27	¡Eres el mejor espadachín de nuestra era!
+76d9d6c226de	¡Musashi, estoy en deuda contigo!
+e84c64211e3b	¡Ja! ¡Ahí va otro!
+45e2df1adbf2	¡Así es! ¡De mí se hacen las leyendas!
+b8395694352b	¡Vaya, vaya, cómo brillas!
+7e0dca285258	¡Sí! ¡Estoy que ardo!
+5a5bbbed32ad	¡Muy bien! ¡Que venga la emoción!
+69f580af4370	¡Parece que hoy no soy el único salvaje por aquí!
+16a2fec55c70	¡Bien! ¡Pongamos este lugar patas arriba!
+3503fc101a0f	Ay, no... No voy a morir aquí, ¿verdad?
+4ed57796a837	¡Gracias! ¡Te debo una!
+a4bd9fdff823	¡Así aprenderán, Yukimura! ¡Ja, ja, ja!
+14fb22d2f489	¡Ese es el espíritu! ¡Sigue así!
+7d314b4abfd3	Je, parece que me salvaste.
+e1167989e9ba	Vaya. Supongo que pelear por una causa también tiene sus ventajas.
+319da658c3ad	Vaya fuerza que tienes, muchacho.
+0c22e8bae2da	No le cuentes a nadie que me viste así, ¿sí?
+d31440bcae11	¡Qué bueno es tener cerca a alguien como tú, tío!
+757722c28e09	¡Muy impresionante, campeón!
+e56115336179	Sabía que podía contar contigo. ¡Después de todo, eres de la familia!
+dd387cbea7ee	Es así de simple.
+bcd17ecb6403	Mil enemigos... mil entierros.
+ba9717547bbb	¡Te has ganado mis elogios!
+1d110fb4ada3	Esto es solo una pequeña muestra de mi ira.
+4f9c7bf069e2	Victoria total. ¡No aceptaré menos!
+955aa269ff74	Mmm... Excepcional.
+998264ff1b9c	Parece que me eres de alguna utilidad.
+b97fdf055623	Hmph... Qué entrometimiento...
+5ae7613eca0e	Así que el destino aún necesita a Nobunaga después de todo.
+093fe7c1664a	Esperaré grandes cosas de ti, Mitsuhide.
+a28620b5111f	¡No te conformes con logros mezquinos!
+cd44515517df	Ja... Gracias por venir en mi ayuda.
+c18e5224a7ce	Nō, eres hermosa cuando masacras a la tropa.
+1f3392cfe7d7	¡En verdad, una esposa digna del Rey Demonio!
+8a854fdbdde3	Je, je... ¿Viniste solo a verme morir?
+bd62fb32dede	Ranmaru, deseo que permanezcas a mi lado.
+c6b8dd0fbdfd	Sigues impresionándome, Ranmaru.
+c92560025a22	Ranmaru, tú eres toda la defensa que necesito.
+5cd9c7268aa1	¡Hiciste mal en oponerte a mí!
+52b9765e734e	¡Soy el samurái más grande de este país!
+09d7162b97af	Tu destreza se recordará mucho después de esta batalla.
+77104ed40976	¡El mismo caos caerá ante mi espada!
+48099b3ae30b	¡Ahora serán testigos del verdadero arte de la batalla!
+ae53d0ff5d5a	Tus hazañas me hacen sentir humilde.
+ec0da3943db8	Eres diestro en el combate.
+78dfceb12789	Tomaré nota de tu habilidad.
+ee0646c9fc8d	Estamos en desventaja...
+28709aaff7cd	Pido disculpas por mi ineptitud.
+bc10ba1f2da6	¡Que los dioses tengan piedad de ti!
+c303117a403a	¡Necios mortales! ¿Cuándo aprenderán?
+1c68f4e39d4e	¡Has llamado la atención del cielo!
+a9f873612f4c	Vivir entre la muerte... ¡Magnífico!
+e2d6db29553b	¡Aún queda gloria por ganar! ¡Adelante!
+5cd4ffb12e00	¡El cielo brilla sobre ti!
+bdfe52646263	Me alegra que alguien haga interesante esta batalla.
+674ddcab26da	¡Gran Bishamonten! ¡No me abandones!
+70e6d315724b	Amigo. Disfrutemos juntos de esta batalla.
+afb76d114e7f	Eres mi digno sucesor en la guerra, Kanetsugu.
+3991359613ee	Bishamonten arde también dentro de ti.
+e20f856b774b	Sí, Kanetsugu... Valora siempre a tus aliados.
+0ae1f7e327b7	¡Te tengo!
+93a776f2111c	¡Oye, no fue tan difícil!
+52ef545e61bf	¡Vaya, contigo parece muy fácil!
+46fc74c9b5b0	¡Sí! ¡Bien por mí!
+156d32ee7b4a	¡Bonita y letal! ¡Así soy yo!
+7c643b5bb5c3	¡Eso fue muy impresionante!
+7d0f70c3ec91	¡Qué bueno que estás de nuestro lado!
+0d9a7d7c6f95	Ay, no. Esto no se ve muy bien...
+330f8207d4df	¡Gracias! Creí que era mi fin.
+798c1776f048	¡Mi amor, tu valentía no tiene igual!
+6cc279185c2e	¡Señor Nagamasa, es mi héroe!
+9fa0a8c6927c	Señor Nagamasa... Vino por mí.
+16b1bff4ff4a	Nadie te iguala, Katsuie.
+276b6a24ca27	Katsuie... Cuídate ahí fuera, por favor.
+6b02c0f15fd3	Oh, Katsuie, yo... Gracias, Katsuie.
+ea3080582250	Odio ensuciarme las manos.
+d5db449d47a2	Ay, ay. Qué poco femenino de mi parte...
+ea0479d758e6	¡Vaya! ¡Serías un tema excelente para una obra kabuki!
+a8acdc70554d	¿Te gustaría un bis?
+ad3c234a1cd6	¡Ja, ja! ¡Es hora de acelerar el ritmo!
+cddbe2b2b027	¡Sensacional! ¡Me late el corazón a toda prisa!
+cb7f3ce419d4	¡Vaya, pero qué ricura!
+6a832f1d40bd	¡Qué hermosa figura tienes!
+b1acf2cba9df	¿Nadie puede ayudar a una dama en apuros?
+9aa5744366bb	¡Tú sí que sabes hacer que una chica se sienta querida!
+994072207502	¡Sin rencores!
+76718f6733b3	¡Alto, fuerte y guapo! ¿Qué más se puede pedir?
+ec2eb0cf7089	Vaya si sabes pelear. De eso no hay duda.
+facc1e317dc1	Soy más que una cara bonita, ¿sabes?
+4f66ba59f5b5	Hay mucho más de donde vino eso.
+4d6a3a53e961	Nada mal, aunque lo diga yo.
+2a9164554e33	Contente un poco, ¿sí? ¡Me haces quedar mal!
+01db276434f1	Ay, no. ¿Lo último que veré en este mundo es un montón de tipos sudados?
+e3efb8520587	Oye, no soy menos hombre porque hayan tenido que rescatarme, ¿eh?
+2e9e3cdb3480	Vaya. Me gustan las damas que saben jugar rudo.
+d641b28cd15d	Tu destreza en batalla es casi tan hermosa como tú.
+144f3ef3a016	Gracias, preciosa. ¿Qué tal si te lo pago con un beso?
+0bba270a1d5c	¡Ese sí que podría gobernar el país algún día!
+825695b5025f	¡Buen trabajo, Masamune! ¡Muéstrales que va en serio!
+c64705a887d2	¡Gracias por cuidarme la espalda, Masamune!
+711e497fb517	¿Sabes? ¡De verdad que no hay nadie como tú!
+3a6a07cb29dd	Bien hecho, niñita.
+7c94f84c9a1f	Esperaba que me rescatara una gran belleza... Eh... ¡justo lo que eres tú!
+7c0cc174d9af	¡Luchaste bien!
+40b82375eedc	¿Cuántos hombres de mi edad conoces que puedan hacer eso?
+6f96e77dfd7a	¡Nada mal para tu juventud!
+7a6406fa1daf	Paso a paso, paso a paso...
+8ea44a2a14f5	¡Letal como el fuego! ¡Fuerte como la montaña!
+7545ba65db1d	Presentía que eras capaz de tales hazañas.
+39bdca233c47	¡Tus habilidades se desarrollan muy bien!
+f2dd5b741e94	¿Es aquí donde termina mi largo viaje?
+ddca74de5eef	¡Perdóname! ¡Me descuidé demasiado!
+59e47a8a4c1b	Tu fama no te hace justicia en absoluto.
+b8fcb2e51614	Quizá parezcas un tonto, pero veo que tienes verdadera habilidad.
+70443b72f9c4	Gracias por ayudarme, pero sigo sin querer jugar kemari contigo.
+312c921f8928	¡Nunca tuviste oportunidad!
+2305a83839cd	¡Así es! ¡Soy el más poderoso! ¡Yo!
+30934898b137	Eres un digno samurái.
+59b5c7a3705e	¡¿Qué te pareció eso?!
+1b2cc87c834a	¡¿Vienes a que te destruya?!
+8efffe016ca5	¡Tienes una suerte impresionante, lo reconozco!
+5d8cff0aba6b	¡Buen trabajo, para alguien de tu estatura!
+0e241fbe8232	Hmph. Nada mal.
+44aa30812ff0	¿Me hacen retroceder? ¡Imposible!
+dd156de2f3d4	Sí, gracias por la ayuda...
+c60ebc493a3c	Supongo que debo darte las gracias.
+a2d9339c03a5	¡Magoichi, eres aún mejor tirador que yo!
+7c30ca088556	¡Vaya si sé elegir a mis aliados!
+3748d8a5f781	Me las arreglaba muy bien... pero gracias de todos modos.
+b6e4e641be6b	Oh... ¿Ya se acabó?
+f841b419b553	Ya domé a Nobunaga. Todos los demás son pan comido.
+6e8d882c99c0	Tu nombre merece recordarse...
+434415890cec	Apenas estoy entrando en calor.
+0d75e1eb927f	Hay de sobra para todos.
+1569a3efb112	Me dejas sin palabras...
+23d0ef8dcd87	Hm, tienes más fuerza de la que aparentas.
+ac46099aa1fb	No puedo caer ante un enemigo tan indigno...
+5cfe079334b2	Has venido a ayudar. Eso me complace.
+d25250fea1c4	Ohh, viniste por mí. Qué lindo.
+91df38ba8194	Mm, me encantas cuando estás cubierto de sangre.
+a43c0326c089	Nada mal... Pero hará falta más que eso para complacerme.
+86e5ecb6b06e	¿Sembramos juntos el sufrimiento, amor mío?
+bd6d081439f6	Objetivo eliminado...
+463c7db94c38	Con qué facilidad las sombras se tragan la vida...
+87304c6740d4	La luz brilla con fuerza sobre ti...
+bf1696c2a227	Las sombras no tienen forma, y por eso no tienen debilidad.
+91b3c22161f3	La oscuridad consumirá todo a su paso...
+58a2b714dceb	Has cumplido bien con tu deber.
+16293e85b4d5	Cuánta destreza...
+b287b84b7520	Bien hecho...
+00df6cc7f3ea	Quien trabaja solo, muere solo.
+c7fd3f8eca6f	Hasta las sombras son vulnerables cuando las sacan a la luz.
+e3ba7995e5fa	¡Con cada victoria me hago más fuerte!
+5c564587915f	¡He dominado el camino del samurái!
+7b6ce07779ae	¿Me enseñarías tus métodos?
+f41cb1178ef8	El frío acero de mi espada ansía sangre tibia.
+e7e35c8db22e	¡Ranmaru causará estragos en el campo de batalla!
+93841f4d7d03	¡Todos seguiremos tu ejemplo!
+120147ae6aaa	¡En verdad eres un samurái de gran destreza!
+b3fd2726ba00	No temo enfrentar la muerte con honor.
+10ba49f2ab36	Me honra que hayas venido a salvar a alguien como yo.
+e8198ec8491a	Es un honor luchar a su lado, Rey Demonio.
+96c40099b465	¡Señor Nobunaga, en verdad no tiene igual!
+e68e543bfdbb	¡Señor Nobunaga...! Perdóneme, por favor...
+b80491f29706	¡Te lo mereces por estorbarme!
+83229c027c7b	¡Si esto sigue así, todo el país podría ser mío!
+f7e567e0fcca	¡Parece que ya le agarraste la maña!
+b4f2ee19c4a0	¡Ja, ja! ¡Miren cómo voy!
+903cd78342bd	¡Permítanme llevarlos a todos a un hermoso sueño!
+4d45f83e9ffa	¡Impresionante! ¡Ya veo cómo llegaste hasta donde estás!
+f08147ef919b	¡Qué bonito trabajo haces ahí fuera!
+f940d8dbd647	Un poder así es raro de ver en el campo de batalla...
+f9551404994d	¡Agh! ¡¿Qué pasó con mis refuerzos?!
+4f813b050077	¡No, de verdad, odio causarte tantas molestias!
+692f785985b9	¡Uf! ¡No sabía si iba a salir de esta!
+e9c03f45411c	¡Magoichi! ¡Pasas de un enemigo a otro como con las mujeres!
+e4f81562261d	Hm... Esa arma tuya bien podría ser el futuro de la guerra.
+8ac9566ec5ec	¡Qué bien haces de granuja honorable, Magoichi!
+b5a49f384f0d	¡Mitsunari, quiero que me sucedas cuando me esté pudriendo bajo tierra!
+66f090f1389d	¡Ah, Mitsunari, llenas de orgullo a este viejo mono!
+c39bbd73a129	Siempre puedo contar contigo cuando te necesito, Mitsunari.
+fe1e78999435	¿Vieron eso, muchachos? ¡Tengo la mejor esposa de todas!
+bbb3048d676e	¡Oh, Nene! ¡Te amo!
+097632ada501	Dulce, dulce Nene. ¿Qué haría yo sin ti?
+a55fef9b7b6a	El viejo estaría orgulloso de verte ahora.
+b368e8f14725	Así se hace, Toshiie. Forja tu propio camino.
+b788beefc026	Toshiie, tu lealtad está fuera de toda duda.
+fdb3469c8d19	¡Soy un hombre de poder sin igual!
+22189d6882c1	¡Soy el guerrero más fuerte de Japón!
+24d7eabd5367	¡Tu destreza se mide en barriles de sangre enemiga!
+d1b69c646dc9	¡Declaro mi poder a los cielos!
+c616d5f2694f	¡Mi poder no conoce límites terrenales!
+d32347bef586	¡Impresionante! ¡De lo más impresionante!
+c82bec37a7f4	¡Has avanzado mucho en el camino del guerrero!
+d6c3a8593777	¡Alabo tus talentos, samurái!
+d7e19eb6ed05	¡Nunca me rendiré! ¡Nunca!
+8b819f3f08ef	Quizá debí reconocer mis propios límites...
+6223efd1a8bd	¡Mi señor, sus habilidades igualan a las de los dioses!
+b29d6037b870	Nunca deja de asombrarme, mi señor.
+89117b39820f	Mi señor, perdone mi descuido, por favor.
+36bfe6d320ee	¡Ina, un día quizá tu poder supere al mío!
+149733098e20	Bien hecho, Ina. Pero aún te queda camino por recorrer.
+511b94e45799	Ina, te has convertido en una gran mujer...
+30550d2254f6	¡Otro que cae en mi camino a la victoria!
+f81c951c310a	¡Haré lo que haga falta para lograr la victoria!
+854d5b2e8ed4	¡Tus habilidades son extraordinarias!
+c93f8bd0fa44	¡Nadie escapa del alcance de mi arco!
+660a170ec18c	¡El alma del guerrero arde en mi interior!
+a614faf8ad5e	¡De verdad impresionas!
+eb6bd2d7c81e	Tu fuerza me impresiona.
+815dad2ab7ba	¡Eres más que digno de mi respeto!
+eb144f8ed55c	¡No! ¡No debo decepcionar a mi padre...!
+2e04f3c0da31	Agradezco mucho tu ayuda.
+5ba26b4cf166	¡Padre, hasta los elementos se asombran de tu fuerza!
+f2d19b1e90d2	¡Nadie puede cerrarle el paso a mi padre!
+2d222f65abc8	No debí ser tan imprudente...
+768508059315	¡Que todos sus vasallos sigan su ejemplo!
+61cdfe11269d	¡Mi señor, es usted de lo más impresionante!
+2cabf788542e	Mi señor, agradezco su compasión.
+5420faac74fb	¡He superado otro obstáculo!
+d75c8b16eb4f	¡Cuando llegue el momento, Japón será mío!
+60f4bf7f2841	¡Recuerda templar la ambición con una dosis de cautela!
+e617d9bcf12e	¡Contemplen la fuerza de los guerreros de Mikawa!
+5206ffa8c4c1	¡Todas las unidades, síganme a la victoria!
+471b9a533df9	¡Espléndido! ¡Me esforzaré por lograr lo mismo!
+fcafa10ee4f6	Buen trabajo, pero aún queda mucho por hacer.
+63505e176102	Recuerda: despacio se llega lejos.
+d2f2cd4009ea	¡La paciencia es la clave de toda batalla!
+1fe339895241	Gracias por tu ayuda.
+4957042816f2	En el campo de batalla todos debemos ayudarnos.
+e7ac2e25bd8a	Debo decir, Masamune, que eres de lo más precoz.
+377fadcd3474	¡Bien hecho, Masamune!
+7ba06dc80025	Gracias por el refuerzo. Te recompensaré generosamente.
+ba79f3bf4609	Los Tokugawa siguen en pie gracias a ti.
+ccd9b431b009	Sé que siempre puedo contar contigo cuando te necesito.
+4fe2c4f7af55	Hanzō, una vez más te debo la vida.
+01e2689071f7	¡Tadakatsu, igualas incluso a los guerreros de antaño!
+c45e08865d4d	Soy muy afortunado de tener un vasallo tan digno.
+5aa0af0d5173	Un líder solo es tan bueno como los vasallos que lo siguen.
+483de6440f1b	Señor Kotarō, ¿acaso los propios dioses le dieron su fuerza?
+fc87ac65cfd5	Una fuerza tan increíble... ¿Hay algo que no puedas hacer?
+2f2be83cd7dc	¿Cómo podré pagarte esta deuda?
+8ac4c067db0e	Debería dejar de esperar tanto.
+2ec8e1406dd8	Hago que parezca fácil ahí fuera.
+dceac17c5ab3	Todo eso, y ni siquiera me despeiné.
+69f637ab4add	No puedo enorgullecerme de algo tan insignificante.
+92c3814d680a	¡Pocos pueden hacer esto y verse tan bien como yo!
+7fcf454ed3ad	Un papel respetable, comparativamente hablando, claro.
+58c8cd0e97b3	Mi plan es llevarme la gloria mientras tú haces todo el trabajo.
+cb7a2071a84c	Hmph. Nada mal, aunque lo diga yo.
+3720fb861226	¿Hay cosas que ni siquiera yo puedo prever?
+2f348742b5ec	¿Desde cuándo te di permiso de ayudarme?
+deb56c5506f9	Bueno, supongo que por esta vez tengo que darte las gracias.
+e497f16485aa	¡La lanza de Yukimura no tiene igual en el campo de batalla!
+07081499f48b	Yukimura, nunca dejas de asombrarme.
+947709fddec6	Perdóname... Gracias por venir en mi ayuda.
+98fe5ba89557	Preveo grandes cosas para ti, pese a tus humildes orígenes...
+c5427941f546	¡Señor Hideyoshi, estoy impresionado!
+12ca41b6f402	Señor Hideyoshi, estaré siempre en deuda con usted.
+10d91e6569c3	Sakon, tu sabiduría y tu valor no tienen igual.
+6454bba2ed4d	Sakon, cuento contigo.
+0f6382a253a6	¿Cómo pudo pasar esto? He fracasado.
+e4f548b89f82	En batalla, uno debe ser fiel a sus creencias.
+1b68752a3118	Nada sustituye a la determinación y al puro esfuerzo.
+298572b9cd0c	No hay camino más honorable que el del samurái.
+67eed0d07a9e	¡Ni el rival más valiente puede con la rectitud!
+dc257f7ddb1c	¡Blando mi lanza en nombre del bien!
+b4341d9d2d88	¡Espléndido!
+e2f0b698dd36	¡Has recibido el don de una gran destreza!
+cd1e33a7add8	Me honra tener a tu fuerza de mi lado.
+bba025593871	Este bien podría ser el fin...
+43c69da1dcd3	Gracias por la ayuda.
+e96dae0b6a1c	Lamento haberte causado tantas molestias. Perdóname.
+6d8608505a92	Mi amor por ti es más fuerte que nunca.
+e5125717ff1a	¡Soy yo quien debería protegerte!
+a3e8f61a5735	¡Sigan formándose y yo seguiré derribándolos!
+d7d0835fe19d	¿De qué sirve la estrategia sin la fuerza para realizarla?
+8d59e52ff008	¿Qué tal una carrera hasta los 2,000?
+711268ab4962	¡Ja! ¡¿Cuándo tendré un verdadero desafío?!
+2456b3468507	¡Mis mejores estrategias están por venir!
+c1a1b707cef0	No hay palabras para tu poder en el campo de batalla.
+9ced6056070e	¡Así es como se hace!
+354045b460d7	¡Ja, ja, ja! ¡Lo estás haciendo genial!
+c42ebd831e1e	¿En qué me equivoqué?
+27d1572ab1ab	Justo iba a pedir tu ayuda.
+5fda6f59ac72	Gracias. Muchísimas gracias.
+29797575fbc1	Por algo lo llaman el Tigre de Kai.
+81e1a7545f57	¡Como el buen sake, usted mejora con los años!
+adca84a9b3ef	Señor Shingen, sus estrategias no tienen igual.
+cf03a183f8ac	¡Maravilloso! Elegí bien a mi señor.
+e2a2ddb4e35d	¡No lo parece, pero peleas muy bien!
+9b3cb355c6f9	Algún día te devolveré el favor.
+56c09a884098	¡Ya no hacen oficiales enemigos como los de antes!
+41412c6cc97e	¡Por eso me llaman Shimazu el Demonio!
+79b507fad857	¡En todos mis años, nunca vi una fuerza igual!
+2021a019b076	¿Por qué crees que me llaman el Demonio?
+0185c65283e6	¡Golpearé tan fuerte al enemigo que le dará vueltas la cabeza!
+6f8f1bea430a	Me falta mucho para poder igualar tu poder.
+a345780e2bdb	El valor es una virtud clave para todo samurái.
+591673bf8484	¡Estupendo!
+7fc3861f384d	El miedo a perder le da sabor a la batalla.
+563e966ccfb8	Agradezco estos refuerzos.
+1f813e2f7457	Has llegado. Ahora, a recuperar lo que hemos perdido.
+f07eb6e81e15	Qué destreza, en verdad eres la flor del campo de batalla.
+8815295c40e1	Ah, eres una cosita muy linda, ¿verdad?
+4c5017619f3f	¡Hmph! ¡Salvado por una mujer! ¿Qué les diré a los muchachos?
+0cc100770457	Aunque odie admitirlo, te has vuelto leyenda.
+eeee70431274	¡Percibo en ti también el espíritu del demonio!
+7b6f77ad9a40	Ayudar a tu enemigo jurado... Hay grandeza en ti.
+fee2a8cd6162	¡Verás que no hay nadie más duro que yo!
+8dcfdec44b2f	¡Reto a cualquier hombre a hacer lo mismo!
+1309499da947	¡Tus esfuerzos solo me motivan a hacerlo mejor!
+11b27d7e108b	¿Esperabas menos de mí?
+d96a11fe02e2	¡Los Tachibana llevan gracia y belleza a cada batalla!
+7c13de2a4388	Dicen que los buenos oficiales son los mejores guerreros.
+53de139fd982	¡Bien hecho! ¡Pero no olvides mantenerte alerta!
+9052af7db7a6	¡Me encanta luchar a tu lado!
+d6464662463b	¡No flaqueen! ¡A los Tachibana nadie los vence!
+54f9236f2698	G-gracias... por la... ayuda...
+dce9f8c904d9	Qué vergüenza... Debo reconocer tu destreza.
+3d54a1e06d33	Parece que tu sed de sangre no tiene igual.
+24c6ebca5b96	Gracias. Sin embargo, esto no cambia nada entre nosotros.
+7b71c1887831	Motochika, has tocado la marcha fúnebre de esta era.
+76900635aac2	Sigue tocando, Motochika.
+e33908271a0e	¡He abatido a otro en nombre de la justicia!
+50dc0e5cf33c	¡La justicia es un escudo impenetrable!
+0ccd295fee25	¡La rectitud vence a los malvados en toda batalla!
+b9a29ee71898	¡El amor y el honor son la base de toda fuerza!
+471b692b05f2	Es solo la recompensa por mi honorable servicio.
+423ba9e978bf	El cielo sonríe a los justos.
+26c30edf4a1f	He sido testigo de tu entrega en la batalla.
+948eeccfc1b1	Veo que conoces bien las artes de la guerra.
+8420f6cf957f	¡Resistan! ¡Aún podemos ganar!
+156a9d77384e	¡Llegaste justo a tiempo! ¡Te lo agradezco!
+78d260966e3f	Temía que el honor y la justicia me hubieran abandonado...
+650c0e0a8829	¡Con tu fuerza y mi honor, somos invencibles!
+9b72366a42fa	¡No esperaba menos de ti, Keiji!
+61c293d7a02c	¡Sabía que vendrías!
+18a229ac2282	¡El señor Kenshin es la viva encarnación del gran Bishamonten!
+214f1a4db554	¡Nadie resiste a la justicia! ¡El señor Kenshin es divino!
+5a82429e1697	Estoy en deuda contigo para siempre.
+ef93c8ff5d42	¡¿De verdad hice todo eso yo sola?!
+b70f8c3df6a2	¡Vaya, ¿desde cuándo soy tan fuerte?!
+5804c4fa3d0d	¡Empiezas a darme un poco de miedo!
+fd6604a3818d	¿Ves? ¡Mira lo que puedo hacer!
+f2437d6c7a32	¡Ay, qué divertido es esto!
+f8b8607a5c93	¡El bien siempre triunfará sobre el mal!
+70f5aa8bbedd	Oye, ¿me lo enseñarías algún día?
+894298243d2a	¡Vaya, tienes mucha más fuerza de la que creía!
+e2b61c72c743	¡Oh, oh! ¡Ahora sí estamos en problemas!
+c441dd0190c9	¡Gracias! Me hacía falta.
+ebd6f271f6d1	¡Amorcito, eres el hombre más guapo de todo el país!
+8333dfc8b6ca	¡Cariño, nuestros hijos van a estar muy orgullosos de ti!
+be772de7d274	Amorcito, perdóname por darte tantas molestias.
+0559bae21d90	El enemigo se desmorona ante mí.
+d667da2cbcd8	Que el mundo se hunda en un pozo de caos.
+b3ec58b6578c	Es agradable ver a alguien más tan entregado al caos.
+aeebb579231f	Hmph... Este campo de batalla será un páramo glorioso.
+10e60b23463a	Ja, ja... El mundo tiembla ante mí.
+3e56e5645ffe	Ja, ja... Ha llegado la oscuridad.
+83e05644bc7d	A este campo de batalla le hace falta un poco de caos.
+28dccf1f6432	Ja, ja... Qué interesante...
+d23ba2319dcc	Arrasemos juntos este campo de batalla.
+bf77e3c3bb92	¡Soy invencible!
+ebd0eb5cfba6	¡Mi dominio de la espada no tiene igual!
+5ac8c7369f87	¡Cuando yo no esté, quizá llegues a ser alguien!
+7fb0036bb419	¡Nada iguala a mi espada!
+c1a2d229c491	¡Un paso más cerca de la grandeza!
+acdd848c50da	Supongo que no eres pura palabrería.
+c062bce6a11c	Debe de ser duro para ti no tener mi talento.
+66ed8dd20817	Casi podría aprender un par de cosas de ti. Casi.
+39881ba91888	Parece que hasta yo tengo mis límites...
+618706b14bf0	Gracias. No puedo creer que necesitara ayuda...
+b98f8daa83dd	Es como si te movieras en otra dimensión o... algo así.
+7f4b1e72888a	¡Tu espada no se alcanza ni a ver!
+aae0d79d86ca	¡Oye, no necesito tu ayuda! ...Pero gracias de todos modos.
+e6295518fc61	¡Anótame ese a mí!
+46832a5d3ff0	Nadie me iguala... salvo el mismísimo Shibata el Demonio.
+0b026364b21c	Con tu poder, podríamos devolver la grandeza al nombre Shibata.
+7f1e49db3d65	¡Me estoy haciendo un nombre!
+109902820316	No olvidarás mi nombre tan pronto.
+c63e02ce034a	Tú marcas el ejemplo que todos debemos seguir.
+04734335873c	Eso sí que es impresionante.
+b14c40eaebd8	¡Te estás haciendo un nombre!
+d77b54f50168	¡Voy a necesitar que me echen una mano!
+0d567fc00ac9	¡Nunca olvido un favor!
+353d1d37937e	Gracias. Te lo pagaré cuando llegue el momento.
+d9b8bfa21a01	¡Contemplen el poder de Shibata el Demonio!
+aa565bf4c409	¿¡Vieron eso!? ¡Todavía lo tiene!
+eb3654b230fe	Lo siento... Te he vuelto a fallar...
+955f95547df6	Cuando te veo así, sé que tomé la decisión correcta.
+6e91d3dafbe3	Nada mal, Mono.
+57f32bd23974	Argh... No quería que me vieras así.
+c82715910664	Está bien, Keiji, lo admito. ¡Eres imparable!
+d999b514f15c	¡No voy a dejar que te lleves toda la gloria!
+c55f2d4852f3	¡Maldición! Ahora supongo que te debo una.
+035636ef2911	Estás acabado.
+eb5d20dc988d	Mi nombre resonará en la historia.
+6526dd461319	La historia inspira gracias a gente como tú.
+c40a0ef3d83a	Nadie olvidará mi nombre.
+0f1a9820f366	Es hora de que el murciélago muestre los colmillos.
+0a7e4d1489fc	Excelente.
+72df5f6b4e0b	Mmm, impresionante.
+7612729ba121	Muy bien.
+ec5742eeef1a	Si mi nombre ha de desaparecer aquí, ¡que así sea!
+542b508a37d7	Te doy las gracias.
+b647353b714a	¡La diosa del trueno ha descendido a la tierra!
+2bb5ab226a84	Tu trueno estremece el campo de batalla.
+afd140315eea	Es un honor que me rescates.
+f592d3445622	¡Ja! ¡Devoren al enemigo entero!
+794959fd5919	Un verdadero demonio del campo de batalla.
+27a669efc766	¿Me rescata el demonio...?
+9d13f11439b5	Espero que no te haya dolido mucho.
+f4064bf58bfd	No lo entiendo. ¿Cuándo me volví tan fuerte?
+9d0efe26d6e5	¡Quizá debí aprender de ti!
+b9b1f10e43f5	¡No se sientan mal! ¡Estoy aprendiendo mucho de todos ustedes!
+c2d9b4b839d7	¡Es hora de lucir lo que he aprendido!
+763708d417b2	Podría aprender mucho de ti.
+805b505dedbc	¿Cómo llegaste a tener tanta fuerza?
+5b962c6412b5	Vaya, tienes más fuerza de la que creía.
+79272a60009b	Quizá aquí termina mi viaje...
+9c95a3e50810	¡Muchísimas gracias! ¡Me salvaste!
+773be0e5981b	¡De ahora en adelante, somos amigos!
+97b119a030c3	¡Para mí siempre serás el número uno, Mago!
+701495fe12c4	¡Eres increíble, Mago!
+63ee14d6affd	¿Viniste por mí, Mago? ¡Qué feliz estoy!
+bf6e6c83de4a	Vamos, no te enojes.
+799a2e534a13	¡Ni con la espada ni con la pelota me supera nadie!
+ebca362fad79	¡De verdad alguien digno de jugar conmigo!
+306cd5f824b8	Observa mi delicado juego de pies.
+3314f66ad8ed	Eso basta como calentamiento para un atleta nato como yo.
+178b4c60e0f3	¡Muy, muy impresionante!
+7260bc95425f	Muy bien, muy bien.
+597aec93735d	Ohh... ¿Crees que podrías usar esa destreza en el kemari?
+5d950c7b3565	¡Oh! ¡Que alguien me ayude! ¡Ayúdenme de inmediato!
+74b8221263ba	Hoy es un día vergonzoso para mí.
+7b4deab0e0ef	Uf... Eso fue de lo más desagradable.
+78b84f11472b	¡Nadie iguala el poder de los Takeda!
+e4231c810be5	¡Magnífico trabajo, viejo!
+60cf66a0764a	En el fondo, el Tigre es un alma generosa.
+22fc5b268423	¡Un hermoso final!
+3b737b62587c	De verdad no hay nadie que pueda detenerme.
+4fc0bdb1d88e	Ah, ver tanto dolor y destrucción me da tanto placer.
+e2c6921c935e	Quedan tantos pobres necios por cortar.
+ace5d7de8876	Je, mi espada clama por sangre.
+9fc63ef49914	Espero que el enemigo sufriera inmensamente.
+2e74fa2e176e	La vida escurriéndose entre tus manos... Qué sensación maravillosa, ¿verdad?
+8ea31b1b6103	Buen trabajo. Ahora ve y dame más... más... ¡más!
+bdff90c7e02c	Je, je... Por fin empieza el juego.
+3e441e330df8	Veo que aprecias lo sagrado de mi misión.
+b445ffcb9882	Musashi... De verdad eres el único digno de estar a mi lado.
+c104f8be0b0a	Musashi... Tu espada es en verdad magnífica.
+c0e15ea0fb50	Parece que me necesitas tanto como yo a ti.
+5bf0ba56137d	Otra mala imitación de un guerrero.
+433ec7aa3eb5	Sigo en la cumbre de mis fuerzas.
+9d1002d2a229	¡Esta era es tuya!
+e41c73844988	¿Esto es todo lo que pueden hacer?
+1fb8ca4d198c	¡Soy Shibata el Demonio! ¡Tiemblen ante mí!
+64423e09110c	Mantente alerta. La batalla aún no está ganada.
+be4e29588a86	Deja las celebraciones para después de la batalla.
+1309be659ac8	Hmph... Así que no eres del todo inútil.
+c295a2fcc49e	Las olas de la historia... Siento su fuerza...
+d7af06fd89ed	No te pedí ayuda.
+17ee82a7fffa	¡Que me ayude alguien como tú!
+92510b53a4b9	Sabía que eras capaz de llegar a estas alturas.
+8518a8c02a54	Vamos, Toshiie, no aflojes todavía.
+e4eaba86a6aa	¡Debiste dejarme!
+9572da433185	Goza del favor del cielo, mi señora.
+3e6d476e796a	Mi señora, conserve sus fuerzas, por favor.
+f347c777fa53	Me honra, mi señora, cuando yo solo mancho su nombre.
+0adb75ded88b	Como una diosa...
+6b8ee08931e0	No soy digno de elogiar tanto esplendor.
+6b29ca3e1e0f	Oichi... Debiste dejar morir a un viejo inútil como yo.
+ef2ed3b56262	¡En verdad sabes combatir!
+0361f7c47781	¡Qué destreza en el combate!
+ed11686e2200	¡Lo has hecho bien!
+06cdb1f3039d	¡Yo también seguiré tu ejemplo!
+2d78f6dd4d9d	¡No aguanto mucho más...!
+02a3cfaf9036	¡Gracias! ¡No lo olvidaré!
+a1d982684d41	¡Estoy en deuda contigo!
+959b8f4afae9	¡Yo te enfrentaré!
+b9d3c9d3080c	¡Dependeremos de tu poder!
+148a473cb739	¡Es un orgullo verte en batalla!
+8576cb2b39c7	¡Eres muy valioso para este ejército!
+3eedc9079fb3	Increíble...
+d87762bc0712	¡Necesito ayuda! ¡Ahora!
+e35f072518e1	¡Te agradezco tu ayuda!
+7d520272ca02	¡Me salvaste!
+c1cc540f1e27	¡Cuidado! ¡Allá voy!
+1aae7fb3194a	¡Serás una leyenda!
+4abca2481006	¡Me inclino ante tu destreza!
+bb8fe160241d	¡Me impresionas!
+2a0a756e034f	¡Parece que tienes algo de demonio!
+b1e0a4f3a49c	¡Debo... mantenerme... fuerte!
+921a838d0cd0	¡No pudiste llegar en mejor momento!
+1183c624c4d1	¡Te lo agradezco de verdad!
+ee3bdc2ef2cc	¡No me decepciones!
+9b437b33fcd5	¡Excelente! ¡Simplemente excelente!
+9c0fc6bef851	¡Qué asombrosa destreza!
+56d60329961b	¡Una espléndida muestra de fuerza!
+ab9f013d249a	¡Un combate ejemplar!
+f3dfce42d1b8	Esto no augura nada bueno...
+8811b0fe0e1f	¡Por favor, dime cómo puedo pagártelo!
+309ac28a92bb	¡Te recompensaré generosamente por esta ayuda!
+f501f6f927be	¡A ver si te atreves a tomar mi cabeza!
+4000982f8b66	¡Nunca vi una fuerza igual!
+65d5d20dc142	¡Eres aún más grande de lo que imaginaba!
+cfc7ea6cfc1a	¡Prometes mucho!
+7837fc4d5396	¡Me recuerdas a mis días de juventud!
+f0e9d9caa265	¿Nadie te enseñó a respetar a tus mayores?
+72016a60478f	Perdóname. No soy digno de tanta atención.
+c41bf2f38cd9	¡Gracias! ¡Le alargaste un poco la vida a este viejo!
+55ac35be0b0c	¡Mide tu destreza con mi experiencia!
+a94cc969da5c	¡Ah, de alguien así vale la pena presumir!
+ec6d49236171	¡Yo también espero llegar a tener ese poder!
+f04e4a0de6e8	¡Increíble!
+0c89495d404f	¡Qué maravillosa forma de combatir!
+8f61ff8eeb1f	¡Lucharé hasta la muerte!
+ae3c2e8f3ecf	Parece que dar lo mejor de mí no basta...
+a90c410a8a46	¡Debo agradecerte las molestias!
+e45eac8078c2	¡Prepárate!
+022eb8c208bd	Ohh, esto se está poniendo muy peligroso. ¡Nos vemos!
+cfdadc576932	Estoy herida... Tendrás que seguir sin mí, dulzura.
+c69c5ed7438e	Por ahora debo retirarme... ¡Perdóname, por favor!
+3e9e3b92b64a	Lo siento, pero ya no puedo acompañarte.
+52a45b864461	Perdón. Primero tengo que defenderme yo.
+7c2a39fbd106	Me encanta matar contigo, pero debo irme.
+26d20654aa98	¡Maldición! ¡¿Cómo pudieron vencerme así?!
+56646486e632	Me quedaría más si pudiera, lo juro.
+ad7a7bf9685b	Que gobiernes... el país...
+6570d52ac152	No puedo... seguir...
+13e2cfaec92e	Que el... país sea tuyo...
+fecf3f3652c8	Por favor... ten cuidado...
+48b75a73dd31	El país será tuyo...
+1534e741f021	El resto... queda en tus manos...
+bc97310298f6	Buena suerte... en tu misión...
+b44e0bd8387c	Ha llegado mi fin...
+32c27dd42959	Así son las cosas...
+d0821eb4167a	Que gobiernes el país...
+2b7aaa096738	Por favor... cuídate...
+68f78d1eea05	Ruego por que estés a salvo...
+2a7772dcf106	No pierdas tu tiempo conmigo...
+e2beab828a3d	Que el país... sea tuyo...
+bc574f26ac89	Dejo el resto en tus manos...
+42326d454b67	Ha llegado mi hora...
+3972f4f9ea7f	Cuídate...
+00f02a37a163	Te deseo éxito...
+01cce1cad6dd	Por favor... sigue sin mí...
+8c94f6d58112	Por favor, conquista este país...
+6a83bf5c0133	Se nos acabó la suerte... ¡El comandante aliado... se ha retirado!
+ff60a101a081	¡Esta ronda es un torneo de eliminación directa!
+dc45129ea1d1	¡Derrota a 5 rivales seguidos para llegar a la final!
+0fcdb1c2b7d7	Y ahora, el primer rival de [03%s] será...
+68279d70e9c9	¡[01%s]!
+ae83d2e49aa1	¡[03%s] ha vencido al primer rival!
+eb26fcc2a5da	Y ahora, el segundo rival de [03%s] será...
+b26a5a212eca	¡[03%s] suma dos victorias consecutivas!
+6f1d4d1de307	¡Casi parece demasiado fácil!
+b5a58682d6a0	¡Vamos a la mitad del camino! Y el tercer rival es...
+8d0385e0bce5	¡Y con ese van tres rivales para [03%s]!
+e2315d6f996c	¡¿Quizá eso fue solo el calentamiento?!
+33158f72fbf3	¡Solo quedan dos rivales! Y el cuarto rival es...
+677385747222	¡[03%s] ya ha derrotado a cuatro rivales!
+6f725df014f7	¡Una victoria más y tendrá su pase a la final!
+720523f7e055	Y el último rival es...
+22e6b0e0d246	¡[03%s] ha derrotado a los cinco rivales!
+8634e0761adf	¡No puedo esperar a ver más de esto en la final!
+0d38138016ed	¡El público vino a ver un combate reñido, y eso fue lo que tuvo!
+6a4ac66461e7	¡Toma un poco de arroz de parte del público!
+888b79d62efc	Sigamos. ¡En la final te esperan desafíos aún mayores!
+e922750067e5	¡Hasta yo tengo ganas de ver a [03%s] ganarlo todo!
+efac20c5184b	=
+5906720dd11e	¡[03%s] asesta un golpe impresionante! ¡Esto podría acabar pronto!
+31fa61065a65	¡Una maniobra impresionante! ¡Parece que de verdad afectó a [01%s]!
+9cb49eb9ac1d	¡Ese lo sentí hasta aquí arriba! ¡[01%s] se tambalea!
+339560cf16b1	¡[03%s] sabe muy bien cómo desatarse en el campo de batalla!
+2e81c8201033	¡Parece que [03%s] quiere acabar esto de un solo golpe!
+6dfca85647d6	¡[01%s] está viendo estrellas! ¡¿Será este el fin?!
+cee909db4643	¡Eso tuvo que doler! ¡La cosa pinta muy mal para [01%s]!
+143b4f59b3eb	¡[03%s] no muestra ninguna piedad!
+2ae9d43dcbf5	¡[03%s] tiene la victoria al alcance de la mano!
+1ae102b4b81d	¡[03%s] busca terminar el combate en tiempo récord!
+573e1dad772d	¡Las puertas se han abierto!
+2c58347304a5	¡La puerta se ha abierto!
+5de2eb75b7c2	¡Las escaleras se han abierto! ¡Sigue al próximo piso!

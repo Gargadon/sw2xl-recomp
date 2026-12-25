@@ -1,0 +1,2453 @@
+925b83e300ab	Como tu rival usa Samurai Warriors 2, los personajes nuevos de Samurai Warriors 2 Xtreme Legends no están disponibles.
+78fcc67e0efa	El perfil de jugador ha cambiado. El juego volverá a la pantalla de título.
+83684b67a97c	No se ha elegido un dispositivo de almacenamiento. ¿Continuar?\nHace falta elegir uno para guardar o cargar datos del juego.
+c439c0b791b9	Puedes elegir un dispositivo de almacenamiento con "Guardar / Cargar" en el menú de opciones y pulsando luego el botón ðB.
+34bc0abff42b	El dispositivo de almacenamiento elegido se ha desconectado. Hace falta elegir uno para guardar o cargar datos del juego.
+5d28f2639c4e	El dispositivo de almacenamiento elegido se ha desconectado. Elige otro dispositivo.
+dce88fbd41e6	No se ha elegido un dispositivo de almacenamiento. Hace falta elegir uno para guardar o cargar datos del juego.
+bf28934df06c	No se encontró un dispositivo de almacenamiento. Hace falta elegir uno para guardar o cargar datos del juego.
+3e2f5be7b920	Hay más de un perfil de jugador con la sesión iniciada. No se pueden guardar ni cargar datos del juego.
+62613ea87d66	No hay ningún perfil de jugador con la sesión iniciada. No se pueden guardar ni cargar datos del juego.
+e349899c60f0	Racha: %6d victorias
+e103e0c0784b	Puesto %d
+651f5dede049	El juego volverá al menú principal. Se perderán las cuotas de entrada y de encargo. ¿Continuar?
+8ec710fb3481	El juego volverá al menú principal. ¿Continuar?
+09cfa3444c8e	ðLElegir arma  ð@Equipar  ðAVolver
+3d5dc374c00d	ðLElegir  ðMElegir personaje  ð@OK
+bd385637b8e4	ðLPágina  ðAVolver
+bf6c9dbe5b2e	ðLPágina  ðMLista  ðAVolver
+1f70ab61ac5a	ð@Siguiente  ðAVolver
+813555842616	ðNElegir  ð@OK  ðAVolver
+12f525c6befd	ðLElegir  ðMRanking  ðCAmigos/Todos  ð@Tarjeta de jugador  ðAVolver
+1ddeab3fc28f	ðLElegir  ðMRanking  ðCAmigos/Todos  ðBYo  ð@Tarjeta de jugador  ðAVolver
+72d6ddef95d4	ðLElegir  ðMCambiar  ð@OK  ðAVolver
+b11030c43680	ðLElegir  ð@OK  ðAVolver
+36c862b5d5ec	¡Prepárate para la revancha!
+bcaa1595d010	¡Se ha encontrado un rival!
+b4c9e6e8593f	  Propio    
+907985570e7d	   Rival    
+c2ca40e29f81	Propio/Rival
+fa18725b9659	Impide que el rival use órdenes (45 s)
+656b862a36b5	Baja la defensa de los enemigos y los atrae hacia ti (45 s)
+43d35c80279b	Aumenta mucho la velocidad propia (30 s)
+d61d47b3951d	Aumenta la velocidad propia y repele a los enemigos (30 s)
+f730b8946680	Pierdes un suboficial para fortalecerte (20 s)
+f8e92b3c2aa7	Reduce la salud propia para revivir a un suboficial
+c77bc2a6f025	Una tropa de soldados rodea al rival
+ab9ca9887bd1	Los suboficiales rodean automáticamente al rival
+c2e89f9a3d5e	Los suboficiales y el comandante enemigo del rival se teletransportan al azar
+076a77b7b2b6	Tú, los suboficiales y el comandante enemigo del rival recuperan vida
+d0429de8ae82	Tú, los suboficiales y el comandante enemigo del rival suben la defensa 30 s
+3b548f46e05c	Tú, los suboficiales y el comandante enemigo del rival suben el ataque 30 s
+83a9e49fc4cb	Atadura
+094c3107b26c	Señuelo
+cc4a564197f4	Prisa
+2e94553c2bb3	Sacrificio
+2e08bbd34b71	Revivir
+98969b85bef5	Emboscada
+be66989af6df	Incursión
+f9f57d40683e	Teletransporte
+4addbf167310	Recuperación
+08271419319f	Escudo
+9cb518b637c1	Arenga
+e53407cfe1a5	Jugador
+45482cd9ebba	Rival
+ef99af0c9c2e	Aumenta la voluntad en un punto cada cuatro minutos
+cfa7c5d55a5c	Recarga del musou más lenta; baja la velocidad
+a7c94626a59b	Roba vida para el comandante aliado cada dos minutos
+6866bef65a44	Llena el indicador musou cada tres minutos
+ca22f4153243	Recarga del musou más lenta
+03b685310328	Aumenta la defensa; recupera vida poco a poco
+7e30dca09ae0	Se anula el efecto de la habilidad "Oportunidad"
+69861dacd2a6	La vida se reduce poco a poco
+10876485e50a	Voluntad máxima reducida a un punto; también baja el ataque
+691ad5fd7f9d	El indicador musou se reduce poco a poco
+9d6c47f0435d	La defensa baja mucho
+4ad356ce1711	El ataque baja mucho
+1809b58b7159	El indicador musou tarda más en recargarse
+db4f12cb1fd5	La velocidad baja mucho
+d84358817831	No se puede usar el ataque musou hasta estar al borde de la muerte
+7fef7828571c	No se pueden usar movimientos especiales; también baja el ataque
+2fec071130af	No se pueden usar órdenes hasta estar al borde de la muerte
+24d524b07a15	No se pueden usar ataques de carga; el ataque baja un poco
+44de6785884d	Se anula el aumento de voluntad por cada 50 KO
+ec138e29b543	La voluntad baja un punto cada 30 segundos
+91eef0491952	La vida baja drásticamente cada dos minutos
+39d487b33f35	Ataque y defensa suben un poco; la vida se regenera lentamente
+0183d749593b	La vida se regenera
+19c5c7ce00d7	Ataque y defensa suben mucho con menos de la mitad de la vida
+0d7c2d7179ec	Sube la defensa y el personaje resiste los aturdimientos
+ac81cf692dac	El ataque sube inmensamente
+2f9de7209c97	La defensa sube inmensamente
+cb1d09880a94	Suben el ataque y la defensa
+caa7963c9e3f	El ataque sube mucho; la defensa sube un poco
+e6054f7d9132	La defensa sube mucho; el ataque sube un poco
+4c4cc5a1023e	No has iniciado sesión en Xbox LIVE. Revisa tu conexión a Xbox LIVE.
+094260304386	No se pudo conectar. El juego volverá al menú principal.
+cfda79e2dc31	¡Tu rival le hizo más daño que tú al comandante enemigo!
+f8ec6a631f80	¡Le hiciste más daño que tu rival al comandante enemigo!
+afbd1d006d72	¡A los dos comandantes enemigos les queda la misma vida!
+d4d464868ad5	¡Has sido derrotado!
+6be946c81a87	¡Has derrotado al comandante enemigo!
+f58142691139	¡Tu rival ha sido derrotado!
+50c52ab2f627	¡Tu rival ha derrotado al comandante enemigo!
+c9af70c096b6	En las partidas rápidas se aplica el desarrollo de personajes que cada jugador haya logrado en los modos principales. En las personalizadas puedes elegir entre usar ese desarrollo o poner a todos los personajes en el nivel 70 con unas cuantas habilidades predeterminadas.
+05ce4edff8e9	En las partidas privadas puedes invitar a un jugador concreto como rival. (La opción Partida privada solo está disponible en las partidas de jugador.) Los invitados recibirán un mensaje titulado "SAMURAI WARRIORS 2 XL".
+38d7f89bcfff	Hay tres formas de elegir rival: partida rápida, personalizada y privada. La partida rápida busca un rival con la configuración estándar. La personalizada te permite indicar la configuración con la que quieres buscar.
+059cbf106356	Las partidas multijugador en línea son de dos tipos: igualadas y de jugador. Solo los resultados de las igualadas cuentan para tu puntuación multijugador total. Las de jugador, en cambio, te permiten invitar a un jugador concreto como rival.
+5e2bc5325eef	Otras diferencias entre las partidas multijugador en línea y los modos principales son:\nNo se pueden usar caballos ni guardias.\nDerrotar enemigos no aumenta tu EXP.\nNo aparecen objetos.
+380e19501e33	Durante una partida multijugador se muestran dos minimapas. El de arriba es tu propio campo de batalla y el de abajo es el de tu rival. Los iconos bajo cada mapa muestran a su comandante enemigo y a los suboficiales, además de los efectos de apoyo de estos.
+24864bb5de75	En el Bazar Xbox LIVE puedes descargar una lista detallada de los efectos de apoyo de los suboficiales. Una vez descargada, puedes verla en "Lista de apoyos" del menú Xbox LIVE.
+12599033ee5c	Como suboficial, cada personaje da además un efecto de apoyo especial que debilita a tu rival o fortalece al comandante enemigo de tu rival.
+2efe9ee119c7	Usar una orden cuesta un punto de voluntad. Ganas un punto cada vez que derrotas a un suboficial enemigo o logras 50 KO. Puedes acumular hasta cinco puntos en total.
+136fab1dc744	En el Bazar Xbox LIVE puedes descargar una lista detallada de las órdenes y sus efectos. Una vez descargada, puedes verla en "Lista de órdenes" del menú Xbox LIVE.
+1ff6c2df155b	Puedes ver tus órdenes si mantienes pulsado ðQðR. Para usar una orden, pulsa su botón (ð@, ðA, ðC, ðB) sin soltar ðQðR. Cuando usas una orden, no puedes usar otra hasta que termine su efecto.
+07cc65e48e99	Las órdenes son tácticas especiales. Algunas afectan a tu propio campo de batalla y otras al de tu rival. Las órdenes disponibles dependen del personaje que elijas. Cada orden cuesta un punto de voluntad.
+e7998dcb928c	También debes elegir a tres suboficiales. Los suboficiales solo aparecen en el campo de batalla de tu rival y luchan contra él.
+afb3aa777cec	Antes de que empiece la partida debes elegir a un personaje. El que elijas aquí aparecerá también como comandante enemigo en el campo de batalla de tu rival.
+cb3927addcda	Si se acaba el tiempo, gana quien más vida le haya quitado a su comandante enemigo. Si a los dos comandantes enemigos les queda la misma vida, la partida termina en empate.
+c244cb625f92	En las partidas multijugador, dos jugadores luchan en campos de batalla distintos contra comandantes enemigos controlados por la consola. Gana el primero que derrote a su comandante enemigo. Pero si uno de los jugadores muere, pierde automáticamente.
+bff29f38250b	Efecto: comandante\nLa voluntad aumenta un punto cada cuatro minutos
+2cd4d4cecd89	Efecto: rival\nEl indicador musou se recarga más lento; baja la velocidad.
+4aad7332071b	Efecto: rival\nRoba vida y se la da al comandante aliado cada dos minutos
+9b159db727e8	Efecto: comandante\nEl indicador musou se llena cada tres minutos
+78e0443f7d6d	Efecto: rival\nEl indicador musou se recarga más lento
+9dea03606ada	Efecto: comandante\nLa defensa sube mucho; la vida se recupera poco a poco
+7dbbcc341ffd	Se anula el efecto de la habilidad "Oportunidad" del rival
+f7415328cdee	La vida del rival se reduce poco a poco
+400b95027030	El rival solo puede acumular un punto de voluntad y baja su ataque
+26ffb9994c1c	El indicador musou del rival se reduce poco a poco
+0e636823b710	La defensa del rival baja mucho
+42b3d278be2c	El ataque del rival baja mucho
+852dd510ecfb	El indicador musou del rival tarda más en recargarse
+a52b5281317c	La velocidad del rival baja mucho
+62443e8acfec	El rival no puede usar ataques musou hasta estar al borde de la muerte
+9cb82b730328	El rival no puede usar movimientos especiales y baja su ataque
+fd27775f7598	El rival no puede usar órdenes hasta estar al borde de la muerte
+212d60830978	El rival no puede usar ataques de carga y su ataque baja un poco
+56b1adb4589e	El rival no recibe puntos de voluntad por derrotar a 50 enemigos
+02363c471086	El rival pierde un punto de voluntad cada 30 segundos
+17bec5ea0940	La vida del rival baja drásticamente cada dos minutos
+ac226e1f23ca	Cuando derrotan al comandante, Nene da la vida en su lugar
+67e5737e979c	La posición del comandante queda oculta en el mapa
+2c1d3c680ee6	El ataque y la defensa del comandante suben un poco y su vida se regenera lentamente
+0468b51a7c73	La vida del comandante se regenera
+3c04f708683e	El ataque y la defensa del comandante suben mucho con menos de la mitad de la vida
+f2148f078431	Sube la defensa del comandante, que además resiste los aturdimientos
+c9236071dae0	El ataque del comandante sube inmensamente
+6d1506ed40e8	La defensa del comandante sube inmensamente
+5b142a82d689	Suben el ataque y la defensa del comandante
+f5395976fb18	El ataque del comandante sube mucho y su defensa un poco
+274f0e73fc18	La defensa del comandante sube mucho y su ataque un poco
+67a2d3b61eb8	Vuelve a conectar el control.
+816b1ec79c0f	Hubo un error al enviar los resultados de la partida. El juego volverá al menú Xbox LIVE.
+eab3db710941	Se interrumpió la conexión de tu rival. La partida terminará.
+b673eff54057	Falló la descarga. El juego volverá al menú Xbox LIVE.
+22fbdcad45f8	No se pudo conectar. Inténtalo de nuevo.
+394abd451a07	No puedes enviar invitaciones con este gamertag por las restricciones de comunicación. Los permisos se cambian en Configuración familiar, en el área Sistema de la Guía Xbox.
+43acf2eb4027	No tienes permiso para competir en Xbox LIVE con este gamertag. Los permisos se cambian en Configuración familiar, en el área Sistema de la Guía Xbox.
+aa8695dd53d8	¿Guardar la selección de personajes de esta partida?
+b6d22f3921b2	¿Quieres buscar otro rival con la misma configuración?
+2d8615a5e3ef	Tu rival no quiso volver a enfrentarte.
+4cee88432fe3	¿Quieres volver a enfrentar al mismo rival?
+e734ea7afd70	Un momento, por favor...
+fba639fe883e	¿Empezar la partida?
+03b386080ce1	Selección terminada. ¿Continuar?
+d4919a8a2cad	Se ha encontrado un rival multijugador.
+5cc2c862da62	Hubo un error. Se cancelará la búsqueda y el juego volverá al menú Xbox LIVE.
+84a12f3614ca	Hubo un error. El juego volverá al menú Xbox LIVE.
+e1225111a823	No se encontró ningún rival multijugador. ¿Esperar a que aparezca uno?
+69aca4703b8c	Se perdió la conexión a Xbox LIVE. El juego volverá al menú principal.
+0bb8c3188c07	¿Dejar de esperar y volver al menú principal?
+8c7874293e4e	Invita a otro jugador a enfrentarte en una partida.
+af6f48ef7e98	Elige a un jugador para invitarlo a esta partida.
+2762a6610b52	Invita a otro jugador a una partida con la configuración actual.
+2a2d91cae94c	Busca un rival con la configuración actual.
+1747f17499f1	Elige si se aplica en Xbox LIVE el desarrollo de personajes logrado en otros modos.
+5b136aea3532	Fija el rango mínimo de los rivales que quieres enfrentar.
+ff80f17aedfa	Fija el rango máximo de los rivales que quieres enfrentar.
+e93b4d7f22e8	Busca un rival con una configuración personalizada.
+6af31a91422f	Busca un rival con la configuración estándar.
+83cc842b1b3e	Descarga contenido del Bazar Xbox LIVE.
+61f1e3385245	Consulta las tácticas de apoyo que pueden usar los suboficiales en Xbox LIVE.
+db894a9ce1d9	Consulta las órdenes que puedes usar en Xbox LIVE.
+9f24b97705c8	Consulta las reglas de Samurai Warriors 2 XL en Xbox LIVE.
+e773ec852291	Consulta la clasificación mundial.
+811611c4b4aa	Deja de esperar a que aparezca un rival.
+3868a4ad2740	Este modo no afecta a tus estadísticas, puntuación ni clasificación.
+258bf29dca5a	Este modo afecta a tus estadísticas, puntuación y clasificación.
+e96fc7908244	Transferencia de datos cancelada.
+c74f961677f8	Se crearán datos de Samurai Warriors 2 Xtreme Legends a partir de una partida guardada de Samurai Warriors 2. ¿Qué partida guardada quieres usar?\n  (ðACancelar)\nRanura                          Personajes            Tiempo de juego
+8c4d53681d20	Derrota a muchos enemigos y toma las guarniciones antes de que tus aliados deserten.
+1c3d35cac146	Derrota a muchos enemigos y haz que aparezca el Rey Demonio.
+50855d29b88b	Derrota a muchos enemigos y haz que aparezca tu rival.
+35a0c155cb57	Haz que aparezca el Rey Demonio lo antes posible.
+d0dafd2c8767	Protege a tu aliado tuerto y derrota pronto a los refuerzos enemigos.
+7b3a71d3f0f9	Haz posible el transporte rápido de suministros.
+71a2a7bbbc10	Cumple pronto todas las misiones y derrota a muchos enemigos.
+6f8884de2de9	Bloquea la salida del enemigo y derrota a los refuerzos enemigos.
+f9345c16e460	Reúne a tantos aliados como puedas.
+b664ccc1c6a6	Cumple pronto todas las misiones.
+4a65b114e4bf	Derrota a muchos enemigos antes de que aparezcan los espadachines.
+10d88abbd358	Derrota al comandante en retirada.
+4d355f81ac29	Cumple pronto las misiones, derrota a muchos enemigos y mantén a salvo a tus aliados.
+fc69812645c4	Mantén a salvo la rampa de asedio y derrota pronto a muchos enemigos.
+9c4d8f439bd8	Toma el castillo de Iwasaki y mantén a salvo tu campamento principal.
+c69e857ad7b1	Infíltrate pronto en territorio enemigo y derrota a muchos soldados, con tus aliados a salvo.
+e50c3264afae	Derrota a los oficiales enemigos famosos con tus aliados a salvo.
+6b769ca468a5	Encárgate del arma de asalto enemiga y derrota a muchos enemigos.
+9e9eead74f76	Derrota a los hermanos invasores y luego, cuando reaparezcan, véncelos en cierto orden.
+16be511938fd	Derrota a la heroína de Kyūshū y a muchos enemigos, y cumple pronto las misiones.
+bc5718204421	Rescata a todos los oficiales aliados antes que a la heroína de Kyūshū y luego derrota a todos los oficiales enemigos.
+6a34b149ca71	Evita que deserte el traidor, mantén a salvo a tus aliados y derrota a todos los oficiales enemigos.
+7c31e289efd5	Cumple pronto las misiones y derrota a muchos enemigos.
+c018f09cd66f	Toma el monte Jizō y luego derrota a los oficiales enemigos famosos.
+e310589d00b8	Cumple pronto las misiones y derrota pronto a todos los oficiales enemigos famosos.
+f97d5ea0ea7a	Cumple todas las misiones y escolta a un aliado hasta un lugar seguro.
+87df298d5d5a	Cumple pronto las misiones y derrota a todos los oficiales enemigos famosos.
+0c05b2a75f66	Derrota a todos los enemigos menos al estratega huraño.
+cdc1ed12e042	Derrota a los dos guerreros de Kyūshū con tus aliados a salvo.
+4f1d61b65cf3	Derrota a todos los oficiales que no pertenezcan a la familia Hōjō.
+03eeb476e068	Cumple la misión y luego derrota pronto a muchos enemigos.
+0a25ee37ad6d	Cumple todas las misiones.
+ef7aad7336ea	Derrota pronto a los oficiales enemigos famosos.
+b0a98eb687f8	Derrota, en cierto orden, a los dos fieros guerreros que comparten nombre.
+92eef2631157	Completa tu propio encargo hasta derrotarte a ti mismo.
+55b29d0798b3	Derrota a muchos enemigos en el último piso de la misión para que aparezca el hombre salvaje, y véncelo.
+0b6913392fa0	Derrota a los oficiales enemigos clave y cumple pronto las misiones.
+03288693894e	Derrota al joven guerrero con tus aliados a salvo y luego vence al amante del caos.
+9f6bdab60289	Cumple pronto todas las misiones y derrota rápido a muchos enemigos.
+654d6a42bb36	Mantén a salvo al joven y derrota al león joven cuando aparezca el estratega.
+9bc35bd3c677	Cumple pronto la misión y luego derrota al oficial clave del enemigo.
+22ad949fecda	Derrota a los oficiales enemigos famosos sin perder ningún aliado.
+a67d786647fe	Derrota pronto a los oficiales enemigos famosos que llegan como refuerzos.
+494ee49e6eff	Protege tu campamento principal de los dos poderosos guerreros.
+4913f58baf39	Rescata rápido a tus aliados.
+07afeec2b65f	Derrota pronto al Rey Demonio.
+173056465f12	Cumple un encargo personal y luego derrota a la bailarina.
+37e1b96fedff	Cumple todas las misiones mientras subes y, al final, derrota al guerrero aterrador.
+8adb4950ae31	Cumple pronto la misión y luego derrota a muchos enemigos.
+f7482f5fcd62	Derrota a los oficiales enemigos famosos en cierto orden.
+8f38efdede8c	Derrota a muchísimos enemigos antes de cumplir la misión y haz que aparezca el Rey Demonio.
+737c00dc5270	Frena al enemigo y luego derrota en cierto orden a los oficiales enemigos famosos.
+194565de7b39	Toma pronto el monte Tennō y luego derrota a los oficiales enemigos famosos.
+40db503e6d4d	Derrota a los oficiales enemigos famosos con tus aliados a salvo.
+451224511f34	Rescata a un pariente joven y derrota a muchos enemigos.
+1482c97f2188	Ayuda a tus aliados en su retirada.
+11a8837a94c3	Mantén a salvo a los dos hombres de honor y derrota pronto a los refuerzos.
+aa5fb6ac47d6	Derrota a 1000 enemigos.
+654d2ded79ae	Completa las misiones y luego derrota pronto al ninja.
+885dfe31744d	Defiende la torre de los dos jóvenes guerreros.
+f3dd05dca27b	Has conseguido: %s
+b819eae0c5f4	Has conseguido %d de oro
+84e22c719c86	Los colmillos del murciélago se han clavado hondo... Dejamos nuestra marca en la historia.
+86c120710dd3	Ahora nos toca construir la era. Debes construirla conmigo.
+8ddd88afb05e	Hiciste que la historia ya no pueda ignorarnos. Toma esto.
+6dc41faaf03d	¿Sabes, supongo, que luchar por mí es una causa perdida?
+75df75ac3aa0	Así que deseas ayudar al murciélago, soldado sin nombre... Que así sea.
+aa0520c0b6b3	Esta era está por terminar... Aprovechemos al máximo esta última batalla.
+e34cc942e34e	La gloria que voy a alcanzar se debe en parte a ti.
+31f5c486a363	Mis victorias te deben mucho. Toma esto.
+596574369525	Al ejército del Demonio le vendrían bien más soldados como tú.
+c5537fa0b5f4	Mmm... Que sepas que me he fijado en ti.
+37196a937d8f	El país es nuestro. ¡Es hora de tomarlo!
+e51aa6ef63ee	¡Vamos! Librémonos de todos esos farsantes.
+be1ec3069656	Toma esto. Mis vasallos tienen que lucir a la altura.
+7505750fa9a4	El Dragón no olvida los favores que le hacen sus subordinados.
+ee1db7a39728	Así que eres tú quien ha estado luchando por mí. ¿Qué buscas?
+66a0d19f9fee	¡Ya lo tenemos a la vista! ¡Un país donde todos podamos jugar kemari!
+6042f13a09ae	¡Maravilloso! De verdad que me sirves dignamente.
+c676038b48ba	Ten, cómprate con esto una pelota de kemari... ¡Así podremos jugar juntos!
+4a45c4c1ae82	¡Debes de admirarme de verdad para luchar por mí con tanto valor!
+213d60eb19ec	Me intrigas. Me gusta cómo luchas.
+0ee7287d45b9	¡Juntos, nuestro poder bastará sin duda para acabar con esta era de conflictos!
+9ef7d29d20e0	¡Asombroso! ¡Quizá seas tú quien haga realidad mis sueños!
+1db6176c6e37	Has traído estabilidad a este país. Usa esto para alimentar a tus tropas.
+9d75fd773013	Con tu poder a nuestra disposición, el futuro de los Azai es brillante.
+d9c024331cd0	Últimamente has servido bien a los Azai, y te lo agradezco.
+c1e2f09d77bb	La paz está casi en nuestras manos. Debemos dar juntos este último paso.
+0b46ac760ddc	Avanzamos mucho, pero no podemos fallar ahora, o todo estará perdido.
+912e2039eec6	Gracias a tus esfuerzos, avanzamos con paso firme hacia la paz.
+696903d78ea2	Estás a la altura incluso de mis vasallos más poderosos.
+f78dbf449091	Tu trabajo por esta familia no ha pasado inadvertido.
+18cdecbe246f	Bishamonten decidirá nuestro destino. Debemos lograr la victoria definitiva.
+46f7f78b6884	El mal se debilita y la rectitud está en alza.
+7be37eb26b50	Tienes el poder de acabar con el conflicto. Toma esto como señal de mi confianza.
+af8bb71397e4	Has demostrado que mereces luchar por el Dios de la Guerra.
+69048a25aab0	No hagas que me arrepienta de dejarte luchar por mi clan.
+a95e638e7b98	Mi dominio será total tras esta victoria. Cuento contigo para lograrla.
+71469ea313fe	Un empujón más y el país será nuestro.
+b197473c3503	Has acercado mis sueños a la realidad, y por eso estoy en deuda contigo.
+9cc0dbc6220f	Te estás haciendo de un buen nombre. ¿Qué te parecería servirme?
+52868353a261	Dicen que vale la pena seguirte de cerca. Desde ahora lo haré.
+8497a2b5e5b8	Pronto tendré el control total del país... Haz que así sea.
+a024d2696dfc	Ha llegado la hora de mostrarle al pueblo nuestro poder.
+3e52144f9097	Tienes fuerza, pero podrías tener mucha más. Demuéstrame lo que vales.
+e09d41b44b0c	Los guerreros como tú merecen estar a mi lado.
+b5c2552c9ef4	Así que eres tú quien ha hecho tan buen trabajo. Mmm...
+0e34cfecbaa4	No tienes guardias
+68370687a146	No hay guardias disponibles
+eed093f52237	No hay eventos disponibles
+2945828e5890	Se liberará a este guardia. ¿Continuar?
+4b5ae0f0b2bf	Establecida la era de paz, las hazañas de %s se volvieron leyenda en todo el país. %s fue conocido por todas partes como el soldado más temible del país.
+b2e2912017a0	Establecida la era de paz, las hazañas de %s se volvieron leyenda en todo el país. %s fue conocido por todas partes como el guerrero más grande de la historia.
+045817bc9df9	El recuerdo de %s nunca se apartó de la mente de %s; %s fue el modelo mismo del vasallo leal.\n
+012652e76f61	%s sobrevivió a %d batallas y se convirtió en una verdadera leyenda de la época.
+37bc280bb8df	%s demostró tener el mayor poder del país al derrotar a la vez a los dos guerreros más temibles.\n
+5da659599775	También se rumorea que, junto con un aliado, %s logró derrotar a 1000 enemigos en una sola batalla.\n
+e7c5b2909fa2	%s también ayudó a evitar una guerra al llevar un tratado de paz al otro lado de las líneas enemigas.\n
+12f1cd09a7a2	Se dice que %s formó parte de una banda de ladrones que robaba tesoros a los nobles para dárselos a los campesinos pobres.\n
+a37cdc51a0eb	Un samurái que robaba espadas vio acabar su reinado de terror cuando %s le arrebató la suya.\n
+a277cfb021be	Al transportar un valioso tesoro, %s se aseguró de que el enemigo ni siquiera pudiera acercarse.\n
+1184388629f4	Ante la dificultad de sofocar una rebelión campesina, %s se mantuvo firme en su tarea.\n
+c6b8bf97a373	Aun en medio del caos creado por los dobles del enemigo, %s dedujo con astucia cuál era el verdadero y lo derrotó.\n
+ce933beeb675	%s ayudó a Yoshimoto a recuperar su pelota de kemari.\n
+efa3e00f0e8a	%s luchó con valor contra la marea y abrió una ruta segura para sus aliados.\n
+ee475447ae8a	%s cumplió con Yukimura Sanada al rescatar a su amigo, y así se ganó una amistad para toda la vida.\n
+27eeacd2f0c2	Cuando le pidieron recuperar unos documentos robados, %s cumplió la tarea con gran discreción.\n
+9de536ecec17	%s escoltó a salvo a una famosa princesa a través de las líneas enemigas para asegurar el futuro de su clan.\n
+79f99b0303f1	%s mantuvo a salvo a una famosa princesa, aun ante feroces ataques enemigos.\n
+ccd7ff10a7f8	%s derrotó a unos crueles bandidos y rescató a una famosa princesa.\n
+bce3237e0607	%s era un alma solitaria que siempre iba a la batalla sin vasallos ni señores. Se dice que, luchando sin compañía, %s logró más que muchos ejércitos enteros.
+98681424b4ee	Hubo un tiempo en que %s contaba con numerosos amigos y aliados. Pero con los años todos se fueron alejando, hasta que %s se quedó sin nadie.
+01b2906149af	A %s lo acompañaban siempre %d fieles vasallos. Solo les importaba la gloria de su amo, y dedicaron la vida a apoyar a %s.
+b7a9eef3790e	%s había derrotado a todo el mundo, y se le reconocía el mayor poder del país. En los años siguientes muchos desafiaron a %s, pero nadie estuvo cerca de vencer.
+6b34ff0ebf12	%s, al frente de %s, por fin unificó el país. Tras ascender desde simple mercenario, %s fue temido por todas partes como un coloso del campo de batalla.
+d775160e0d9e	Has conseguido la preciada espada %s
+790764d16a0a	Has conseguido %d gemas
+cddb9beb7720	Ha aumentado la fuerza de todos los guardias
+217e04c2c96d	Hay una misión especial disponible
+fcb9acea116b	Has jurado lealtad a la casa de %s
+18843da761e4	%s se une a tus guardias
+b14309a16337	Ha subido el nivel de mercenario de %s
+13688d76ff2d	Gracias. Sin ti no estaría aquí.
+4cc733a38a41	Esta arma legendaria debe estar en manos de alguien verdaderamente grande.
+6d84ce7dc781	Solo alguien de tu valía merece una obra de arte como esta.
+210c1c33ff69	Es el mayor tesoro de nuestra aldea, pero queremos que lo tengas tú.
+1a2a5a8da259	Esta magnífica espada ha llegado a mis manos. ¿La quieres?
+ef35cbc992cf	¡Eres mi héroe! ¡No puedo esperar a saber qué harás después!
+49e45c894065	¡T-te adoramos! ¡Somos tus mayores fans!
+6b88725530e7	¿M-me darías tu autógrafo?
+ab69bb0617cf	Dicen que eres hábil en el campo de batalla. ¡Sigue así!
+cde9d98d6584	Eres tú de quien todos hablan, ¿verdad? ¡Vaya!
+3fbee3007575	¡Maravilloso! ¡Esto es de parte de todos!
+1f3ebf584ed7	Buen trabajo. Toma esto por las molestias.
+1fe8690faf06	Sí que pusiste a esos campesinos en su lugar. Buen trabajo.
+4f34cf609df2	Aquí tienes tu recompensa. Y ahora, ¿qué tal un partido de kemari?
+97869f7eb975	Nuestro señor está a salvo gracias a ti. Muchas gracias.
+55919529721b	Qué alivio haberlos recuperado. Toma esto, por favor.
+180b8a5f35e6	Otra vez estamos en deuda contigo. Me avergüenza, pero es todo lo que podemos darte.
+693bd43d9fd3	Te has ganado mis elogios, y mereces esta recompensa.
+1a1a32b9c768	¡Estuviste increíble! Por favor, toma esto... ¡Te lo has ganado!
+2155d75d664b	Acepta esto como muestra de la gratitud de mi señor.
+5461669d14ae	Mi señor ha oído rumores de tu fuerza.
+19e036c82a92	He oído hablar mucho de ti, y tengo grandes esperanzas en tu futuro.
+332af5db75d6	Todo el mundo habla de ti. ¡Esperamos mucho de ti!
+11cb859b0f48	Nunca vi a nadie como tú...
+39ee3e5a485f	¡Nada mal! ¡Tendré que esforzarme más!
+45b9aa2e0c6f	Nos permitiste evitar una guerra costosa. Gracias.
+29306fec33b3	Gracias por tu ayuda. ¡Aquí tienes tu parte del botín!
+92a7741a0661	Acepta este pequeño obsequio, por favor. Estamos en deuda contigo.
+6a5c7f94f75a	Nuestra princesa está a salvo gracias a ti. Toma esto como muestra de gratitud.
+a9a25aa01ace	Te ordeno que me muestres lo que vales en el campo de batalla.
+beb23affe71d	Traigo un mensaje de alguien que desea luchar a tu lado.
+1375dbafa536	Hay que llevar en secreto este acuerdo de paz a territorio enemigo. Ayúdanos, por favor.
+2944adadd973	¿Te interesa un tesoro? Yo sé dónde conseguir uno...
+5bfa3bd26545	Hay un tipo por ahí causando estragos. ¿Qué tal si te encargas de él por nosotros?
+e343be88664e	Hay que entregar a salvo este tesoro en la corte.
+9202b2db9880	¡Los campesinos se han rebelado! ¡Necesitamos que restaures el orden!
+c62955db2370	Necesitamos tu ayuda. Un enemigo usa dobles para ocultar dónde está...
+b8ec363f52ce	¡P-perdí mi pelota de kemari! ¡Ayúdame a encontrarla, por favor!
+36b3e78ba205	La vida de nuestro señor corre peligro. Escóltalo a salvo a casa, por favor.
+c1143ff837c6	Han capturado a mi amigo. ¡Tienes que ayudarnos a rescatarlo!
+36305adf2bb2	Han robado unos documentos secretos. ¡Debes recuperarlos!
+01423f9afedf	Necesitamos protección para nuestra señora en su viaje a un feudo vecino...
+19d84b92d6ef	Creemos que nuestra señora corre peligro. ¿La protegerás?
+9520b10321c4	Unos bandidos han secuestrado a nuestra señora. Ayúdanos a rescatarla, por favor.
+9fd5743b4141	Ven conmigo. Nuestros nombres pasarán a la historia.
+671b64b0c537	Veo que a ti también te gusta apostar.
+c61bd72d2343	Demuestras una visión loable al unirte a mi causa.
+b62b632e98d0	Ven, necesito a alguien nuevo con quien jugar.
+6519a3009f81	¡Juntos lucharemos por la justicia!
+324084a9a1bf	Sígueme y tus sueños de paz se harán realidad.
+75815126eb7c	Si Bishamonten así lo desea, debo obedecer.
+b56e1c634eb0	Muy bien, joven... Puedes unirte a mi clan.
+6f3862cda540	Muéstrale al Rey Demonio lo que vales.
+a69f133a9473	No tengo palabras para explicar lo que siento. Perdóname.
+9bf28be2652f	Solo espero que tu sed de sangre baste para satisfacerme.
+fb4eebfdd369	Si te ayudo, ¿jugarás kemari conmigo?
+cdfd0ae5bf64	¿Necesitas mi ayuda? Pero ¿por qué?
+25002c1d1e2c	Que así sea. Mi nombre y el tuyo pasarán a la historia.
+0004c548ff9b	No diré que no a una petición honorable.
+dffbb05e3b0d	¡Ahora tienes luchando por ti al mejor del país!
+b8b39d3b9a9e	Juntos devoraremos este mundo entero.
+24db2f26d3fd	Te cuidaré muy bien... ¡siempre que te portes bien!
+47013134cfef	Por el pueblo de este país, me uniré a tu lucha.
+17abca2a44f2	El código de los Tachibana me obliga a unirme a ti.
+d029a22a8839	Solo deseo el dulce aroma del campo de batalla.
+7ae1a8cc5637	Espero que sepas apreciar la verdadera inteligencia...
+10cab9df59f4	¡Mi lanza irá adonde vayas!
+ba2aa8af67d7	Te lo advierto: no lucharé por alguien poco razonable.
+8b2c566ddc25	Por la paz, elegiré el camino prudente.
+b817326853a5	Tengo mucho que aprender, ¡pero lo daré todo por ti!
+0e20dce06670	Mi lanza está enteramente a tu disposición.
+3e40e83eda7b	¡Con mi cerebro y tu fuerza seremos imparables!
+8fd02240c903	Mi vida, y mi muerte, están en tus manos.
+7646c78bf5fa	La sombra te servirá fielmente.
+c154f1797d3a	¿Me quieres a tu lado? Claro que sí...
+373e08a03cb0	¡El Dragón Tuerto te enseñará cómo lucha un verdadero guerrero!
+d11dc11e4118	Tengo mucho que enseñarte, joven.
+62a90aa03497	¡Si piensas en mercenarios, piensas en Magoichi Saika!
+2831d908ae47	Tú y yo podríamos divertirnos mucho.
+c9f92c95c4a3	La mejor forma de servir al país es servirte a ti.
+bbed27a4a087	Debes liberar a este país de su caos perpetuo.
+c8a21711b3e3	Tengo fe en ti. Juntos pondremos fin a este caos.
+dbe74d36b98b	El Rey Demonio está ante ti.
+ff15642fa6e6	¿Qué tal si tú y yo causamos unos cuantos estragos?
+5855947c22d4	¡La lanza de Yukimura Sanada está a tu servicio!
+68cc989098a2	Parece que a este viejo aún no le llega su hora.
+6ca2a9d3e9a9	Hasta yo me doy miedo...
+5a164cf09316	El camino del kemari se me hace cada vez más claro.
+16c0981990d0	¡Cada vez soy más fuerte!
+8540d7580eac	Los colmillos del murciélago son cada vez más letales.
+be842a6d8dd5	¡Esto ya es otra cosa!
+140ed03adc4c	¡Cada vez soy mejor!
+8973507ab204	Las fuerzas del caos son cada vez más fuertes.
+b33312203234	¡Cuidado, niños traviesos!
+9a438168e0f5	¡El amor y el honor me dan fuerza!
+9cda33bd89b5	N-no sé qué me está pasando...
+84e6bc50bd97	El campo de batalla me llama...
+fdfbf6178d51	Cada paso que he dado ha sido el correcto.
+de8bd1e98995	¡Mi lanza golpeará con firmeza y precisión!
+928afd5d890a	¡Tal como me siento ahora, nadie puede detenerme!
+bf84f5ba3613	Un paso más hacia adelante.
+26e8876f0a9c	Por fin todo mi esfuerzo ha dado fruto.
+9afb9c19bf82	El más grande del país se hace aún más grande.
+8e9ee8f02095	¡Caramba! ¡Nunca me sentí tan fuerte!
+17fddc92de04	¡Nunca había sentido nada igual!
+acbd4532ff01	Las sombras se alargan...
+a65fb0dfce55	Qué acalorada me siento...
+b85a239e205b	¡Ja! ¡Nadie me va a parar!
+d25c94a53584	La edad no impide seguir mejorando.
+2167f2a6211d	¡Estoy en racha!
+46c460ddf067	¡Oh! ¡Siento que podría bailar toda la noche!
+2c6efb8ca88d	Me siento tan extraña...
+64e1beccc233	Bishamonten me honra al infundirme su poder.
+4a0c46548055	Yo... ¿Qué es esta sensación...?
+4059029b2293	El poder del Rey Demonio crece aún más...
+3ba4904623ce	¡Oye, eso está mejor!
+0389bf065db9	¡S-siento una nueva y misteriosa fuerza!
+81f806a70025	El ataque sube al asaltar al enemigo
+dad89b3978bf	Al ordenarlo, el indicador musou queda lleno un breve tiempo
+5caf4e0d520f	La suerte se eleva al máximo
+79f0e14427eb	La movilidad se eleva al máximo
+f24c11ec2419	Al ordenarlo, sube la defensa
+ae503f4e3697	Acorta el tiempo de recarga de los mosquetes
+466e6a374e66	Aturde a los enemigos con la barrera de lanzas
+66454ffe6772	Anula los aturdimientos y empujones del enemigo
+cfa3c8635fcb	La defensa sube cuando queda poca vida
+dd17b6920d6c	El ataque sube cuando queda poca vida
+71438d96f9e3	Anula las reglas del campo de batalla
+5edbade33b59	Aumenta el poder de los mosqueteros
+140e675143ba	Refuerza la barrera de lanzas
+23caa144994a	La vida se recupera con el tiempo
+2b2ffa7be6d3	Anula los ataques de veneno del enemigo
+8bacec417a2d	Los objetos de curación aparecen más a menudo
+10d0b92fe36c	Desactiva los lodazales del enemigo
+537e419d3db3	Ganas 1 gema por cada 50 enemigos derrotados
+b33f390b357b	Abre las puertas de las prisiones
+e5e8b115483e	Ganas gemas adicionales al completar misiones
+46cd0834777e	Pulsa ðJðK con el musou lleno para crear una barrera
+38864ebf60e6	Anula los ataques de fuego del enemigo
+1721ddc96199	El indicador musou se llena con el tiempo
+d2a35c579417	Al ordenarlo, sube el ataque
+b21efeffde2c	Se reduce el daño recibido
+e15d77708b61	Sin ataques musou
+96feae4e4771	Sin guardia ni evasión
+6a5cd88cc9b1	Daño aéreo x3
+c4d7f8669ceb	Empiezas con poca vida
+33ca3f8070b9	Sin evasión
+7c06ae792145	Sin guardia
+539d96f6e9f5	Daño x2
+c0644c690090	Sin reglas especiales
+448890718155	No tienes suficientes gemas.
+ca2fc05f9a64	Tienes una partida provisional en otro modo. Si guardas tu progreso en el modo Mercenario, se borrará. ¿Continuar?
+6b506f52e77d	Puedes esquivar mientras atacas
+3b63020bdd6a	Puedes usar la postura especial mientras te cubres
+7aea2499c51c	Puedes usar la postura especial mientras atacas
+62729fed9a44	Creas una onda de choque al iniciar la postura especial
+98c61fdbf9fd	Bloquear ataques enemigos llena el indicador musou
+969cdad6d5ed	Produces un aura protectora al moverte
+a8290a19b05d	Provocas un bombardeo al iniciar la postura especial
+9a79b623295e	Creas una barrera de lanzas al avanzar en postura especial
+c04baf2288c2	Resistes los aturdimientos con el musou lleno
+a464a71ff35f	Puedes saltar tras un ataque de carga
+79056c7ae5c3	Comandante
+55de88709232	Tienda
+cd9a42c1cdbe	¡Arriésgalo todo en este castillo sin fin!
+bdbcea5e8425	¡Lucha hasta que no te quede nada más que dar!
+e11eef9ebdc7	El enemigo es fuerte, pero el premio es grande. ¡Prepárate para la batalla!
+d89779739cb7	Ahora empieza la verdadera pelea. ¡Si pierdes, te vas con las manos vacías!
+9e27932da993	¡Paga la entrada y supera tantos pisos como puedas!
+4a4c0c088d90	¡Cumple encargos y pule tus talentos!
+0f1ec1ade124	Saldrás del modo Supervivencia. ¿Continuar?
+705918b400fb	Tienes %d de oro. Avanzar al próximo piso cuesta %d de oro. ¿Continuar?
+43c7f7c8c8a0	No tienes oro suficiente para avanzar al próximo piso.
+4f177727e8c6	No tienes oro suficiente para aceptar este encargo.
+acf944c11a7e	Una vez aceptado un encargo, no se devuelve la cuota. ¿Aceptar este encargo?
+1c0aefa14100	Ahora puedes desafiar el piso %d.
+ed9f2f3720f9	Empezarás desde el piso 1. ¿Continuar?
+42600779f6c2	Entrar al castillo cuesta %d de oro desde el piso %d. Una vez dentro, no se devuelve la cuota. ¿Continuar?
+274bfd5a5e53	Final:
+f8a984a612ac	Intermedio:
+91d14093d9b7	Inicio:
+942078ca2d04	Especial
+d4e1aee46cda	Carga
+45e118d0563e	=
+c379d21e0071	Mejora de ataques:\n
+613912755d4e	Este caballo lo está usando %s, del jugador 2.
+328a214683d1	Este caballo lo está usando %s, del jugador 1.
+f1f12eed7866	Este oficial sirve ahora a %s, del jugador 2.
+a654e1876aa5	Este oficial sirve ahora a %s, del jugador 1.
+75d7ffb0e253	¡Combate el fuego con fuego! ¡Frena la feroz embestida de los Toyotomi con el gran poder de los cañones!
+b6f4ae5cda08	¡Derriba la tenaz defensa del ejército Chōsokabe! ¡Ayuda a desembarcar a tus aliados y lanza un asalto total!
+608a3c4d4eef	¡Frustra la emboscada del ejército Oda y aniquila al enemigo! ¡Avanza hacia la capital y hacia la gloria!
+08e47d08ceac	¡Detén a las hordas invasoras del ejército Imagawa! ¡Dispersa sus fuerzas y tiéndele una emboscada a Yoshimoto!
+b4c24404f192	¡Quítale el monte Tennō al ejército Hashiba! ¡Detén los cañones de la cima y aprovecha para cumplir tus ambiciones!
+b5ad97bbcd4c	¡Toma el monte Tennō antes que el ejército Akechi! ¡No dejes que el enemigo llegue a la cima!
+eefe7bbbe758	¡No dejes escapar al ejército Tokugawa! ¡Derrota a los guerreros de Mikawa que te estorben y elimina a Ieyasu Tokugawa!
+eaebd195d153	¡Protege a Ieyasu Tokugawa en su retirada ante el ejército Takeda! ¡Intenta salvar a tantos aliados como puedas!
+f9eebf90247a	¡El enemigo está en Honnōji! ¡Elimina al ejército Oda y mata al mismísimo Nobunaga!
+4503d0dd3c68	¡Impide la rebelión de Mitsuhide Akechi y protege a Nobunaga Oda! ¡Sal al encuentro del ejército Akechi!
+5d2dfd1ccec0	¡No flaquees ante el feroz ataque del ejército Oda! ¡Rescata a tantos Renegados de Saika como puedas y llévalos al punto de escape!
+84d4801aea9b	¡Elimina a los Renegados de Saika! ¡Conduce a los enemigos en retirada a la guarnición central y préndele fuego!
+03707443c53f	¡Enfrenta al ejército Oda por tierra y por mar! ¡Mantén la moral y resiste el asalto enemigo!
+5cc128229e61	¡Mantén la defensa del campamento principal y coordina tu ataque con los refuerzos aliados!
+d2cb172463f7	¡Impide la huida del ejército Uesugi! ¡Derrota a los guardias de cada puerta y persíguelos!
+7a172390fcec	¡Líbrate de la persecución del ejército Date! ¡Defiende a tus aliados mientras cruzan cada puerta!
+d8c85a19d974	¡Resiste el asalto enemigo y espera el momento de atacar! ¡Muéstrales la fuerza oculta de los Takeda!
+0597424f2050	¡Enséñale a la caballería Takeda la fuerza de tus fusileros! ¡No dejes escapar a Katsuyori Takeda!
+c5e04d9b0ab7	¡Ayuda a tus aliados y elimina al ejército Uesugi! ¡Evita que inunden el río y toma la ventaja!
+77d4af501f58	¡Muéstrale al ejército Oda la fuerza de tus tácticas! ¡Inunda el río para aislar al enemigo!
+3136c6badd38	¡Prevé las tácticas del Ejército del Este y haz avanzar al tuyo! ¡Con el honor como guía, conquista el país!
+cd1714396ab4	¡Llegó la batalla final! ¡Toma los cañones centrales y ataca al Ejército del Oeste!
+0ff4c4e7aee5	¡Toma las cuatro guarniciones del este y abre paso a tu ejército! ¡Vigila bien los movimientos de aliados y enemigos!
+ffbca56632ae	¡Defiende tu campamento y espera el momento de atacar! ¡Arrolla al ejército Toyotomi y unifica el país!
+a15032534ec7	¡Derrota a Ieyasu Tokugawa y reclama el país! ¡No pierdas esta oportunidad de cumplir tus ambiciones!
+8752c1eebbbe	¡Ejecuta una gran emboscada y domina al ejército Toyotomi! ¡Muéstrales el poder de los Demonios de Shimazu!
+fde9bca1ab01	¡No temas el ataque del ejército Shimazu! ¡Toma cada guarnición y supera las estrategias del enemigo!
+5dac7f0d367b	¡Usa el ataque de pinza para doblegar al ejército Uesugi! ¡Muéstrale a Kenshin Uesugi lo que vale una buena estrategia!
+e9d949532484	¡Que no te superen las tácticas de Shingen Takeda! ¡Muéstrale a tu némesis las estrategias del Dios de la Guerra!
+8acfa3fe887c	¡No dejes escapar a Nobunaga Oda! ¡Apoya el plan del ejército Azai-Asakura y ciérrale la ruta de escape!
+cd6555fdc7f5	¡Haz posible la retirada de Nobunaga Oda! ¡Enfrenta a los refuerzos enemigos y asegura una ruta de escape!
+62ff8d3b45b1	¡Supera las trampas del castillo y acaba con el linaje Hōjō! ¡Derriba el castillo inexpugnable!
+1507a30bcab3	¡Elimina al ejército Toyotomi atacante y protege el inexpugnable castillo de Odawara!
+cb033ed6a455	¡Construye un castillo improvisado y baja la moral de los Hōjō! ¡Derriba el inexpugnable castillo de Odawara!
+ce7d503bd387	¡Rechaza al ejército Oda y protege el castillo de Odani! ¡Impide el ataque sorpresa de Hideyoshi!
+d81b14ae5814	¡Quítale el castillo de Odani al ejército Azai-Asakura! ¡Apoya el plan de Hideyoshi y lanza el ataque!
+94832b79fcd2	¡Elimina a los enemigos del castillo y recupera el bastión Sanada! ¡Rompe las defensas enemigas e inclina la batalla a tu favor!
+bfd809fc6622	¡Impide el cañoneo desde el bastión Sanada e inclina la batalla a tu favor! ¡Es hora de poner fin al caos!
+f148a73865b6	¡Ataca el castillo de Edo por los cuatro lados y arrebátaselo al enemigo en nombre del honor!
+8bebeb8b0103	¡Mata a Ieyasu Tokugawa en la torre principal y restaura el orden! ¡Adáptate a los cambios de la batalla y abate al enemigo!
+8718f376fe22	¡El ejército aliado tiene la ventaja! ¡Usa tus tácticas para derrotar al ejército Tokugawa y proteger Ueda!
+08815ae4401e	¡Supera las tácticas de los Sanada! ¡Toma la torre principal y logra la victoria!
+9dddf4aebbbf	¡Únete al ejército Asakura para derrotar al ejército Oda-Tokugawa! ¡Protege a tus aliados y vence a cada guarnición enemiga!
+5845edf15bab	¡Ayuda a tus aliados y derrota al ejército Azai-Asakura! ¡Cuidado con el feroz ataque de Nagamasa Azai!
+9eae4449b9b8	Usa musou para crear una explosión al atacar
+138b6a57e3cc	Usa musou para volverte invisible
+2b245a7f30b8	Desata un poderoso ataque
+20f051fb654a	Te haces pasar por muerto
+d829df7af917	Levanta a los enemigos caídos y los lanza
+bd56cabb3ecb	Usa musou para producir un aura mágica protectora
+019558991528	Usa musou para un ataque mágico
+8d00efa5c6f8	Usa musou para desatar un ataque sónico
+2ec962a8bee5	Usa musou para desatar un ataque de agua
+ba875d099c6a	Llama a tu caballo a tu lado
+372d3ca8aa04	Aumenta el ataque
+d2b50e5f9958	Invoca bolas de fuego para lanzarlas al enemigo
+6a70b9b769a6	Te transformas en otro personaje cercano
+d1d26e2a4b6c	Lanza un talismán explosivo que frena al enemigo
+b95255c61cbd	Talismanes protectores giran alrededor de Kanetsugu
+e827961103f5	Invoca rayos que golpean a los enemigos
+2dd4643c26db	Pide una lluvia de fuego de apoyo
+a8c01d2fbb8e	Daña a todos los enemigos a cierta distancia
+f247863fe151	Dispara varias ráfagas que buscan al enemigo
+74d7384a3a8c	Dispara una vez el cañón de Ieyasu
+63bbff098ccc	Todos los ataques son elementales con el musou lleno
+f71775a73fac	Dispara flechas rápidas con el arco de Ina
+46baec99334e	Daña a los enemigos con solo chocar con ellos
+9a6c1665b921	Recupera una división del indicador musou
+c0e154239b90	Gana oro fácilmente al atacar enemigos
+c01baa294b72	Sube el ataque propio, pero baja la defensa
+5804a1f47a05	Crea dobles de sombra de ti
+166a34947f7a	Ataca a los enemigos con poderoso ninjutsu
+210adf54af43	Detona las minas ya colocadas
+0152d146d49d	Coloca una mina en el suelo
+3ccf55115330	Dispara varias veces las pistolas de Masamune
+a2cf66b543f2	Aumenta las habilidades propias
+5846729b4dcd	Dispara varios tiros que buscan al enemigo
+73afcf20e667	Dispara balas rápidas con el rifle de Magoichi
+5928cfe3b0ca	Baja la defensa del enemigo, pero sube su ataque
+2998aedbf74f	Llama a una unidad aliada a tu lado
+3497d7d69e5b	Aumenta las habilidades de los aliados
+7645cfa4f037	Lanza una efigie explosiva de Bishamonten
+cc060ebfb33c	Invoca el espíritu del dios de la guerra
+e0ff06cdb735	Contraataca los golpes recibidos durante un breve tiempo
+3eed861ca9e8	Un tajo hacia delante veloz como el rayo
+57a0e503544e	Aumenta la fuerza de los ataques con arma
+af256e6b6d69	Forma un escudo temporal de energía defensiva
+9008ebb1dee6	Llama al caballo de Keiji a su lado
+c13ee14ade18	Agarra y lanza a un enemigo
+7819abdac09b	Llama al caballo de Yukimura a su lado
+fbf01cabb00d	Embiste hacia delante dejando un rastro de llamas
+5f84474d81e7	0Ninguna
+3e526c5644f0	2Caen todos los [03campesinos] o es capturado: %s.
+0ba9d93395f3	1No logras rescatar a %s.
+b16464108743	0No logras eliminar a tiempo a todos los oficiales [01enemigos].
+d5abb56974a5	1No logras derrotar a tiempo a %s.
+3822d67c4da2	0No logras eliminar a tiempo al [01enemigo].
+a09dfaa55d06	0Las unidades [03aliadas] no pueden escapar.
+e868b3fa0002	0Fracasa la misión.
+8259988919c6	1Cae cualquier oficial [03aliado] o algún oficial [01enemigo] llega a: %s.
+b1ffc5ffa1b5	3Capturan a %s, o %s llega a: %s.
+c0554b4b6c69	2Cae %s, capturan a %s o caen todos los [03campesinos].
+f0f79da67002	5Cae %s, %s o %s, o %s llega a: %s.
+5d15ffb717a6	4Cae %s, %s o %s, o capturan a %s.
+4bffb4cf558b	4Capturan a %s y cae %s, o %s derrota a %s.
+f296b48e17cc	4Cae %s o %s, o %s derrota a %s.
+b780ec4d2f16	4Cae %s o %s, o capturan: %s.
+043a988de186	0Caen todos los [03campesinos].
+521a1de0aebd	5Caen %s, %s, %s y %s, o cae %s.
+8a41fdd8f24e	1Caen todos los oficiales [03aliados] menos [03tú], o algún oficial [01enemigo] llega a: %s.
+7ad048c09f01	2Capturan uno de estos: %s.
+2df855333a12	3Cae %s o %s, o capturan a %s.
+d58e2a16d98f	2Cae %s o capturan a %s.
+9a888cbde2e3	1Capturan: %s.
+229270a69de7	4Cae %s o %s, o %s llega a: %s.
+b09906d600d0	3Cae %s, o %s llega a: %s.
+4eaa2186ba4b	2Caen todos los oficiales [03aliados] menos %s y %s.
+856757923d64	1Caen todos los oficiales [03aliados] menos %s.
+786ab8419065	0Cae cualquier oficial [03aliado].
+e405dbae0bc2	4Cae %s, %s, %s o %s.
+eb86b17402a2	3Cae %s, %s o %s.
+2a1b9e7395af	2Cae %s o %s.
+828d64d260fc	1Cae %s.
+b92da7ca51db	1Los oficiales [03aliados] llegan a: %s.
+97f065e64100	4Derrota a %s, o a %s y que %s llegue a: %s.
+2b4a892403c9	3Derrota a %s, o que %s llegue a: %s.
+bca2fe8aed78	2%s llega a: %s.
+ba293faab48a	=
+85ec77685d54	3Derrota a %s, y que %s llegue a: %s.
+7335553d35d5	1%s llega al [02punto de escape].
+0cd17d5e2e8b	1Los oficiales [03aliados] llegan a: %s.
+78c4993d36f1	6Derrota a %s, %s, %s, %s, %s y %s.
+f112fea1a539	4Derrota a %s, o que %s y %s lleguen a: %s.
+9e61d857249d	3Derrota a %s, o que %s llegue a: %s.
+1acecb3c36c6	2%s llega a: %s.
+37f4faa8504e	0Derrota a todos los oficiales [01enemigos].
+1c9640146bad	4Derrota a %s, %s, %s y %s.
+eb1ed2c70b16	3Derrota a %s, %s y %s.
+b369e73daadb	2Derrota a %s y %s.
+520d15f89eed	1Derrota a %s.
+bb9b01c1f3dc	ðLElegir  ðBCambiar dispositivo  ðAVolver  ð@OK
+90398cc72c06	ðHðIReiniciar  ðMElegir  ðBHabilidades  ðAVolver  ð@OK
+cb140b247a14	ðLElegir  ðBExplicación  ð@OK
+3d9c87fb47d6	ðNElegir página  ðAVolver
+00e31e6a86f2	ðMElegir oficial  ðAVolver  ðBHabilidades  ð@OK
+eb3db6d42169	ðOðPGirar mapa  ðLElegir  ð@OK
+57acd72f6140	ðLElegir  ðBExplicación  ðCQuitar  ðAVolver  ð@OK
+75c0bf675d84	ðLElegir  ðBExplicación  ðAVolver  ð@OK
+4ed331936a70	ðMElegir  ðAVolver
+8c3b39817da4	ðLElegir  ðBHab. especiales  ðAVolver  ð@Comprar
+ae86adbe3a7a	ðLElegir  ðBHab. especiales  ðAVolver  ð@OK
+57a94597207f	ðNElegir habilidad ðCQuitar  ðAVolver  ð@Equipar
+93cf13fe62c8	ðAVolver  ð@Siguiente
+2c240992e935	ðLElegir  ðMCambiar  ðACancelar  ð@Jugar
+e2c4504f5d60	ðLElegir  ðMCambiar  ðACancelar
+c9279d432208	ðLElegir  ðACancelar  ð@OK
+ed62fa51ca2a	ðDPág. anterior  ðAVolver
+9f3fa134282c	ðDPág. anterior  ðFPág. siguiente  ðCCambiar arte  ðAVolver
+1c4f4b959e83	ðFPág. siguiente  ðCCambiar arte  ðAVolver
+159c0d51ed3f	ðDPág. anterior  ðFPág. siguiente  ðAVolver
+6501a6c325a8	ðFPág. siguiente  ðAVolver
+ea99777d7228	ðDPág. anterior  ðCCambiar arte  ðAVolver
+93069620431e	ðDPág. anterior  ðCCambiar arte  ðBRelacionados  ðAVolver
+d091a4596af8	ðMElegir fase  ðAVolver  ð@OK
+ae80f7eb73a0	ðACancelar
+1be2fffd7b77	ðDPág. anterior  ðBRelacionados  ðAVolver
+a03dfb49cec5	ðDPág. ant.  ðFPág. sig.  ðCCambiar arte  ðBRelacionados  ðAVolver
+060eaa570c25	ðFPág. siguiente  ðCCambiar arte  ðBRelacionados  ðAVolver
+c5048a15098f	ðDPág. anterior  ðFPág. siguiente  ðBRelacionados  ðAVolver
+f1041be0d64d	ðFPág. siguiente  ðBRelacionados  ðAVolver
+0d8078b13b09	ðBRelacionados  ðAVolver
+9c452d43d08b	ðLDetalle  ðAVolver  ð@OK
+fbbced95d671	ðNElegir montura  ðAVolver
+0c575edb93f7	ðNElegir guardia  ðAVolver
+ea4558083b81	ðMElegir vídeo  ðAVolver
+fc924ff25153	ðMElegir oficial  ðAVolver
+eea230b6d151	ðMElegir oficial  ðAVolver  ðCHab. especiales  ð@OK
+224d7eaeecba	ðMElegir oficial  ðCHab. especiales  ðBHabilidades  ðAVolver
+8141e71b43bf	ðLElegir arma  ðAVolver
+593d0e3848cf	ðMElegir oficial  ðAVolver  ð@OK
+d6031171e3c6	ðMCursor  ðLCambiar  ðAVolver  ð@OK
+a231c636caf9	ðMElegir personaje  ðAVolver  ð@OK
+ec6286ba2cc2	ðLAjustes  ðMCambiar  ðAVolver  ð@OK
+551a8e774f50	ðMElegir personaje  ðBControles  ðAVolver  ð@OK
+56bea7073b81	ðNElegir  ðAVolver  ð@OK
+574b4e749f23	ðHðIReiniciar  ðNElegir  ðAVolver  ð@OK
+f09131189c8f	ðHðIReiniciar  ðMElegir  ðCHab. especiales  ðAVolver  ð@OK
+62d40e18df99	ðHðIReiniciar  ðMElegir  ðAVolver
+9766ffa2a27a	ðHðIReiniciar  ðMElegir  ðCMovimientos  ðBHabilidades  ðAVolver
+867f7e09013a	ðLElegir  ðMCambiar  ðAVolver  ð@Jugar
+6842b444bc9a	ðLElegir  ðAVolver  ð@Cambiar
+46d16b122534	ðHðIPredeterminado  ðNElegir  ðAVolver  ð@OK
+ad6444b6e964	ðHðIPredeterminado  ðNAjustar  ðAVolver
+15a5e43c618e	ðLElegir  ðMCambiar  ðAVolver
+2d77e0015dc4	ðLEncargo  ð@OK
+0995c1b1cd27	ðLEncargo  ðBTienda  ð@OK
+cd2cfbd2dc86	ðLElegir piso  ðAVolver  ð@OK
+4f77cfc14a52	ðLElegir escenario  ðAVolver  ð@OK
+7d2ad204e1c0	ðMElegir fase  ðBTienda  ðAVolver  ð@OK
+8dfccb59f69d	ð@Confirmar
+7b0f677287f9	ðLElegir  ð@Descartar
+190fe3b7bbda	ðLElegir  ð@OK
+9b211b291785	ð@Siguiente
+2305528e0675	ðLElegir  ðAVolver
+ffe7451162cf	ðLElegir información  ðAVolver  ð@OK
+1c9e7c789de2	ðNElegir habilidad  ðAVolver
+787d39e49952	ðBHabilidades  ðAVolver
+e1bea9ab6f5d	ðBMovimientos  ðAVolver
+701af900a86d	ðMElegir ejército  ðLOficial  ðAVolver
+0d3fd0f34750	ðOðPGirar mapa  ðAVolver
+49c0d8ae313f	ðLElegir montura  ðCQuitar  ðAVolver
+ded65a384c32	ðLElegir montura  ðAVolver  ð@OK
+60d93f4dfba1	ðLElegir guardia  ðAVolver  ð@OK
+b5a375ffc880	ðLElegir guardia  ðCQuitar  ðAVolver
+bd04b8bd4af4	ðNElegir habilidad  ðAVolver  ð@Equipar
+4f1625537fa8	ðNElegir habilidad  ðCQuitar  ðAVolver
+35a7ffafb81c	ðNElegir habilidad  ðAVolver
+55eb1f47a266	ðLElegir arma  ðBOrdenar  ðAVolver  ð@Equipar
+ea37f0a9f9e4	ðOðPGirar mapa  ðLElegir  ðAVolver  ð@OK
+356c8c412717	ðLElegir  ðAVolver  ð@Contratar
+1333be960781	ðLElegir  ðBGuardias  ðAVolver  ð@Contratar
+2da847e77b69	ðLElegir  ðAVolver  ð@Despedir
+0b8b745a11dd	ðLElegir  ðAVolver  ð@Comprar
+c9f9a2cfe241	ðLElegir  ðBMonturas  ðAVolver  ð@Comprar
+935f9a5510c8	ðLElegir  ðAVolver  ð@Mejorar
+32cee461aa4c	ðNElegir  ðAVolver
+ac1099462a4c	ðLElegir  ðBHabilidades  ðAVolver  ð@Comprar
+c7a8bad48ca6	ðLElegir  ðBHabilidades  ðAVolver  ð@OK
+d0f84e1fb93c	ðLElegir  ðAVolver  ð@OK
+6b70980ea070	ðMElegir escenario  ðAVolver  ð@OK
+69a8ebccd926	ðMElegir escenario  ðBTienda  ðAVolver  ð@OK
+215e2eb3f645	ðMDificultad  ðAVolver  ð@OK
+2769a65e1c1d	ðMElegir  ðBOficiales  ðAVolver  ð@OK
+c6038f240df2	ðMElegir  ðCCambiar modelo  ðBMovimientos  ðAVolver  ð@OK
+37a5d8399326	ðAVolver  ð@OK
+3c29a8f2dfaf	ðAVolver
+6bf155e268ff	=
+6fa986485b16	El ataque sube un breve tiempo al borde de la muerte
+3622bcb27643	Al entrar en postura especial se produce una onda de choque
+8a3b7fce6e0c	El indicador musou se llena siempre poco a poco
+048407f60ef0	Permite la postura especial durante un ataque normal
+dcb9557baeac	Refuerza la carga del arma lograda con el movimiento especial
+2a18b4e770da	Contraataca los ataques indirectos al cubrirse
+df77a1959c35	Bloquear ataques enemigos llena el indicador musou
+06f853df88a6	Resistes los aturdimientos con el musou lleno
+e5b492f3ef70	Los ataques indirectos dañan a los enemigos
+13b04387127a	Permite la postura especial durante un ataque de carga
+4ef7e6992a62	Esquivas mientras haces un ataque de carga
+8f81001a7763	Saltas tras hacer un ataque de carga
+3e040e9acda1	Contraataca los ataques enemigos con %s
+818e8ceeb7f4	Es más fácil recuperarse en el aire
+153bb246c34b	Cubrirse en el momento justo reduce el retroceso
+f5cccbd14b47	Te cubres de los ataques por la espalda
+743400a586c7	Empuja a los enemigos con %s mientras te cubres
+10dcf52e6a46	Los objetos cercanos aparecen en el mapa
+cd59907b47d5	Los objetos de mejora tienen más efecto
+6a43f68d45ab	Aumenta el oro obtenido
+1587177f5e27	Es más fácil conseguir armas poderosas
+30e6e1f9cf13	Es más fácil aprender habilidades al vencer oficiales enemigos
+670d0d79ba41	Los objetos de curación tienen más efecto en los guardias
+15d21c3e4a1a	La vida se llena tras agotarse una vez
+2e33516fa59b	Aumentan las habilidades del caballo montado
+8d13e8d2b21d	Recuperas algo de vida cada 100 KO
+c03f346746ab	Los objetos de curación tienen más efecto
+32dd6f62a50e	Refuerza el ataque musou
+42dd29ef88cb	Refuerza los efectos elementales del musou verdadero
+92e79ab5aa07	Refuerza los efectos elementales del ataque musou
+7d49ffa44e05	Efectos elementales en los ataques de carga
+a02f517fdd4d	Efectos elementales en los ataques normales
+60c1f565baf9	El personaje resiste mejor los aturdimientos
+4461d232af6c	El daño aumenta con cada golpe del combo
+25beed91c376	El indicador musou se llena más rápido
+ad995fc5f42b	Los golpes críticos son más frecuentes
+97a3fec6e59f	Aumenta el alcance de los ataques
+f089c0b76856	Aumenta la EXP obtenida
+cb1a58fad4a6	Las habilidades de los guardias suben más fácil con el nivel
+fa1f5bdcd2b6	La suerte sube más fácil al subir de nivel
+9a03b507ff81	La destreza sube más fácil al subir de nivel
+eacebbaac432	La velocidad sube más fácil al subir de nivel
+7b3913db5ce2	La equitación sube más fácil al subir de nivel
+720484b778a0	La defensa sube más fácil al subir de nivel
+5dc86b00a559	El ataque sube más fácil al subir de nivel
+9a64882b46d5	El indicador musou crece más fácil al subir de nivel
+c4e123753164	La barra de vida crece más fácil al subir de nivel
+05f8f7e55cf7	Aumentan todas las habilidades
+6a11f717b49a	Aumentan las habilidades de los guardias
+1037b8213225	Aumenta la suerte
+b80eeaddd2be	Aumenta la destreza
+1e8b4e99a869	Aumenta la velocidad
+e7e40da74eb1	Aumentan las habilidades a caballo
+8d72103b1dcc	Aumenta la defensa
+0f130cc895cb	Aumenta el ataque
+f47005e0359a	Aumenta la longitud del indicador musou
+b5e7cf672749	Aumenta la longitud de la barra de vida
+e5fa1da8b4e6	Perdón, ya no nos quedan monturas a la venta.
+5739508ca293	Perdón, no hay guardias disponibles para contratar.
+aac503e01817	Este tipo de habilidad está agotado por ahora.
+47e4d3f1b0a6	¡¿Eh?! ¡Nunca había visto un caballo así!
+9d24f6df3c49	Este caballo especial destaca en todo.
+bffdedf50f80	Este caballo tiene una velocidad asombrosa.
+b3893cba698f	Este caballo es sumamente poderoso.
+ebb822c46014	Es un caballo normal y equilibrado.
+e73c6f0cd744	¡¿Eh?! ¡Nunca había visto un guardia así!
+f3debfe16d44	Los ninjas de fuego son rápidos y usan potentes explosivos.
+266d6e30838f	Los luchadores de sumō son lentos, pero los más poderosos.
+37672fa950e2	Las doncellas del templo luchan mal, pero apoyan con objetos.
+5a1e16d98d9c	Los monjes luchan mal, pero apoyan con objetos.
+7ba89935fbd8	Los arqueros pueden atacar a distancia.
+396e5de7a401	Los mosqueteros pueden atacar a distancia.
+377625058aa7	Las mujeres ninja atacan con rapidez y agilidad.
+3fe0810c8baa	Los ninjas atacan con rapidez y agilidad.
+f8f86a6e84bb	La mujer samurái tiene un ataque muy alto.
+98d4a277362e	El samurái tiene un ataque muy alto.
+1492f8a8b55e	Estas habilidades tienen diversos efectos útiles.
+2a2cccca8e10	Estas habilidades son útiles al luchar.
+ccb85638fff5	Estas habilidades facilitan el crecimiento de tus atributos.
+ce6870f577b0	Estas habilidades suben el máximo de tus atributos.
+a06f411171b1	No tienes orbes.
+a48390b68376	Elige la habilidad especial que quieres adquirir.
+b887f446d0c9	Se fabricará esta arma. ¿Continuar?
+56929c0d26c3	Elige la ranura donde quieres añadir este efecto.
+5866cbc82954	Elige el orbe que quieres sintetizar.
+7e411f150c0a	Elige el arma con la que quieres sintetizar un orbe. El precio indicado es por un orbe.
+8b6f7864371f	Solo puedes añadir el mismo efecto a un arma un máximo de tres veces.
+5d0a87dbe10e	Aquí puedes adquirir habilidades especiales. En la pantalla de equipo puedes equipar una.
+a4c4113e0d41	Aquí puedes usar los orbes que hayas conseguido para fortalecer tus armas.
+c6b17ec05d9b	¡Gracias! Por cierto, ¿has oído hablar de esa belleza que lucha encerrada en el gran castillo? Unos dicen que es una chica, pero otros juran que es un chico...
+834d61b1e5af	=
+adf49d4435be	¡Gracias! Por cierto, ¿has oído hablar de la hermosa bailarina? Parece que la han visto jugando en el salón de sugoroku.
+a56d62757e68	Una compra excelente, aunque lo diga yo. Cuídala mucho, por favor.
+c98b68817ba0	¡Parece que hoy podremos cerrar temprano! ¡Vuelve pronto!
+46021bc4ae41	¡Gracias! Vuelve pronto.
+7444806c9408	¡Te damos la bienvenida! Hoy recibimos objetos raros. No dejes de echarles un vistazo.
+973ba0314027	¡Te damos la bienvenida! Hoy tenemos rebajas. ¡No dejes pasar esta oportunidad!
+fff57c5544d7	¡Te damos la bienvenida! Hoy es nuestra gran inauguración. Espero verte por aquí a menudo.
+036be6e9d587	¡Te damos la bienvenida! Tenemos muchos artículos buenos. Echa un vistazo, por favor.
+8db8c5a01166	¡Te damos la bienvenida! Tómate tu tiempo, por favor.
+0ebd826ce188	No tienes ninguna montura.
+4c5e1930333a	Elige la montura que quieres liberar.
+3597c3ea5e46	Para comprar otra montura debes liberar una de las que tienes. ¿Continuar?
+98b56ed8a9c5	Vas a comprar: %s. ¿Continuar?
+057cdcde8267	Elige la montura que quieres comprar.
+6ffe96a27f52	Vas a despedir a %s. ¿Continuar?
+242d6d265ae5	No tienes ningún guardia.
+cbe642e0829a	Elige el guardia que quieres despedir.
+ce8b11c212ff	Para contratar a otro guardia debes despedir a uno de los que tienes. ¿Continuar?
+b06a2ecfdf22	¿Dónde quieres colocar a %s?
+3f231afe8a7a	¿Seguro que quieres contratar a %s?
+bb2dad6ca34d	Elige el guardia que quieres contratar.
+92362395b25f	Esta arma ya no se puede mejorar más.
+5a1d76a6f7e1	¿Seguro que quieres mejorar esta arma?
+682a6a297e2a	Elige el arma que quieres mejorar.
+ffa6ff77d5fc	¿Seguro que quieres comprar la habilidad %s?
+66d66ac1dbff	Elige la habilidad que quieres comprar.
+154fc337155d	No tienes suficiente oro.
+c625f708743d	Aquí puedes comprar caballos para la batalla. Te ayudan a moverte más rápido y también sirven para atacar.
+d7271fc3d339	Aquí puedes contratar guardias que te escolten en batalla. Los hay de varios tipos; elige el que más te convenga.
+0bcffcf31e3a	Aquí puedes mejorar tu arma. Súbela de nivel para la próxima batalla.
+13126cdb9dc6	Aquí puedes comprar nuevas habilidades. Hay muchos tipos: elígelas según tu estilo de lucha y el desarrollo de tu personaje.
+bf5055afb6b3	¿Guardar el progreso?
+fdf5c4913037	Si eliges el modo Mercenario, se perderán los datos provisionales de otros modos. ¿Continuar?
+7b4b07fa8af2	Vas a descartar un arma definitiva. ¿Continuar?
+bdd2d1999204	Ahora puedes elegir [04El sueño de %s].
+af5cc2106411	En esta pantalla puedes visitar la tienda. En ella puedes usar el oro ganado en el juego para comprar equipo.
+63f315af3c6b	Ahora puedes usar: [16%s].
+ab5dc1f0cee4	Volverás al menú principal. Si no has hecho un guardado provisional, se perderán los datos. ¿Continuar?
+1af247771291	(Sin uso)
+a0274ec067d7	¿Anular los datos provisionales?
+8c17e20c234f	No hay datos provisionales.
+db5a04821be4	Se han anulado los datos provisionales.
+d293a771b9c4	¿Restablecer las habilidades?
+b58eded859f3	¿Guardar el progreso y salir del modo Supervivencia?
+4e15fb0149a3	¿Guardar los récords?
+b6f8c6295ef5	¿Guardar los datos del juego?
+c3ace40ba9e6	Volverás a la pantalla anterior. ¿Continuar?
+c60a472765cb	Si eliges Sugoroku, se borrarán los datos provisionales guardados. ¿Continuar?
+117c5f109772	Si eliges el modo Supervivencia, se borrarán los datos provisionales guardados. ¿Continuar?
+00a75bdf0d68	Si eliges el modo Libre, se borrarán los datos provisionales guardados. ¿Continuar?
+b50013e0fbc7	Si eliges el modo Historia, se borrarán los datos provisionales guardados. ¿Continuar?
+8294913e3eff	El modo Supervivencia seguirá desde el último punto guardado. Entrar al piso %d cuesta %d de oro. ¿Continuar?
+7193b150f4b8	El modo Supervivencia seguirá desde el último punto guardado. Se anularán los datos provisionales actuales. ¿Continuar?
+aca0e287dd88	El modo Libre seguirá desde los datos guardados que se muestran abajo. ¿Continuar?
+e17cb8550580	El modo Historia seguirá desde los datos guardados que se muestran abajo. ¿Continuar?
+4ba0da046639	Debes elegir un dispositivo de almacenamiento para guardar o cargar datos del juego.
+47384bf52734	\n(ðBCambiar dispositivo)
+73915f0e39a5	¿Crear nuevos datos de Samurai Warriors 2 Xtreme Legends en ##DEVICE##?
+e3593b1cff5d	Los datos guardados están dañados.
+8c0372c64835	Elige la ranura que quieres cargar.
+6bbdc23b0137	Elige la ranura donde quieres guardar.
+6c2acdaea514	¿Qué datos quieres cargar?\n(ðAPartida nueva)
+9cf5b5a95813	%s\nHacen falta al menos %d KB para guardar datos de Samurai Warriors 2 Xtreme Legends.\n%s
+7df76a7e4669	No se pudo cargar.\nLos datos guardados en ##DEVICE## podrían estar dañados.
+507758bc74d8	No se pudo guardar.\nLos datos guardados en ##DEVICE## podrían estar dañados.
+010a59fbf443	¿Crear nuevos datos de Samurai Warriors 2 Xtreme Legends en ##DEVICE##?
+ecb359def482	No has creado nuevos datos del juego. ¿Continuar?
+4785c5c50f00	Sin espacio suficiente
+e79a26a32a6f	Crear nuevos datos
+1edde57cf01d	Estos datos guardados están dañados.
+e61462508dc8	(Sin datos guardados)
+5048061a4fb5	Elige la ranura que quieres cargar.\nRanura      Personajes                   Tiempo de juego
+6e6a1e7c2cda	Elige la ranura donde quieres guardar.\nRanura      Personajes                   Tiempo de juego
+a7853061eccf	¿Qué datos quieres cargar?     \n(ðAPartida nueva ðCDatos de Samurai Warriors 2)\nRanura   Personajes         Tiempo de juego
+6939715173e4	Se recomienda que quienes no conozcan los juegos de acción empiecen en la dificultad FÁCIL.\n¿Cambiar la dificultad a FÁCIL?\n(Se puede cambiar en la pantalla de opciones)
+23f6298b82d8	Los datos guardados de Samurai Warriors 2 en ##DEVICE## están dañados. No puedes usarlos con Samurai Warriors 2 Xtreme Legends.
+2bedd264147e	Si hay datos de Samurai Warriors 2 en ##DEVICE##, puedes crear con ellos datos de Samurai Warriors 2 Xtreme Legends que conserven el desarrollo de personajes, las habilidades, las armas, los guardias, las monturas y el oro.
+117dcd2dc4ad	No hay espacio libre suficiente en ##DEVICE##.
+f21f0288064f	%s\nHacen falta al menos %d KB para guardar datos de Samurai Warriors 2 Xtreme Legends.\n%s
+f04dfd19ff1c	Ahora mismo no puedes guardar. ¿Continuar?
+3ed8fefb47a1	\nInserta: ##DEVICE##.
+085cbac41671	\nNo apagues la consola.
+0154708c8483	\n¿Cargar los datos del juego?
+3a93caa071d6	\n¿Sobrescribir los datos anteriores?
+be0b5f37c5ad	\n¿Crear nuevos datos del juego?
+193b5e4bf28b	\n¿Quieres formatear y crear datos guardados?
+06928f38d23e	No se encuentra: ##DEVICE##.
+1b1abd1b5ef8	Dispositivo dañado: ##DEVICE##.
+b04ba49f8486	Cargando...
+db6a9cc76db2	Guardando contenido.\nNo apagues la consola.
+0082289c4692	Formateando ##DEVICE##.
+cd2324ed41c6	Hay datos guardados en esta ranura.
+6d3880e265f3	No hay datos guardados en esta ranura.
+19d83c25cc30	No hay datos guardados en ##DEVICE##.
+e8a8584d5458	Dispositivo sin formato: ##DEVICE##.
+a52b30010214	No se pudo cargar.\nLos datos guardados en DEVICE podrían estar dañados.
+3aee9d06d8ee	No se pudo guardar.\nLos datos guardados en DEVICE podrían estar dañados.
+055ffa503bb6	Carga cancelada.
+0632f32f5dd1	Guardado cancelado.
+a52866e592e8	Formateo cancelado.
+81612e3427bc	Los datos guardados en ##DEVICE## están dañados.\nNo se pudo guardar.
+54de8dbbfb37	Los datos guardados en ##DEVICE## están dañados.\nNo se pudo cargar.
+2167b7bc6a8b	Datos cargados desde ##DEVICE##.
+ef00fa98b727	Datos guardados en ##DEVICE##.
+b2bc91b3323d	No se pudo formatear ##DEVICE##.
+81ebede2b8e0	Dispositivo retirado: ##DEVICE##.
+89cc0e8eb5d6	Comprobando ##DEVICE##.
+eb1fb1c1b729	disco duro Xbox 360 o unidad memoria Xbox 360
+d1f5781c8368	disco duro Xbox 360
+84e7fa208de3	unidad memoria Xbox 360
+1fba8cbd0533	Batalla en tierra
+50912d2f48f1	Batalla en el mar
+7394b7239f29	Castillo de Hasedō
+5a4e12c23061	Castillo de Odawara
+0fe57603afc1	Castillo de Odani
+8b1f622ddbd4	Castillo de Ōsaka
+fa823378be66	Castillo de Edo
+977305b77630	Castillo de Ueda
+b86d7cd077b8	Guardar datos
+e9133e12a2f7	Juego en línea
+5df1249c3ba4	Modelos alternativos
+82c3821d8112	Nuevos niveles de dificultad
+e10fdb4366e7	Aumento del nivel máximo
+217612ed18fe	Armas definitivas
+bbcf04af505d	Nuevos ataques de carga
+23e1d8813db0	Orbes
+6415a2ca69e2	Habilidades especiales
+f32c343b8939	Modo Mercenario
+15eac74045e8	Nuevos personajes para jugar
+73bb5104fa66	La verdad yace en la oscuridad. O quizá esté en algún lugar del castillo. ¿Vamos a echar un vistazo?
+b9025f8b901f	¡Voy a dar una fiesta! ¿Quieres venir? Ah, y con "fiesta" quiero decir "pelea", claro.
+263b716e354f	Habrá una gran trifulca dentro del castillo. Todos los camorristas son bienvenidos.
+0722186b123a	¡Me descubrieron! ¡Necesito ayuda para salir de aquí!
+37d1efba65c7	Quiero adentrarme un poco más en el castillo sin que me descubran. ¿Me ayudas?
+3fcb140e7781	Quiero infiltrarme en el castillo sin que me vean. ¿Me echas una mano?
+5afd6a6760f9	¿Alguien quiere venir conmigo a buscar información?
+915b538c45f5	Hay quienes intentan perturbar el orden del señor Nobunaga. Acaba con ellos y tendrás recompensa.
+4b500c60d760	¿Sientes que es tu día de suerte, samurái? Averigua si el destino te sonríe de verdad.
+c1f73675352f	¡Está por empezar el mayor torneo de todos los tiempos! Si crees que das la talla, ¡inscríbete!
+e3d0024da5a5	Has llegado muy lejos. Pero ¿hasta dónde irías para demostrar tu fuerza?
+bc166a66b382	¿Puedes vencerme? Me gustaría ver cómo lo intentas.
+9a722d310bad	Hay oro en ese castillo. Pero está bien vigilado, ¡así que no llames la atención!
+f35ab409309f	El señor Tokugawa esconde un montón de oro en alguna parte. ¿Por qué no intentas encontrarlo?
+1f2175cca659	Encontré el mapa de un tesoro escondido, pero no puedo ir a buscarlo solo. ¿Alguien fuerte me ayuda?
+f1c3737cd1dc	Unos bandidos ocuparon parte del castillo. Si los echas, puedes quedarte con su oro.
+ca955898ddae	¡Hay un incendio en una parte del castillo! ¡Rescata a tanta gente como puedas!
+8bb99594add3	¿Quieres saber dónde hay un tesoro secreto? Puedes quedarte con todo lo que encuentres.
+5966f3911960	Ha llegado la hora de llevar al límite tus habilidades. ¿Estás a la altura del desafío?
+0fc75ae9aea6	Has sobrevivido hasta aquí. ¿Podrás sobrevivir contra mí?
+02764909f459	¿Alguien puede capturar a la señora Oichi por mí? ¿Quien sea?
+05cae502ad2d	Busco a alguien que me entrene para luchar mejor.
+8e4762ef5609	¿Me ayudas a reunir el oro que necesito para construir un nuevo santuario en Izumo?
+3feba41b75ce	El camino para avanzar por el castillo está bloqueado. ¿Podrás hallar el paso?
+497c26f064f0	Rescata a una hermosa doncella que han raptado. Y captura también a su raptor.
+f35a3eede074	¿Te crees fuerte? ¡Ven a aprender los secretos del verdadero poder!
+66427b89347a	Muéstrame qué puedes hacer. Si pasas la prueba, te contrataré para que me enseñes la espada.
+e3d1c6bdb23d	Lanzo un desafío solo para los fuertes de verdad. Despierta el verdadero poder que llevas dentro.
+22860b08b2a7	Hay un capitán de suministros atrapado en el castillo. Tiene un objeto que fortalecerá a los caballos de la tienda.
+d6dce4e28b3e	Necesito que alguien me contrate guerreros fuertes para reforzar mi ejército.
+35e60b0e7a20	Busco los ingredientes de una potente medicina. Dicen que están en el castillo. ¿Puedes encontrármelos?
+044422fe1869	Tengo que encontrar a un caballo mío muy importante. ¿Alguien me protege?
+16e1b8e63d40	Han capturado a un capitán de suministros y lo tienen en el castillo. Rescátalo, por favor.
+85a3b0156471	En alguna parte hay un samurái fuerte que busca pelea...
+61f44a1d943f	En uno de los pisos de arriba hay un samurái fuerte que busca pelea...
+0ed527aeba16	Comerciante
+a54ac07e60b5	Mujer del pueblo
+c8f47ed9d52b	Noble
+913984f498e3	Casa de %s, antes de la batalla de unificación
+f552afce5b87	Aliento de la casa de %s
+efa4bac74b28	Obsequio de la casa de %s
+e0aa92eb864a	Recompensa de la casa de %s
+77a06d9883d8	Gracias por proteger a la princesa 2
+30b9a923e830	Recompensa del shōgun
+0b5fd5d7f024	Ofrenda de un noble
+791e067dd358	Ofrenda de un campesino
+3770ce6d28a6	Ofrenda de un comerciante
+5131b1b700e6	Regalo de los comerciantes
+3389b12bb184	Regalo de las mujeres del pueblo
+86084b2c5fe5	Regalo de la princesa
+2d308ac0d12a	Regalo de los bandidos
+e04510c45aa3	Regalo de los campesinos
+f333727bab4b	Gracias por demostrar tu poder
+c6ac4ecb7b28	Gracias por transportar el tesoro
+2c506c7f4984	Gracias por sofocar la rebelión
+6424c9faf66f	Gracias por hallar la pelota de kemari
+c359a918c692	Gracias por romper el cerco enemigo
+726f42219a17	Gracias por obtener los documentos secretos
+d32824ce1731	Gracias por proteger a la princesa
+3d7f4cec4152	Gracias por luchar juntos
+4cfb950fe3a2	Gracias por derrotar al espadachín
+f11dc6ac4e70	Gracias por derrotar al kagemusha
+c49ae328bbe2	Apoyo de la princesa
+6fe70413a0f1	Apoyo de los ninjas
+37c48048cba5	Apoyo del comerciante
+7ba5e0118aa6	Apoyo de la mujer del pueblo
+a6becc3dc70b	Apoyo de los bandidos
+e3bae0e84ad2	Gracias por entregar el tratado
+1fe9a9f43885	Gracias por recuperar el tesoro
+951fa6153bf6	Gracias por ayudar a un amigo
+9c7ca94ddd4e	Gracias por rescatar a la princesa
+b5c3a9c4bfb8	Equipo de ensueño
+d5a11ce63c06	Héroe de la batalla
+e036c2f5d9c1	Entrega del tratado
+a0ff05598ced	Robo del tesoro
+56cf09cdc786	Grandes espadachines
+cdeba52ac291	Transporte del tesoro
+5e3451da4781	Rebelión campesina
+cf470717a74d	En busca del kemari
+7c7f27fd335d	Cerco enemigo
+99768f796741	Amigo en apuros
+f68a020bcc52	Documentos secretos
+2d3092666369	Proteger a la princesa 2
+ca01f28d052d	Proteger a la princesa
+77f451ef2059	Rescate de la princesa
+88ec50ec5805	Servir a la casa de %s
+2e637a5bb508	Contratar guardia - %s
+dd1f754abc37	Subir de nivel - %s
+c29791e587c9	Ímpetu
+9a279c9f04ee	Estímulo
+4b7a83f3be55	Generosidad
+cd75411d14f2	Aceleración
+2868202fbdaf	Inspiración
+cce7155371fc	Recarga
+d97664aa1386	Aturdir
+2a8e07cc3be1	Aplomo
+927180f226a8	Tenacidad
+9a44de3b89b5	=
+47071804f38e	Estocada
+742e618590b2	Antídoto
+87272fae497d	Curación
+5af7d92048d2	Saco de arena
+fdf5eccdf5b8	Adulación
+43ee9c7f72c6	Ganzúa
+56c9a67effad	Carisma
+a07cf3195806	Muro musou
+4796c2fbf2e7	Extinguir
+dcd5abfb0da7	Voluntad
+f5427e8f6f25	Liderazgo
+a317b6734eaf	Muralla
+a25632f8f4ff	Enemigo
+81f1b69d0740	Aliado
+b4cfe1f435f0	=
+1ef8e6da45d2	Flexibilidad
+f13d59afec35	Firmeza
+a8bc382020aa	Preparación
+f9cf560f7be0	Onda de choque
+f996ddc38c35	Reacción
+82fa7d52c89d	Confianza
+4f2a9d7018ea	Reflejo
+c3d48707d414	Repeler
+2d35fd0096e6	Percepción
+d582c60b9675	Invencibilidad
+ac0b6754f4b4	Bombardeo
+10c02649e226	Barrera
+90eef613042c	Equilibrio
+89677615c2ec	Salto
+a3eb460eec57	Orbe de alcance
+639e35d10eb9	Orbe de carga
+b120be4122bd	Orbe de suerte
+3fb0d4bd5c0d	Orbe de destreza
+b2aebef15ee9	Orbe de velocidad
+f154d9f487f0	Orbe de montura
+b66dc1bec46f	Orbe de defensa
+60a632e655de	Orbe de ataque
+12053eda41d7	Orbe musou
+20fe0718b90f	Orbe de vida
+5540ebd969b0	Orbe demonio
+18d42da5e286	Orbe de viento
+3446742d8112	Orbe de rayo
+2fbadb0af824	Orbe de hielo
+fb1313d47a9a	Orbe de fuego
+fe035157cda2	Puerto
+ffdba1b2c686	Santuario
+e23e2ab88a72	Páramo
+ff3dbb4248bc	CONTINUAR
+b034fe864d51	IMPORTAR
+a61b6b7aa124	MODO MERCENARIO
+39dd320e8c4e	OPCIONES
+783173d4f329	ARCHIVO
+eb9dc7d69953	=
+86205a964e92	SUPERVIVENCIA
+e67c8e82bef7	MODO LIBRE
+58fa724f2978	MODO HISTORIA
+99bf283734f5	Al correr
+c85d8399ab29	Al saltar
+bce9551e90ca	Ataque en carrera
+24afc9324ec6	Carga en salto
+ff356c3fbb5f	Ataque en salto
+3ab82de580f5	Musou a caballo
+4b97a39691c3	Ataques normales
+e059c125b702	+ Palanca izquierda
+4f9f66e84700	Mov. de postura
+a2accffe95b2	Paso lateral
+991e10dcedd3	A caballo
+b0fa9848a27d	Cerca del caballo
+6e66568583d1	Guardia
+f81964230a2d	Desmontar
+25ee09590909	Montar
+461e1163afb6	Movimiento normal
+79238cfef5b9	Apertura de SW2XL
+c3435ccde99b	La era de nuestros hijos
+ca48b58a4a49	Por su propio bien
+7e4f65051754	Muerte de un samurái
+13019b41c5e6	Arrepentimiento
+18390a99386b	A Sekigahara
+1b96434ec476	El único
+87854bf2ee60	Pobrecitos
+fd170e169558	Guerreros del kemari
+3a29a52b4147	Soledad
+d27b4746e379	Promesa cumplida
+9c734a6ebd60	Reencuentro
+743dfd77caa1	Amistad
+26a7c1be463e	Rescate heroico
+5eaa5bb053e9	Las palabras de los muertos
+6b61735b5fa4	Las olas de la historia
+e901b0febdaf	Furia y resolución
+6ab7bcc91575	Lo que exige la historia
+1a0801973623	El momento de Hideyoshi
+8cb83d71e8d6	Tiempos de cambio
+a2b3b57742de	El camino del Demonio
+17b57b51c011	Avances de juegos
+433643c07842	Créditos 2
+6cdd34daf493	Créditos 1
+4fa7ba8e59be	Apertura de SW2
+2986b2488122	El camino por delante
+ff6c7ae4f884	Mientras tanto, en Ganryūjima
+a20d8dc53ee9	Matador de hombres
+8536eddd96f9	Musashi en Sekigahara
+e9946e978fa1	El héroe inesperado
+fa9ae0609331	De cabeza al caos
+3c888ade1a91	Sonrisas para todos
+3c0ca4766515	Una simple petición
+6e362750c1c3	Apoyo moral
+dbe68f39d338	En memoria
+69edae5cb9f1	Al borde de la razón
+d08420db60eb	Peligro en Hasedō
+428a30a78904	Digno de respeto
+d4368efccc99	Punto muerto
+d0891fc2f506	Corazones fríos
+5a48ac65123c	Shimazu el Demonio
+2e8b70aee444	Los audaces de Kyūshū
+5bf744c625d9	Devolver el favor
+f4efb1eec9a4	Contra todo pronóstico
+ee5c05fb26e2	Amo de alquiler
+31ba8b7089e4	Un sabio movimiento
+2c103e50c168	Amor y honor
+68b17dfcc307	Elección fatídica
+a93ed66b7836	Entre dos fuegos
+9ba8dff07553	Amor u honor
+95c88afa7179	Uno para todos, todos para uno
+5c872cf76de0	Perdido en la niebla
+3c0ac285b81b	Juramento de honor
+3d3424ada936	Un nuevo shogunato
+ed8a00ecaf8e	La carga más pesada
+640d14f54191	Paciencia y constancia
+974fed384d8c	El ocaso de una era
+4c582962fb6a	Por fin el descanso
+c9a2f3db07a1	Unificación
+5845976e8a50	Llegada tardía
+4d03c14135eb	La motivación del Mono
+9e3e924cade7	Carrera por la venganza
+6bdfedc88ee8	Cuando ataca la oscuridad
+c9bd75b5c773	Rivales acérrimos
+1471562dd4dc	Hacia el abismo
+e2196ddaf81a	Todo bajo el cielo
+18ed04f98592	El dragón alza el vuelo
+326ae0da7ced	La verdadera estrategia
+6a9e33ac76e7	Escena de muerte
+c9f61e2e0f57	La promesa
+1fbac6c0fe94	El último apretón de manos
+990b623f4a74	Un acto desesperado
+65c65a73326b	El fin de la risa
+c20b69d5ea45	Competencia amistosa
+29f1c551723b	Despedida de flores
+68457a7860b0	Caminos separados
+f42babf17945	Premonición
+2c68b94755bc	En la brisa de otoño
+d2925a36176a	El deseo de Mitsuhide
+bcf6c0043e15	Palabras de despedida
+3a747b6f0a59	Rumbo a Honnōji
+4601887f174e	La paz que quedó
+80d8c20f210e	El deseo de Nobunaga
+a917c9c368b3	Un encuentro casual
+78a13f11ae44	La carga del alma
+7a31d2528741	Danza de la muerte
+e98d09d433b0	Nace un conquistador
+efba6ff021c0	Corazón salvaje
+ef724276ee1b	Lanzas de convicción
+de533255edb4	Pasión y pasividad
+76192457cb86	Juramento de amistad
+a5add71a0eea	Héroes caídos
+87b85dca19e8	Girar
+ab478f3efc84	Mapa
+dcb0f2021e22	Esquivar
+1eba140fdd9c	Saltar
+a4befba453ac	Guardia/Lateral
+cc8b2d3d082b	Postura especial
+b917ce537bfa	Ataque musou
+e38a6a489d91	Ataque de carga
+277cb0404106	Ataque normal
+a6b5a961b7d4	(Fracaso)
+75a321a89d5e	(Éxito)
+efed3b8722f3	(En curso)
+d7a501f83242	Experto
+2a722e9aa4cb	Ninja de fuego
+6fb0b063f8fa	=
+1bf831e4a0d6	Doncella
+b0fa48185514	Monje
+f75aedc160fd	Arquero
+cd3c71de18ec	Mujer samurái
+807e72f06f91	Samurái
+664f95293031	El verdadero encargo de Keiji
+bf0dfddb0cb9	Segundo encargo de Keiji
+93e30c664b5c	Encargo de Keiji
+7ad743796eae	Tercer encargo de Mitsuhide
+ef49a14dde53	Segundo encargo de Mitsuhide
+30d3614ef675	Encargo de Mitsuhide
+291ff544fdb9	Segundo encargo de Ranmaru
+dd05658f423a	Encargo de Ranmaru
+cb17003e5720	Prueba tu destino
+c0278613a47f	Gran torneo
+44e8fad41680	Más allá de los límites
+5d24fcb1685d	El Tigre de Kai
+ff167028ea31	El gran ladrón
+117464b465c9	En busca de oro
+c8dbfa45a70e	Mapa del tesoro
+8b426affb751	Vivo o muerto
+aeec45b1cde1	Rescate del incendio
+1f2c471f97bb	Recompensa por captura
+b4933ef134f4	Prueba tu voluntad
+1e0b1cd57f5e	Prueba tu fuerza
+5bc438bbd0ee	Belleza afligida
+7da2ab3a9f1d	Se busca maestro
+476d598e3856	La bailarina viajera
+0c6e783d6a0c	El camino a seguir
+2bae279102be	Doncella en apuros
+c17408fb0f0f	Oferta de trabajo
+8a385844331a	La gran prueba
+1cd4318a6526	Se buscan guerreros
+a42317924944	En busca de medicina
+cf4a7e5e54d0	Escolta del tendero
+aeb007abeaa9	Rescate del transporte
+e91158103aeb	En busca de un héroe
+b81b9c835354	Guarnición de Marune
+b1facfd8822f	Guarnición de Washizu
+cd99a4f4e6f5	Guarnición de Nakajima
+b3c389e1ab77	Castillo de Narumi
+3b28ca98221b	Guarnición de Zenshōji
+04ac4b2e25d3	Guarnición de Tange
+ccfe74657447	Punto de escape
+8142ab15306d	Campamento principal
+81bced9fd558	Castillo de Numata
+3cee4ae80359	Castillo de Yokoyama
+1bf2e7528803	Guarnición del monte Yamada
+481f6a5243dc	Guarnición de Maruyama
+ad8d36987ef0	Castillo del monte Matsuo
+0d02a3607a5e	Monte Matsuo
+411a47f20d74	Castillo de Honganji
+aae2def7774c	Castillo de Funaoka
+e33c4df463c2	Almacén
+e6ebf64b4fcd	Castillo de Hamamatsu
+b3b7d54dce37	Guarnición de Haguro
+a49a332f1db3	Castillo de Nijō
+1e92eaf5f370	Guarnición del monte Nangū
+f0b25ad62a50	Castillo de Nagashino
+b9bc23472c4c	Guarnición de Tobigasu
+e940f487f9b5	Castillo de Toishi
+b96390d2ff40	Monte Tennō
+fe7acd437034	Monte Tenjin
+ab4925638fd9	Torre principal
+f545a3c4061f	Castillo de Tsuruga
+9854d6ef5f9a	Muralla sur
+d8f6a3cd3511	Muralla norte
+1be3c783278a	Aldea
+dc772c5b3da3	Compuerta
+466fc492747c	Torre
+6d3514a0b512	Monte Jizō
+ed8f1a912126	Bastión Sanada
+b52bd76765f1	Monte Saijō
+785852413b59	Castillo del monte Komaki
+9c9a5194287d	Castillo de Kiyosu
+d3e7fa9aca05	Géiser
+8ea2c5b5f236	Volcán
+53f09ae2b8d5	Castillo de Gakuden
+9a03e2bdf33a	Castillo de Kaizu
+aa293fdb5045	Recinto interior
+87473595eebf	Recinto menor
+7656de2039e0	Recinto Kingo
+f6c8305d85eb	Recinto exterior
+458f63cac2ef	Monte Usa
+71166e394051	Recinto principal
+68a0bf4c7e60	Castillo de Iwasaki
+2afce9365075	Castillo de Inuyama
+33cabb5aedfb	Castillo improvisado
+6332c8c58f7b	Monte Ishigaki
+0f37e6ad4c28	La invasión de Nobunaga
+f5f0b8cb9e51	Anexión de Shikoku
+b2f00470c610	Batalla de Okehazama
+7c91f2d2307b	Huida del hogar
+4912745253b3	Los mejores espadachines
+e78e231298de	Persecución de Yoshihiro
+5c00a482bda1	Asedio del monte Usa
+e259d448c280	Batalla de Yamazaki
+beadde990d4e	Refriega en Mikatagahara
+ed8aa1afe03e	Duelo en Mikatagahara
+ad29af093389	Batalla de Mikatagahara
+5e1ddf440a71	Caos en Kyōto
+607ccfd0f37d	Rescate de Mitsunari
+b1b03b663700	Incidente en Honnōji
+365ac0c6bb7f	Asalto a los Saika
+1763fef3b1a8	Rescate de la aldea
+d8948b25c489	Batalla de la bahía de Ōsaka
+bd803dd37297	Caza de piratas
+f965d958d0cd	Batalla de Hasedō
+5e7b742a99e4	Refriega en Nagashino
+6d87fe60aeff	Retirada de Nagashino
+b1157bf3a0ff	Batalla de Nagashino
+7d3ad8e7a3f1	Batalla de Kuzegawa
+672221c55a5d	Batalla de Tetorigawa
+aa8e233b173c	Refriega en Sekigahara
+5a238810dc94	Lucha en Sekigahara
+d11e54a73e9e	Duelo en Sekigahara
+2f2bd6e725a4	Batalla de Sekigahara
+01e3f4ec713e	Duelo en Shizugatake
+0b81c27c0909	Incidente en Shizugatake
+2afabf2cd170	Batalla de Shizugatake
+957583187a00	Nobunaga unifica Japón
+327be5f03048	Batalla de Komaki-Nagakute
+6edd184e8d2c	Conquista de Kyūshū
+739e64f2e2b2	Último combate contra Ieyasu
+dc88f3039a64	Batalla de Kawanakajima
+84eca5485762	Batalla de Kanegasaki
+5e005417822c	Huida de Honnōji
+68586a8e0470	Retirada de Kanegasaki
+60d91c65d9c2	La insurrección de Kotarō
+8b98dac02b00	Defensa del castillo de Odawara
+e75722e50c63	Asedio del castillo de Odawara
+20e7c17b17ee	Torneo de campeones
+cc0ee00a3720	Defensa del castillo de Odani
+92f99e24aeab	Asedio del castillo de Odani
+96d62403b12b	Asedio del castillo de Ōsaka
+c4408c356227	Campaña de Ōsaka
+5e1909667397	Campaña de Edo
+649dd649be49	Asedio del castillo de Edo
+3deac1ee6888	Defensa del castillo de Numata
+b22f7fd84d16	Defensa del castillo de Ueda
+579e5eceda2b	Asedio del castillo de Ueda
+c654c313cfee	La caída de los Takeda
+a6c50fb03957	Mitsuhide unifica Japón
+cebcd92b6860	Batalla de Anegawa
+f63794b0f18a	EXPERTO
+86a0dbcadb36	CAOS
+a06a582e9db6	DIFÍCIL
+21b3708ac898	=
+493f11f4ddd5	FÁCIL
+bcf41628f9db	NOVATO
+f6d700f5f3de	Huida
+3bf9d95707c0	Misión clave
+ffb7b6637289	Preparativos
+3af0c32b3fba	Furia
+deb731b7608f	Emboscada en Okehazama
+508caf7ed74a	Sobre las aguas
+46b005909e66	Capítulo
+a2bb9d34b8a1	Fin
+34660a5de9ae	Derrota
+be9c1cead7bb	Abatido
+e71f1539a41b	Victoria
+11f4cf73af73	Modo Supervivencia
+ceee0a13f843	Sueño
+4730912cd3f3	Interludio
+24f096b221f9	Regreso
+433632ea5cd6	Marcha
+d1f8e5ea93b2	Selección
+81309939a498	Persecución
+3a7f70bda73a	Destino
+5f4179d0599b	Dilema
+c095734e905e	Frenesí
+13ad1ba1d347	En la capital
+992b414893a1	Lucha
+b3240c209ad3	Duelo
+81d8d99ea2c4	Retirada
+5e53ae2ce3b4	Aniquilación
+6a5da7147407	Rescate
+31032c0efb1d	Castillo de Ōsaka
+ec16479223df	Ejemplo de la historia
+f7db47f6604f	Leyenda estoica
+a6b78ac32fd2	Sembrador de miedo
+b9890cc8eb67	Hombre de principios
+34d0fa959ffa	Shibata el Demonio
+5baf6a7d0e27	Servidor leal
+d6dda0178d53	Guerrero veterano
+1d2f0063bfff	Vencedor de Musashi
+3c375bbee6b1	Espada del inframundo
+4308a2e35c92	Gracia mortífera
+64c634b011b9	Hoja centelleante
+331f6aa5bbd6	Esteta
+c4bd4cf31950	Payaso pintado
+b6d3e8098274	Portador del palo
+437373b55182	Lo mejor de Tōkaidō
+a651cc238aa2	Maestro del kemari
+d9a4b351eaef	Señor de Suruga
+ba0ca3091683	Devoto del kemari
+edcecc42640f	Aristócrata
+8b06ee00b70d	Jugador de kemari
+dca653ed4792	Bufón solitario
+09bd6f884c8c	Faro celestial
+9a915b2a79b2	Sabiduría y belleza
+56eaf4d32404	Dechado místico
+c0b7e63b340b	Médium poderosa
+dcfe747f64ad	Alumna aplicada
+c09584a57d8c	Talento enjaulado
+2f71fdcf1a07	Curiosa errante
+628aaa4c8634	Voluntad inquebrantable
+849c0233ae77	Líder inspirador
+e40a5b5d28b6	Leyenda de Shikoku
+09cd5aa8b75e	Héroe de Tosa
+b2991b23d734	Luchador tenaz
+ffd8b54287e2	El murciélago
+6f0cb38a3332	Lancero incomparable
+54c2ce065382	Señor de Kaga
+07eee95e7f61	Heredero de confianza
+cde9ea131d3c	Líder de Akahoro
+ed55d6a1c496	Talento en conflicto
+6f658fb07afc	Diamante en bruto
+ea7e31c6ed82	Alumno modelo
+734df5428aa0	Héroe de la historia
+22affa20997f	Leyenda viva
+b70ff4b854bd	Maestro sin rival
+307f0cd63e50	Gran maestro
+f1ebbc813e7d	Artista letal
+3f232cf314fa	Espadachín doble
+72b5e2080624	Frenesí indómito
+17c0ab1387ab	Maestro del estrago
+9bc39c2abb4f	Caos encarnado
+12ab762a695e	Plaga del hombre
+9aa22a78dd76	El catalizador
+518467594094	Monstruo de Hakone
+3d51e259f400	Maestro Fūma
+c5f83fe96b28	Ninja de los Hōjō
+d67f145d0f27	Diosa ninja
+92c8b4e30b37	Reina de Oriente
+5b0ce8a2639e	Matrona adorable
+2e102d8a5691	Directora
+e725353bb7ee	Encantadora de monos
+1d321fd7a466	Esposa devota
+2cebc67e85af	Doncella de la corte
+86349b108761	Visionario de guerra
+2047438da76b	Defensor del bien
+48eb8bba3f28	Guerrero caballeroso
+aec3a09f673c	Genio de Echigo
+2d037edfac75	Pensador apasionado
+a7fd207e6f55	Espada de los Uesugi
+855340d17450	Reina del rayo
+f006038b762b	Dama del trueno
+a530a06579a3	Lo mejor de Kyūshū
+95b805dfd2c5	Reina del valor
+7329b258b6fa	Furia del sur
+e8e1ce1ff30e	Princesa valiente
+e7ff35de3a9c	Heredera de Dōsetsu
+331b9d7803d1	Gigante terrible
+2a1403771ab7	Coloso de la isla
+e510edafaa0e	Ejército de un hombre
+8abe954495c1	Apostador salvaje
+9e9e213e7fc9	Shimazu el Demonio
+d42968ab01d1	Veterano orgulloso
+584d11ae1693	Héroe de Satsuma
+421d8053652d	Genio de la batalla
+d00319e1214a	Estratega letal
+5c997b11c7a5	Espada e ingenio
+e609a93779c4	Samurái famoso
+d07683102903	Protegido brillante
+227f5fde7bd3	Mente aguda
+ee9f379bd455	Espíritu rebelde
+46b64a5ac52d	Héroe trágico
+3f5d01760833	Sabiduría decisiva
+d9ea70cc90c5	General fiel
+397713055fe7	Señor honorable
+1c75523b5453	Príncipe de Ōmi
+41e445e7941d	Joven piadoso
+c712ee00b0d7	Joven romántico
+3ca9721dc8fb	Heredero del Mono
+93bbb89546cc	Intrigante secreto
+d0c61b435a1a	Ministro divino
+4a84bfad48fe	Discípulo del bien
+c02ca17d3375	Líder talentoso
+09366dbf6b63	Vasallo leal
+9108366d3a70	El precoz
+1a2c568a79d5	Forjador de legados
+6e6d53fae67f	Gran patriarca
+bc7fca8ce938	Ambición paciente
+d1d533c15511	Campeón del Este
+f12aeeacd0e1	El perseverante
+d936df0b30d8	Señor de Mikawa
+1a5ffb5d0b56	Orgullo de Tadakatsu
+a7a7f5b8e6ec	Diosa del arco
+24090d12e431	Luchadora grácil
+76eff72d2d58	Dama peligrosa
+a09e98326ee7	Señora de las flechas
+c1616ea968cf	Gran arquera
+6af8e37ae8bc	Doncella del arco
+e464fef72089	El mejor de la historia
+e7070c78faea	Guardián preciado
+f7d894e6cd19	El indomable
+e958bc4e06d8	El inigualable
+3b67676e6367	Protector leal
+1528ef34fd1a	Samurái poderoso
+49eb73810cd1	Guerrero de Mikawa
+b9bd916830df	Campeón del pueblo
+248163e0557b	Unificador
+1a74804788a2	Gran soñador
+07a1d6520f1a	Diplomático astuto
+4bd0ec65b8f7	Mono
+b4a5f21a1750	Jefe de establo
+a1704becfefd	León joven
+fb1b6e44dbb6	Niño prodigio
+6809e8745eab	Guardián
+65f6a074fdd7	Samurái modelo
+67638ecbba3d	Vasallo
+b78f111ac9d6	Paje elegante
+fe6a14def2be	Escudero
+166d09a95bcc	Enviado del infierno
+7fec3bb51844	Señor de las sombras
+bdd32c6cebb8	Muerte silenciosa
+cb9b713e5409	El invisible
+8e804eb68dbb	Asesino oscuro
+9bb56715de8a	Líder ninja
+df0abfec16c8	Ninja de Iga
+e61f0242046e	Diosa serpiente
+67a2a9a683c2	Reina del veneno
+adb4e74f1701	Demonia
+c2cd18577400	Belleza letal
+ac5eb725257c	Dulce veneno
+889f6dc65512	Señora Oda
+bb7df4309f76	Hija de la Víbora
+5a29f90dacc9	Diplomático visionario
+9be8591b3d63	Leyenda del norte
+fbca93bf0ca1	Patrón de Ōshū
+1da5e69c3f0c	Dragón Tuerto
+5a9984e8d1da	Prodigio de la furia
+595349a246b9	Joven héroe
+0cd9b7dbb8dc	Orgullo de los Date
+5b24550b330f	Cerebro estratégico
+cf844749e1e5	Omnipotente
+bed642eed20a	Maestro de la guerra
+d7653c0b510c	Viejo tigre
+97b3e3519903	Tigre de Kai
+3fbb1ea7ea88	Erudito de la guerra
+38b5add5eb0e	Estratega
+6387f23daa80	Asesino letal
+465cf2dc35e1	Tiro perfecto
+6dae41225144	Maestro tirador
+70ffefd6ce4f	Tirador de élite
+e7361836c8cf	Tirador
+a1300b6444dd	Mosquetero
+5ab777c69bd4	Solitario
+2e8cec1b6854	Seductora letal
+123b6bdb4071	Hechicera
+4c9f43ef6b73	Suma sacerdotisa
+4998ae8086c8	Doncella del templo
+4f5c445ab0ec	Bailarina de Kyōto
+a3346a0326ce	Ingenua
+96234b255ef6	Belleza leal
+7ccbf91c9a65	Luz de esperanza
+1138a9d60047	Doncella celestial
+7e25b4b02b66	Rosa letal
+8dfafb981450	Princesa guerrera
+7a534fbebb4e	Flor de batalla
+613333bc7efa	Señora de Odani
+67f470196fc9	Gran cruzado
+96b6cea2d9d5	Dios de la Guerra
+1d68d24d5d16	Vengador divino
+40ba059cba5d	Avatar de Bishamon
+fc53bcf7e6c0	Dragón de Echigo
+4047d78e9a48	Gran caudillo
+4ce9b115674c	Héroe de Kasuga
+0b5d528fc750	Gobernante de tres días
+f6a30e89ebb6	Portador de la paz
+7277f3a8ee51	Señor de la virtud
+b2a107bbcf45	Sabio guerrero
+1485a20099a2	Hombre de honor
+115ccae19675	Hombre culto
+1a863ca726b0	Noble de Mino
+f281ea45495b	Gran conquistador
+a6db3493a774	Rey Demonio
+1c1ba762a243	Maestro del caos
+c7937aa9609b	Señor del inframundo
+a750259c54fe	El advenedizo
+6ea49dc2b782	General tormenta
+0f2678f2b354	El necio de Owari
+f605778a2d22	Rebelde de leyenda
+50974f14746b	Insuperable
+3d6e6ed66396	El imparable
+da7250d3ae08	Tigre salvaje
+7cfd8f9c5f1b	Fiero depredador
+1406381979ba	Bestia del caos
+62e1f22f5038	El salvaje
+e84fb870c6b9	Astro de la historia
+ce38a73c5fba	Leyenda inmortal
+e8bcd4dcfd90	Héroe supremo
+ed338659d3d2	Infierno furioso
+e4dcf223e01b	Samurái carmesí
+e822eff76965	Esperanza de los Sanada
+db5ab0524278	Guerrero de rojo
+6e4a08022b3c	Ejército de bellezas
+d3994cacac91	Ejército Imagawa
+730dbac8df83	Ejército Chōsokabe
+937e420052f7	Ejército Asakura
+80c7df4178b5	Asesinos
+cc2f5324f7ea	Bandidos
+6aff659624b1	Aldeanos
+2d0590bd71aa	Piratas
+8751e5f06492	Pescadores
+474c8d17516e	Entrometidos
+dca34e30d369	=
+7cd98475b878	Guardia Tokugawa
+aae0599b2c6d	Ejército Honganji
+59e3c6fc0d56	Vagabundos
+b508e7ad85ed	Renegados de Saika
+ff00d170f6f8	Ejército anti-Oda
+0b7858ec0970	Ejército anti-Ishida
+51de138b89d9	Coalición Oda
+fb6161df0169	Coalición Uesugi
+000e06210415	Coalición
+f3f39c5cc29d	Ejército del Este
+274a0cc1fea7	Ejército del Oeste
+5b9bab35b6c3	Ejército Shibata
+37aca1bf0bd3	Ejército Hōjō
+7461db4453e1	Ejército Shimazu
+30762478f7df	Ejército Azai
+fc6cc27accc0	Ejército Ishida
+fe885bbacac0	Ejército Tokugawa
+ed2abe9321dd	Ejército Toyotomi
+52f4f90f2939	Ejército Hashiba
+b14a93232dbe	Ejército Date
+8a2c6824630b	Ejército Takeda
+d29aa3fa58d1	Ejército Uesugi
+a4cc4605805a	Ejército Akechi
+37e97d9ab19d	Ejército Oda
+1a56068c6571	Ejército Sanada
+12acabb468ec	Hijo de la luna
+8d19f4b6b1c5	Corcel Takeda
+7caecef17a36	Yegua persa
+7171743de7d7	Nube pálida
+051fb28c4ccf	Ala de ébano
+9a0b8f00e52a	Fiebre de oro
+8676395e6b97	Viento ceniza
+a71b2ba17f57	Piedra de tinta
+ec9ba0f6734c	Sombra infernal
+27cc0ccf602d	Gris fantasma
+65e0141686f5	Casco de piedra
+570394a8ef2c	Secuoya
+c712b8835755	Castaño
+5d0c9c13593a	Forjadoras de época
+6eb4ba1c6750	Cielo y tierra
+77d6e0a52433	Tierra y firmamento
+aa7068e7690c	Torbellino negro
+83e717522f32	Hachas gemelas
+c07278ee1fbf	Sueño eterno
+3ef83df6eb5e	Sombra mortal
+26b1e717c006	Espada de Ganryū
+5cbc7caa8f3b	Vara de secar
+402be6810237	Kemari de élite
+cc24ba0c7acc	Kemari noble
+98e69ccac8d0	Kemari de seda
+01ad76443c94	Kemari de cuero
+6ccfb466afb4	Kemari de tela
+d481919078cb	Piedad divina
+a6982342e799	Gracia sagrada
+8012a8578bfa	Belleza sublime
+6c454cd76ad8	Brazal esmeralda
+08b9fcb7a3be	Brazalete
+ba2a4fa8c167	Eco fatal
+7c10d861e59f	Ginkgo dorado
+92dc0e0fbcca	Cuerdas de seda
+54f7411771b7	=
+0deb75cb5093	Orgullo de Katsuie
+3c7687611edc	Mordida de dragón
+3eef65c65809	Valor y confianza
+b4598d422cbe	Fuerza y lealtad
+857e670f7226	Espadas de práctica
+5c1d5b484a30	Coraje y convicción
+52bc630b0e9c	Maestría y visión
+142b05514ffb	Destreza y finura
+e983350514e7	Furia y deseo
+da56bc71f159	Espadas gemelas
+871794591b1c	Puños infernales
+521df07772d0	Espinas del peligro
+704c3c70d09e	Garras de demonio
+1cb0a49d98ca	Guardas del caos
+cea14ea3bbd0	Guantelete
+b53d07f8b6d3	Acero volador
+6e7e4de1d44e	Plumas del diablo
+5bf4809197b6	Alas templadas
+6426bac58be3	Hojas de kunoichi
+d3af58b7976f	Espadas voladoras
+c202e3a613ab	Verdad y honor
+749ff09b76ea	Azote del mal
+d7cc87ac2ce8	Armas sagradas
+6e7d6d1ff07d	Metal y magia
+36d2dc2fce88	Espada y talismanes
+b706a65fde5c	Tempestad furiosa
+f58f07e9791e	Mordida del cielo
+23c6d6b6e158	Rugido del trueno
+ce560499e041	Espada del rayo
+fc1476e9a87f	Hoja dentada
+d714f5fd9450	Desintegrador
+94a332633df0	Aplastabestias
+d97337210e41	Muelehuesos
+62b0487c15db	Mazo de gigante
+3749e154ab57	Martillo de guerra
+b4b85de7d813	Destrucción ígnea
+c1f049bd3fb0	Hoja demoledora
+3874c28937b4	Partecuerpos
+363e0c6d6900	=
+accfc405cb68	Espadón
+efb1c5711b71	Fe de Oichi
+c67c6f5c637e	Honor del rey
+480fed8b145b	Empalador
+dd56684c9ebb	Bastón de caballero
+1dae8a04fca6	Lanza
+2e991506bc27	Dicha celestial
+ce64657194de	Volante dorado
+72365d95f813	Valor abierto
+a911c0c813a8	Gracia del Fuji
+cbff251171f9	Abanico plegable
+fd16c6e7a253	Desgarratierra
+8a636c9db19b	Hacedor de temblores
+dca595873be1	Hoja explosiva
+4c995a21249c	Pica con mecha
+83bd44bb3fa7	Lanza cañón
+8fa430162a86	Arquero celestial
+80c58d0d3187	Víbora enroscada
+b5539c2d0b15	Jinete del viento
+1ec7927b93e7	Arco con filo
+7c4b7ce8ec26	Arco largo
+8c02abb279fc	Lengua de demonio
+4f88fc24d2e6	Tridente de guerra
+6f5ba3d74b6b	Matatigres
+d3cc8af8eddc	Gran lanza
+cb5ad9462fb2	Garra poderosa
+14d640b0a6f2	Sansetsu simio
+90296c1ac1d4	Huesos de monstruo
+88fc200ff08b	Tríada dolorosa
+1da5a71e3add	Bastón triple
+0213217ccbd1	Hoja prodigiosa
+dbf70945d728	Venganza de hierro
+21af1e152e8e	Espada tormenta
+a8811a1ee88d	Metal valiente
+cd7a7e0f59bc	Espada larga
+5cc8a7c02af7	Muerte súbita
+7e0cc64ba0cf	Dragón encadenado
+ffecc7381117	Colmillo de sombra
+3d2267fc9f68	Corte relámpago
+2ca0c4acfbb7	Guadaña
+d1bf7d609fbc	Víbora de sangre
+b5a6da8bcdd4	Veneno delicioso
+377df23393e2	Cola de escorpión
+2cbdc789cd2b	Picadura de araña
+01cf115fade0	Garra de mano
+963efbfa2ff8	Dragones del infierno
+06b9c9f8aeb5	Cazahombres
+32ca631b170c	Metal y fuego
+f0a8d61af6e8	Filo y pólvora
+7dacfaf5248c	Espada y pistola
+fbae0fb79770	=
+ca9543583650	Señal del cielo
+4733a177619a	Elemento prensado
+bf738a114162	Abanico Takeda
+b1e551adbfb5	Abanico de guerra
+37b998278af9	Tirador Sengoku
+4e26e4f4b45d	Orgullo del tirador
+dcf4a30ddc2f	Lanzatruenos
+857459db3ff4	Gatillo de plata
+f915545cd7f5	Mosquete
+05216eaefd3a	Flor celestial
+8cbd3d6bb176	Sol furioso
+782b545cea12	Luna despechada
+92e82b6012fc	Sombrilla de danza
+483fed9c10fc	Sombrilla
+5d9581e40ea2	Grial dorado
+83b351ea7fde	Copa y oro
+18c0aa4fc3e3	Copa y hierro
+80fadf7513f3	Copa y piedra
+8e0682207c49	Copa y bola
+fef8383168da	Furia de Bishamonten
+40d50cde1ee6	Llama helada
+1ead049a1b0e	Colmillo con púas
+e33b142725f9	Siete espíritus
+d8939eb82f18	Espada con púas
+febbd6155c79	Libertadora
+273a1ea6e1ea	Garra dorada
+b79efcce2c81	Filo sagrado
+99d1185feb30	Obra maestra
+aa3e8e58e50b	Insignia del demonio
+08007ef2d8e6	Matademonios
+85d7b1f15943	Furia del rey
+cf18241efdd2	Espada del rey
+fd707712e80b	Serpiente alada
+a87579d8b213	Mandíbula divina
+15bdcd2e09c1	Cuerno de ogro
+49c6f576bffb	Lengua de serpiente
+1501e17aff49	Pica doble
+b69a3e187f80	Sangre de tigre
+0d5b047957c9	Cola de dragón
+c3f2f7b05239	Colmillo carmesí
+172ff9731700	Lanza lunar
+f740d00ebdf4	Lanza en cruz
+fd43ece53199	Saqueo
+aae59f9dbbc0	Condición
+9221027a1cfe	Codicia
+8c31f0404ef8	Discernimiento
+b76b9984bb59	Prodigio
+f05b60f223cb	Raciones
+ff325cb88fd1	Oportunidad
+b360edda7841	Ecuestre
+f27255f7141c	Despiadado
+d12a8b2a74ee	Gula
+fc8403676d6c	Despertar
+e2c56d8e6b93	Poder verdadero
+c4965d8e8270	Poder musou
+471f2e537d2c	Carga elemental
+49fa9fd83109	Elemento
+19d9849184e5	Resistencia
+2562ca674d6a	Caos
+513564b7132d	Furia
+ad2d4403854c	Hoz
+f38263319f93	Alcance
+9fb8f87a708c	Aclamación
+78f3842f0201	Maestría
+01c95267dd29	Gracia
+9ca8ac7eb197	Impulso
+480e3307b1a0	Caballería
+fd78cedee24a	Fortaleza
+2cad1a14c2fe	Potencia
+fe7f55b8bf68	Concentración
+be320b06f43b	Vitalidad
+ec65a740f5a0	Princesa
+daa9bee01170	Guardaespaldas
+96eea79bd146	Rampa
+8a417f5c472f	Cañón
+c06b087876f8	Ariete
+c76a88b60ccf	de asedio
+11d02b522020	Bandido
+bdfbd3ae6803	Jinete
+68074b808a6b	Mensajero
+56be36a0f890	Explorador
+d2b4ee24d885	Infantería
+3680b8a1fb03	Malhechor
+533188f01b1b	Asaltante
+f88a1185a963	Vagabundo
+1a532c4c969f	Campesino
+c4aff31a83bb	Espía
+222db0fc1cad	de suministros
+0a98b391c303	Capitán
+3c284a10d010	de defensa
+187579e3a784	de reserva
+131645c5bc5b	Jefe maleante
+c8d06cd1956a	Quinta arma
+8799cfb9e5f0	Cuarta arma
+9ee5830936e9	INGRESOS
+d0a9d8604162	ESTIPENDIO
+50c2fbbc8300	¡SUBES DE NIVEL!
+7d1859e9c11e	RECOMPENSA
+6eef6648406c	Ninguno
+fd716be7325e	Historia de %s
+0d183115b212	¿Recuperar tus desafíos por %d de oro?
+550c05f2e6f6	Parece que ya no puedes proponer más desafíos, %s.
+37056d8661df	%s se pierde este turno. ¡Lo siento!
+3fe2153ed560	Así que, si quieres hacerte de oro, ¡intenta enlazar tantas casillas como puedas!
+c16f0065caca	Un enlace afecta a todas las casillas conectadas que sean tuyas.
+103ab6e32e5f	Las casillas enlazadas suben las cuotas y el dinero que recibes en tu Base. ¿Verdad que es genial?
+5fe224a83c31	Si ocupas una casilla justo al lado de otra que ya es tuya, crearás un enlace.
+c0e15a61a0f6	A veces pasan cosas buenas y a veces malas... ¡Igual que en la vida real!
+1524aa307db3	Luego se saca una carta de evento según el número que salga.
+991d289df7cb	Si caes en un santuario, tendrás que tirar los dos dados.
+78a125859993	Necesitarás oro para comprar nuevos territorios, ¡así que gana todo el que puedas!
+5ac0ca138e9d	También recibirás oro según tu rango y el valor total de tu territorio.
+d6c35e5411c5	Si reúnes las tres y vuelves a tu Base, ¡subirán tu rango y tus habilidades!
+8b3b41d73398	Cada jugador tiene tres banderas repartidas por el tablero.
+54b9d88e7119	Pero recuerda: la cantidad de veces que puedes proponer un desafío es limitada.
+9834fd142095	Se jugará un minijuego para dos. ¡Si ganas, la casilla es tuya!
+b7eda4258576	También puedes pagar el valor total de la casilla y desafiar a su dueño para quedártela.
+8d0c5ecedb34	Debes pagar una cuota igual a 1/3 del valor total de esa casilla.
+9e79fa133262	Si caes en una casilla de otro jugador...
+b94bdcc89eb6	Tampoco puedes lanzar desafíos por las Bases rivales, así que evítalas cuando puedas.
+c037813710af	Debes pagar una cuota aún más alta de lo normal.
+4752a0793f0d	Si caes en la Base de otro jugador...
+12491fa33b0d	Los páramos sirven para enlazar casillas de mayor valor. Qué bien, ¿no?
+aab9a1af8d2a	Los páramos no valen mucho, ¡pero pueden ser tuyos por el módico precio de cero de oro!
+fd11e92a6c5a	Una casilla de páramo es un territorio salvaje y sin dueño.
+1555472a5012	Pero ten cuidado con cómo gastas tu oro. ¡No lo malgastes!
+214cd9f5a9ee	Ampliar tu territorio es muy importante para ganar la partida.
+7eafcd81f9b8	Puedes comprar cualquier casilla normal libre si pagas su valor en oro.
+1e21f64d96b2	Y ahora, a empezar. ¡Buena suerte a todos!
+5fb817e3395b	¿Qué valiente samurái ganará? ¡No soporto el suspenso!
+339acdb15d74	El sugoroku es un juego de mesa cuyo objetivo es conquistar Japón.
+63031688a88a	¡Te damos la bienvenida al sugoroku!
+8bbad51b54ce	¡Gana %s!\nEl territorio de %s ha sido conquistado.
+5000732b18fa	¡Gana %s!\nEl territorio de %s se ha defendido con éxito.
+ef171279bbec	Desafío entre %s y %s...
+c46cbea37e6c	¡Fracaso!\nEl oro no obtenido se acumula para el intento del próximo jugador.
+a225413d280e	¡Éxito!\n¡Has obtenido una recompensa de %d de oro!
+bcb791fdf651	%s intenta un desafío individual...
+1efa1b07b9ac	Has obtenido %d de oro acumulado de los intentos de jugadores anteriores.
+5faac15570a3	El oro no obtenido esta vez se acumula para el intento del próximo jugador.
+94cf161c792b	¡Has obtenido una recompensa de %d de oro!
+9150ab1587de	Hmm... Creo que me derribaron con demasiada facilidad...
+26d153f79452	Mi tiempo ha terminado...
+8a7d33ae7db6	He hallado a un digno sucesor.
+433ec7aa3eb5	Sigo en la cima de mis poderes.
+190b8caa1c9b	¡Conoce tu lugar, joven necio!
+5bf0ba56137d	Otro que se hace llamar guerrero.
+ceaa9e692c85	¡Idiota! ¿Sabes quién soy?
+aa886feb4c60	Quien sobreviva a esto será digno de verdad.
+0e241fbe8232	Hmph. Nada mal.
+73d47df4aef4	Mi señor necesita que vuelva a mi tierra.
+bb94557a6425	Quien me derribe será poderoso de verdad.
+6a0eab392505	Voy a avanzar. No apartes la mirada.
+e6a7cad0e807	Espero a un rival que pueda derribarme.
+e899e83507af	Tienen suerte de que no me esforzara...
+64b8e0f1ab27	No logro motivarme con rivales tan patéticos...
+86c48404f80e	¿Por qué conformarme con el segundo puesto si puedo abatir al ganador?
+3b737b62587c	De verdad que no hay nadie capaz de detenerme.
+c492fe14e69a	Inténtalo otra vez y te daré el mejor regalo: una muerte hermosa.
+22fc5b268423	¡Un hermoso final!
+c88864f7130f	¿Te emociona la idea de morir por mi mano?
+69582890296b	Más les vale rendirse a todos ahora.
+63658a07b7ef	Cuídate la espalda al volver a casa...
+bfb7323dcddd	Basta de matanza por ahora...
+c77294c9ac57	No creí que fuera posible, pero cada vez soy mejor.
+f20d3144cbfa	Por fin...
+ba68d3a6cb7b	Despiértame cuando empiece la pelea.
+cfc4bb136e23	Ahora entiendo por qué todos se ríen de mí.
+513d44473eb6	Lo divertido es competir, no el resultado.
+5a216f69fb6d	Ahora que esto terminó, es hora del kemari.
+799a2e534a13	¡Con la espada y con la pelota, soy insuperable!
+b9b71eaa793d	No importa. ¡Siempre serás bienvenido a una partida de kemari!
+bf6e6c83de4a	Vamos, no te enojes.
+46bdf7d61321	Enhorabuena. Tienes el privilegio de enfrentarme.
+1382b466626c	¡Qué emoción! ¡Más oro para mí!
+ff83173fe566	Menos mal que soy fabulosamente rico.
+e01c713b62dc	Seguro que mi gente me espera con una gloriosa recepción.
+89e8ae335a5f	¡Me siento más rollizo y magnífico que nunca!
+8a81d20114ef	¡La armonía es la clave!
+bd2c6a644d3b	Entonces está decidido. ¡Gano yo, y a jugar kemari!
+e685591764dc	Ay... Mago estaría tan decepcionado de mí...
+b453fa4aefb9	Dime... ¿Cómo puedo mejorar?
+77143f45524a	El segundo puesto no está mal, ¿verdad?
+f4064bf58bfd	No lo entiendo. ¿Cuándo me hice tan fuerte?
+c2fad200383c	Fue divertido. Vuelve a intentarlo pronto.
+9d13f11439b5	Espero que no te haya dolido mucho.
+15f5032583ee	No quiero hacerte daño...
+3584c2450919	¡Vaya! ¿Toda esta tierra es mía?
+b6205f3ddda9	Quizá tenga que pedirle dinero a mi padre para esto...
+508b48504c06	Mi padre me espera. Debo volver deprisa.
+b9eb43d5ae56	¡Cada día soy más sabia!
+bba47bab7ed0	Me pregunto adónde me llevará el destino esta vez.
+b6259bd6862c	¿Un juego? ¡Me encantan los juegos!
+155b1e7fff9c	He caído envuelto en gloria.
+44c82ee28ba6	Hmph. Nadie recuerda al perdedor...
+ebef43995ca8	¿Es esto lo más alto que pueden volar las alas del murciélago?
+eb5d20dc988d	Mi nombre resonará en la historia.
+6c9a1ffe4a51	Sigue luchando hasta que la historia te devore.
+035636ef2911	Se acabó para ti.
+d8d6bf4d5f8f	Es hora de que el murciélago muestre los colmillos...
+600eb716d3af	Nadie que entre en mi territorio saldrá ileso.
+323919326587	Que así sea.
+45c1ea6c67d9	Aquí ya terminé. Ahora, de vuelta con mi pueblo.
+6fd3588b3fd1	¿Para qué necesito más fuerza?
+252f81cfdcc2	Prepárate para que te estremezca el alma.
+baa1f5409598	¿Cómo recordará la historia esta batalla?
+1a2bb52c0ee7	No quiero ni pensar qué diría Katsuie...
+ec02777ec854	Al menos tengo el futuro por delante para arreglar esto.
+4f70c45d4dd2	¡La próxima vez me llevaré toda la gloria!
+46832a5d3ff0	Nadie me iguala, salvo el mismísimo Shibata el Demonio.
+1c182258ec52	¡Vuelve cuando hayas aprendido a pelear!
+e6295518fc61	¡Apúntenme esa a mí!
+467191a94438	¡Retrocede ya si valoras tu vida!
+5d4340702b09	Ahora ya nadie me ignora.
+e16eb33779d6	Esta la ganas tú. ¡Pero aún no he terminado!
+5fa33c832987	Debo volver a reclamar la gloria.
+8b3b51f50ab8	¡No dejo de subir!
+b582313ae26f	¡Listo para la acción!
+2a3bb3f63758	¡Les mostraré a todos el camino de Shibata el Demonio!
+812ac49c17a6	¿Acaso me he sobrestimado todo este tiempo?
+20c9781be278	Rrgh... ¡Esto no puede estar pasando!
+dd1323b9af37	Alguien mejor que yo... ¡Imposible!
+c062bce6a11c	Debe de ser duro no tener mi talento.
+f3f312a67a73	¡Vuelve a intentarlo cuando quieras!
+bf77e3c3bb92	¡Soy invencible!
+974fc8cbefad	¡Soy el más grande de todo el país!
+c2cd64e86885	¿Alguien se atreve a enfrentarme en batalla?
+7c275e37c535	¡Ay, rayos!
+1d46e4bc536c	¡Mi espada abrirá el camino!
+760ed0b996d6	¡Estoy un paso más cerca de la perfección!
+fd2d95e543c5	¡Mira y aprende cómo se empuña de verdad una espada!
+f49fa3bf2aa5	¡Dominaré el camino de la espada!
+26902ce6bde6	¿Acabé último? Qué interesante...
+dd07fd3546bf	No hay ganadores ni perdedores mientras siga el caos.
+3da393ba447b	Fue entretenido...
+d667da2cbcd8	Que el mundo se hunda en un pozo de caos.
+e2a43fb2da4e	Espero con ansias nuestro próximo encuentro...
+0559bae21d90	El enemigo se desmorona ante mí.
+a60e625f9470	Soy el viento que llama al caos.
+c6a3ed010274	¡El caos arrasará el campo de batalla como una tormenta furiosa!
+6c0f83da2297	¡Me las pagarás!
+79f0242e7ac0	La tarea está cumplida. Hora de volver al caos.
+59565bf92ae0	El caos me da aún más fuerza...
+7002f52c1512	Los destruiré a todos...
+1b4ab4b7047c	Que el caos se lleve también a los demás.
+c65ee1320fad	Y eso que me esforcé al máximo...
+1daca39449a9	Todos son fuertes. ¡Pero la próxima vez no perderé!
+a21f1d7f1952	Pude haberlo hecho mejor.
+f8b8607a5c93	¡El bien siempre triunfa sobre el mal!
+b70f8c3df6a2	¡Vaya! ¿Desde cuándo soy tan fuerte?
+ef93c8ff5d42	¿Eso lo hice yo sola?
+711a966cc1c6	¡Te voy a dar unas nalgadas, mocoso!
+e4b6b604a41c	¡Intenta detenerme!
+9d82273f0f33	¡Oye! ¡Eso no fue nada amable!
+684bcff66ef6	¡Aquí ya terminé! ¡Pronto estaré en casa, amorcito!
+cc8c3dd0bf27	¡Seguiré resistiendo!
+44fd7634458a	¡Me mantendré firme!
+37cfdd597b59	¡Si nos esforzamos, saldremos de esta!
+bb33f55a2bbf	¡No puede ser! ¿En qué me equivoqué...?
+0e5517afdada	¿Habré estado equivocado todo este tiempo...?
+db173e52c122	¡Cuando volvamos a vernos, conocerás el verdadero poder de la rectitud!
+423ba9e978bf	El cielo les sonríe a los justos.
+b9a29ee71898	¡El amor y el honor son la base de toda fuerza!
+e33908271a0e	¡He abatido a otro en nombre de la justicia!
+235c51ee9db4	¡Aniquilaré la injusticia en nombre del cielo!
+ee31ef604d70	Nada iguala el poder de la rectitud.
+9616a0fec497	¡Caer en la trampa de semejante canalla!
+71e23db872f0	Misión cumplida. Hora de volver a casa.
+69bd98d9d191	Ahora sé que el camino que he recorrido es justo.
+57c2c2c42648	¡Mi honor me ordena avanzar!
+61b8f4a15c5e	Es la ocasión perfecta para mostrar mi rectitud.
+f5281a24320e	He avergonzado el nombre Tachibana.
+0fc652e6c99b	¡Qué vergüenza...!
+85aaa49c34ba	No aceptaré nada que no sea la victoria total.
+8dcfdec44b2f	¡Desafío a cualquier hombre a hacer lo mismo!
+d40108c81595	No tienes lo que hace falta para oponerte a mí.
+aa77d8f36279	¡Verás que no hay nadie más duro que yo!
+f6796b6e0331	¡Soy Ginchiyo, señora y jefa de los Tachibana!
+c8f252bd645b	Espero que estés listo para perder.
+27ad7c9afcbd	¡Cobarde!
+8f0de925ba4d	Mi trabajo ha terminado. Adiós.
+ef441f709337	¡Mi poder no tiene límites!
+5e33eae5601c	Me niego a moverme si no es hacia delante.
+2f15cee0e612	¡Traeré la victoria a los Tachibana!
+4a692d204601	Derrota total. Eso le da sabor a la apuesta.
+6e79a822c191	Quizá esté perdiendo facultades.
+1e4e49cde91d	Bueno, hasta los mejores pasamos malas rachas.
+41412c6cc97e	¡Por eso me llaman Shimazu el Demonio!
+23f58b98cb0c	Todavía no eres un rival digno.
+56c09a884098	¡Ya no hacen oficiales enemigos como los de antes!
+6aa9f8cd6227	¡Ven acá! ¡Te enseñaré a pelear!
+8bc5ab2b4a4d	Lograré una grande y gloriosa victoria.
+ac8d0b701339	Si no se puede perder, ¿qué gracia tiene?
+7fd0aa4c91c3	Mi tarea ha terminado. Hora de volver a casa.
+f45f8a8c40ae	¡Nada como una partida entre amigos para calentar la sangre!
+85c83621c8fc	¡Lo apuesto todo! ¡Allá voy!
+20fbad9475fe	¿Qué les parece si lo hacemos más interesante?
+3ccadf30fcb0	Eso sí que es perder por demasiado.
+9d244893badc	A veces las cosas salen así.
+64042b735c36	Bueno, supongo que no se puede ganar siempre.
+a5e304c48066	Todo según el plan. Así de simple.
+ef3848a1c73b	No eres rival para mí. Inténtalo más tarde.
+a3e8f61a5735	¡Sigan poniéndolos en fila y yo los seguiré tumbando!
+ce482afbffdc	¡Te voy a regalar un buen dolor!
+005408bf3607	Mi estrategia es impecable, como siempre.
+f5a01f73e80d	Tuviste suerte.
+1479584cd36f	Mi misión está cumplida. ¿Es hora de volver?
+5d8737531ee1	Mis estrategias son cada vez más fuertes.
+d5ccbcaefa5a	Veamos qué pasa.
+d149fa5979f9	Es la ocasión perfecta para probar mis estrategias.
+dfab004016df	Esta derrota me deshonra.
+0eb5733bd576	Oichi, perdóname...
+a7e9d1f4e4b1	Estuve tan cerca... No tengo excusa.
+1b68752a3118	Nada reemplaza a la determinación y al esfuerzo.
+3d7112673a0b	La victoria o la derrota están en manos del destino...
+e4f548b89f82	En la batalla hay que ser fiel a las propias creencias.
+b45a30c527cc	¡Nagamasa Azai, señor de Bizen, se alza a la batalla!
+78baa64699ad	Oichi, mira. ¡Lo logré!
+bdd9bec54d32	¡Qué estupidez...!
+67b4614ea369	He cumplido lo que me propuse.
+fcf53f775926	¡El poder de la justicia ha crecido en mí!
+c959d61265a2	Avanzaré con todo mi corazón y mi fuerza.
+26d0cc3c0dee	¡Jugaré por el honor y el amor!
+b9c7181c84d7	Qué vergüenza... ¡Me vengaré!
+c74ea6f1ce66	¡Qué humillación...! ¡No tengo palabras...!
+eba2c57081e1	¿Cómo pudo pasarme esto a mí?
+2ec8e1406dd8	Hago que parezca fácil.
+d45bcfce4835	¡Inténtalo otra vez y el resultado será el mismo!
+8ac4c067db0e	Debería dejar de esperar tanto.
+afc17a5c0460	Eres un caso perdido si crees que puedes vencerme.
+e5f408e45c09	Tal como lo planeé... pasó lo que tenía que pasar.
+afc14f68e021	¡No puedo creer lo que acabo de hacer!
+2627c2fc46e2	La tarea está cumplida. Hora de volver a casa.
+74e5cb6ee7d0	Ja, parece que mi fuerza ha aumentado.
+5de468761695	Simplemente avanzaré con calma.
+4f691bcf560f	Mi victoria ya está decidida.
+85cc753c4c1f	Esta deshonra alimentará mi próxima victoria.
+e194218d0754	Esperaré con paciencia otra oportunidad.
+59a116705b7a	A veces hay que conocer la derrota.
+63505e176102	Recuerda: despacio y con constancia se gana la carrera.
+a9fc98676874	La paciencia es el camino más seguro a la victoria.
+5420faac74fb	¡He superado otro obstáculo!
+aeeb962f5de5	¡Te mostraré el orgullo de los hombres de Mikawa!
+fa86e0ecc871	Esta fue una de esas cosas que vale la pena soportar.
+c34d37a54166	¿Cuánto quieres?
+e5e2bfc9acc0	Está hecho. Hora de ir a casa.
+707a0075a755	Voy camino a la grandeza.
+a6ce2fd75610	Avancemos paso a paso.
+23b4ff59ed64	¿Vamos a crear un mundo de paz?
+cef9c1e5a280	Me da vergüenza contarle a mi padre esta derrota.
+6cdf12066e3b	Creo que no estaba tan lista como pensaba...
+ff194c17b735	¡Solo tengo que esforzarme un poco más!
+f81c951c310a	¡Haré lo que sea por lograr la victoria!
+4902208493a8	¡Te hace falta entrenar más!
+30550d2254f6	¡Otro que cae en mi camino a la victoria!
+53337aa669d5	¡Luchemos con honor, como verdaderos guerreros!
+e9dac7cb78d0	¡Debo mantener este impulso!
+0549fed93f52	¡Hay gente muy grosera!
+56d019bf6ec4	Bueno, parece que eso es todo.
+3418e42100b5	Las batallas que libramos nos hacen más fuertes.
+18c4ecc0eca2	¿Listos? ¡No pienso contenerme!
+dc3c27badb23	Cuando te desafías a ti misma, no puedes conformarte con menos.
+bfa634adcffc	Solo la muerte puede salvarme de esta deshonra.
+502d7ba3a811	He avergonzado a los guerreros de Mikawa.
+7ccd40993cd9	¡Imposible! ¿Alguien capaz de superarme en batalla?
+22189d6882c1	¡Soy el guerrero más fuerte de Japón!
+af5aae1dce3a	Debes entregarte por completo a tu entrenamiento si quieres vencerme.
+fdb3469c8d19	¡Mi poder no tiene igual!
+6e3f7cbec9f6	¡Mi destreza será lo último que veas en este mundo!
+f5e8c56ed635	¡Teme el rugido de mi Tonbo-giri!
+de2043e04ef7	Guerreros más fuertes que tú han caído ante mí. ¡Me impresionas!
+bdb1db501f8b	He cumplido lo que vine a hacer.
+576454655f73	¡Mi poder no conoce límites en este mundo!
+f3584630bb32	¡Demostraré mi poder ante el país!
+94df6ac803ec	¡Ven y enfréntame si te atreves!
+acf9a70d9ca2	¡Esto no termina aquí, te lo prometo!
+b605f910e3e5	¡No me conformaré hasta estar en la cima!
+aa571001b337	¡Uf, tenía la victoria al alcance de la mano!
+903cd78342bd	¡Déjenme llevarlos a todos a un hermoso sueño!
+8a421707cf5d	Vamos, ¿de verdad creíste que podías ganarme?
+b80491f29706	¡Te lo mereces por estorbarme!
+540c039801cc	¡Les presento a Hideyoshi Toyotomi, genio extraordinario!
+8b894c418392	¿Viste eso? ¿Eh? ¿Lo viste?
+db43dc8ac07e	¡Ay! ¡Cómo duele!
+4c2b49d5974e	Eso fue fácil. Bueno, nos vemos.
+fd4e5e586950	¡De eso estoy hablando!
+148bd41b0437	¡Ja! ¡Parece que estoy en racha!
+cda877c8d84b	¡Haré un mundo donde la gente pueda ser feliz!
+ff3f048f4d61	Los he defraudado a todos...
+e0cdab6de4ea	Con resultados así no llegaré a ninguna parte.
+e6f6617965e8	¡Ahh...! ¡Estuve tan cerca!
+5c564587915f	¡He dominado el camino del samurái!
+129d859502bf	Parece que fui demasiado para ti.
+e3ba7995e5fa	¡Con cada victoria soy más fuerte!
+4b56d0e10386	¡Nada se interpondrá en mi victoria!
+d27391c2e537	Esta flor se está convirtiendo en hombre...
+bf5f80574a99	Seguro que esto me pesará más adelante...
+849bf4927203	Misión cumplida. No tiene sentido quedarme aquí.
+482f92e49f37	¡Siento el poder correr por mis venas!
+7966ef1dde8e	¡Allá va Ranmaru!
+b7cc30d25aaf	En esta batalla me niego a aceptar la derrota.
+0569e05ace90	Debo volver a las sombras con vergüenza.
+8875a6fe51b2	Un ninja no es nada sin su honor.
+cfab8485a924	La derrota es un trago amargo.
+bf1696c2a227	Las sombras no tienen forma, y por eso no tienen debilidad.
+6504827ee5c2	¿Cómo esperas vencer a lo que no tiene forma?
+bd6d081439f6	Objetivo eliminado...
+41e3db971836	Desaparecerás entre las sombras...
+440d9d7157f3	La fortuna les sonríe a los precavidos.
+f3dfce42d1b8	Esto no augura nada bueno...
+671f68e6f4e9	Misión cumplida. De vuelta a las sombras...
+434937943086	Un ninja sabe cuándo aprovechar sus oportunidades.
+70364664b385	Es hora de ocupar mi lugar en las sombras...
+613500d9faf8	La oscuridad te envolverá.
+228fa143419a	Quizá la humildad no sea tan mala después de todo.
+ceaf4fcdf067	¿Cómo pude dejar que pasara algo así?
+ce2a8d6d922d	Algunos se conforman con el segundo puesto, pero yo no.
+f841b419b553	Ya domé a Nobunaga. Los demás son pan comido.
+3151c99559d1	Espero que vengas a verme otra vez.
+b6e4e641be6b	Oh... ¿Ya se acabó?
+73d766c87689	Te lo advierto, querido: mi mordida es terrible.
+bbf44e23ef72	Hola. Permíteme librarme de ti de una vez.
+4ff0cbab6878	No puedo creer que cayera en un truco tan barato.
+0682ef34c3bd	Mmm... Eso fue exquisito.
+57d0e955c879	Esto apenas se pone interesante.
+e7ee24d0e051	El mundo no puede resistirse a mis encantos.
+984535da81df	¿No sabes quién soy? No voy a perder.
+40c2abf436ed	¿Cómo pudo pasar esto? ¡Es imposible!
+157f78c20022	¡Es imposible que ustedes me hayan ganado!
+a98a1c55bed3	¡Imbéciles! ¡Exijo un recuento!
+2305a83839cd	¡Así es! ¡El más poderoso soy yo! ¡Yo!
+39decd13cbeb	No creerías en serio que podías ganarme, ¿verdad?
+312c921f8928	¡Nunca tuviste la menor oportunidad!
+2e832705e8a2	¡Soy Masamune Date, señor de Ōshū!
+933d2aa15950	¡Nadie tiene la menor oportunidad contra mí!
+54ffd09b78dd	¡Al menos intentaré que sea interesante!
+0e24e743ddf1	Aquí ya terminé. Volvemos a Ōshū.
+1fd556c8ef56	¡Soy aún más poderoso!
+60d55d1100b2	¡Mírenme, necios!
+53735d0b9ef6	¡Este juego ya es mío! ¡Es inevitable!
+3b8a68cfb607	Ya estoy viejo para todo esto.
+d398c65eaa3d	Parece que el Tigre de Kai no es más que un cachorro.
+8a850055ef44	Oye, el segundo puesto no es ninguna vergüenza.
+8ea44a2a14f5	¡Letal como el fuego! ¡Fuerte como la montaña!
+5af7b1afa89e	La experiencia siempre vence a la juventud.
+7c0cc174d9af	¡Luchaste bien!
+e32946fac406	¡Prepárate para las garras del Tigre de Kai!
+299d15b9eb45	Nadie se atreve a desafiar el estandarte de los Takeda.
+ed35ef8349c3	¿Y el respeto a los mayores?
+400db7c7cdd1	Ahora, a casa, a darles descanso a estos viejos huesos.
+c4a772e1cd32	Simplemente estoy más cerca de mi meta.
+4486dcde633c	Para ser viejo, aún tengo lo que hace falta.
+e891db7bfaf2	Mi único deseo es poner fin a esta guerra y a este sufrimiento.
+62888581f5e0	Qué chiste.
+3290144428b0	Quizá debí esforzarme un poco más.
+5da6dc48e8d5	¡Exijo la revancha!
+76718f6733b3	¡Alto, fuerte y guapo! ¿Qué más se puede pedir?
+49544a7e2f2d	Oye, siempre hay una próxima vez.
+994072207502	¡Sin rencores!
+ffba001b1ec8	Esto se acabará antes de que te des cuenta.
+019a3b1b4232	¿Te crees rival para mi rifle?
+4931734afac9	No puede ser en serio.
+43739ca001c0	Misión cumplida. Hora de ir a casa.
+23a182d71667	Ahora sí que las damas no podrán resistirse.
+0c4db9fff5f8	Te digo que todo está en las caderas.
+a8b5adc5810f	¡No sé ni para qué se molestan en intentarlo!
+4a6bb26c8437	Pero qué descaro...
+1e4dc3e2e696	Vaya, eso no fue muy amable.
+2883ef588e77	Eso no puede ser.
+cddbe2b2b027	¡Sensacional! ¡Me palpita el corazón!
+a8acdc70554d	¿Quieres un bis?
+ea3080582250	Detesto ensuciarme las manos.
+42dd8472ed26	Mi baile ha puesto de rodillas a hombres hechos y derechos.
+fe488ad95e5d	Si te metes conmigo, te vas a quemar.
+b54239988176	Oye, no es justo.
+73cbb176e164	Fue divertido. Bueno, debería volver ya a Izumo.
+ad3c234a1cd6	¡Ja, ja! ¡Hora de acelerar el ritmo!
+3b63ac3b6a3b	Esto terminará pronto.
+9ab07b57c077	Hoy será un buen día.
+829ee7d47a8b	Debí haberlo sabido.
+cf10f6b0bcd5	No podía hacer mucho más...
+dfb6b331ba6f	Quizá tenía que ser así...
+93a776f2111c	¡Oye, no fue tan difícil!
+6df039ae2d35	Más suerte la próxima vez.
+0ae1f7e327b7	¡Te tengo!
+aac4f7ffcda2	Soy Oichi, orgullosa esposa de Nagamasa Azai.
+12bc08f1e265	Parece que el destino está de mi lado.
+5654f1d1975c	Ja, ja, muy gracioso.
+f54876032b78	Fue muy divertido. Nos vemos...
+e4883b0cd94e	Oh, oh, más te vale tener cuidado.
+33ad73cba6e6	Allá voy.
+9ecca0981188	Déjenme enseñarles cómo se hace.
+6c998a1426d9	Mi derrota fue total y fulminante...
+37cec97f2608	El dolor de esta derrota se me ha grabado en el alma.
+01a01dcd66f9	Me faltó fe para esta empresa.
+c303117a403a	¡Necios mortales! ¿Cuándo aprenderán?
+23cb3a59f98d	Espero con ansias nuestro próximo encuentro.
+bc10ba1f2da6	¡Que los dioses se apiaden de ti!
+5aedff6ad77f	¡Gran Bishamonten! ¡Toma posesión de mi alma!
+3736bbfe7b3c	¡El gran Bishamonten me ha prestado su fuerza!
+811a8a777958	No debí bajar la guardia...
+6f65fa1a8e74	¿Ya terminó? Esperaba un desafío mayor.
+93f9791c9001	¡Debo usar esta fuerza para vencer a los malvados!
+11c8218fb26b	Un guerrero vive para la batalla.
+3d8ee25e35a1	Con gusto daré la vida por el gran Bishamonten.
+6b0830fe7bdb	No me queda más que vivir con esta vergüenza...
+e6ee0ebac9d8	Esperaba hacerlo mejor.
+dbfe300e343f	Tenía la victoria al alcance de la mano...
+52b9765e734e	¡Soy el mejor samurái de este país!
+c3d3cc900e80	Espero el día en que volvamos a vernos.
+5cd9c7268aa1	¡Fue un error oponerte a mí!
+a42ca761e6a5	¡Yo, Mitsuhide Akechi, te desafío!
+21207aeebc9e	Parece que mi plan ha dado fruto.
+527b6abe1826	Es un precio muy alto que pagar...
+ff1beaf56ef2	Mi trabajo aquí ha terminado.
+a42c98d12390	Con esto, estoy un paso más cerca de mi señor...
+b86b06ebc20e	¡Ahora es el momento!
+311dda718afc	¡Debo darle la victoria a mi señor!
+b81f46ad054b	Rrgh... Así que a esto hemos llegado...
+4f9d0ea127b9	Fue una pérdida de tiempo.
+907ba48f59e4	La próxima vez seré yo quien venza.
+27314fcc720d	Ahora quítate de mi vista.
+0e945a91beaf	Tendrás que hacerlo mejor que eso.
+dd387cbea7ee	Es así de simple.
+aa089bc6de19	Es inútil resistirse a mí.
+769e60f03170	¡Muajajajajajajajajajajajaja...!
+d126f4d46b98	¡Muajajajaja! ¡Qué divertido!
+211972cd9dfd	¿De verdad creíste que podías contra mí?
+5f62c8fa2d8b	El destino es lo que haces de él.
+dc3400013b8e	La suerte está echada.
+03913031156d	Los débiles desean que los fuertes los gobiernen.
+5dad652acf54	Ja, ja, ja. A veces se gana y a veces se pierde.
+fa1ca96333be	En esa metí la pata.
+75a6b4117ae0	Fue divertido. ¡Gracias por el recuerdo!
+45e2df1adbf2	¡Así es! ¡Estoy hecho de leyenda!
+e75a56aad9c9	¡Hay que repetirlo algún día!
+e84c64211e3b	¡Ja! ¡Ahí va otro!
+bd263ef60818	¡Aquí viene Keiji Maeda! ¡Huyan mientras puedan!
+f511d1e1d6e4	¡Ya nada puede detenerme!
+8350d91e4ed2	Nada mal...
+a4c49f4193b1	Aquí ya terminé. Nos vemos luego.
+88ccaeeb2cad	¡Esto empieza a ponerse divertido!
+0f386cca464d	¡Muy bien, a ver qué me toca!
+d63645886659	¡Aquí está Keiji el todopoderoso!
+d5cb1dbe740b	Me han derrotado... qué deshonra...
+43bd98bc0c47	Aún tengo mucho que aprender...
+92f1ec56d7ec	Estuve tan cerca...
+453a6d56e9fd	¡Mi poder pasará a la leyenda!
+272c535adab2	¡Vuelve a intentarlo más tarde! ¡Te estaré esperando!
+3c43eae7b5da	¡Ningún enemigo me superará jamás!
+2111073131eb	¡No eres rival para mi fuerza!
+d55a9f66d606	¡Contempla el poder del clan Sanada!
+996cf080a938	Qué vergüenza... caer en una trampa enemiga...
+80cc645a4827	¡He cumplido con mi deber! ¡Vuelvo a casa!
+ab9989618991	¡Con cada batalla soy más fuerte!
+4ed861f11e22	¡Aquí está Yukimura Sanada!
+cef84832d544	¡Haré todo lo que pueda!
+b09f7ef6895b	Creo que te echaré una mano.
+25cdc915c1db	Pero ¿no sería mucho más divertido si agitara un poco las cosas?
+f4ef095f7a4d	Vaya, esto parece muy reñido.
+f021526fc177	Ese oro debe de pesar. ¡Permíteme aliviarte de un poco!
+b62f0b21dfc0	Hm, no tienes buena cara.
+0492b7ea4fde	¡Tachán! No esperabas verme aquí, ¿eh?
+836169c36c8d	No te molesta que tome un poco prestado, ¿verdad?
+465015678e23	¡Konnichiwa! Vaya, vaya, cuánto oro tienes, ¿no?
+40c32c1aa896	¡%s ha perdido %d de oro!
+75ac2e04b8d1	Vaya. No hay casillas que puedas comprar.
+941921a5c39e	Has pagado %d de oro.
+8d1f9c788d52	¡Has perdido %d de oro!
+e9c00010b958	Ahora mismo no tienes territorio.
+baa925285e13	Vaya. No hay casillas disponibles.
+1d767fc18090	Oh, oh. Ahora mismo no tienes territorio.
+25469d87aa20	¡Has obtenido %d de oro!
+67aa581014bb	¡Tifón!\n¡Todos los jugadores cambian de lugar al azar!
+9aaa6e31a0ca	¡Nuevo comienzo!\n¡Todas las banderas vuelven al tablero!
+e80d1dcfa3da	¡Recesión!\n¡El oro de todos baja un diez por ciento!
+c44722dc315f	¡Fortuna!\n¡El oro de todos sube un diez por ciento!
+ec1a2b706f75	¡Reunión!\n¡Llama a todos los jugadores a esta casilla!
+8186197fbf1e	¡Excursión!\n¡Ve a la casilla que quieras!
+b6cb0df51e55	¡Reagrupamiento!\n¡Vuelve a tu Base!
+0b3de54e5d17	Vaya. El puerto de Kyūshū está cerrado...
+700bdf97f3b5	¡Visita Kyūshū!\n¡Ve al puerto de la isla más al sur!
+ec49c29d75a2	Vaya. El puerto de Shikoku está cerrado...
+9c0d23b2ec89	¡Visita Shikoku!\n¡Ve al puerto de la isla de Shikoku!
+f0af31c248ac	Vaya. El puerto de Hokkaidō está cerrado...
+4a01bce647d6	¡Visita Hokkaidō!\n¡Ve al puerto de la isla más al norte!
+fd1f6e133f15	Oh, oh. El jugador que va último eres tú...
+242e94343d38	¡Caridad!\n¡Paga un décimo de tu oro al jugador que va último!
+6590dfbb8642	¡Impuestos!\n¡Pierdes oro según el número que salga!
+b3b41980ada2	¡Hambruna!\n¡Baja el valor de las casillas cercanas!
+050b138119d5	¡Revuelta! ¡Baja el valor de una de tus casillas! ¡También afecta a las enlazadas!
+d93c86d46966	¡Pierdes un turno!\n¡No jugarás en la próxima ronda!
+da2262b1ddfa	¡Peregrinaje!\n¡Reúnes todas las banderas!
+bb7bff24cb53	¡Entrenamiento!\n¡Sube el rango del personaje!
+34cce96d5143	¡Recuperación!\n¡Se rellenan tus desafíos!
+5f6c6a485256	¡Carruaje!\n¡Tira los dos dados y vuelve a avanzar!
+fd5e561cd9e2	¡Rickshaw!\n¡Tira un dado y vuelve a avanzar!
+e556ae6e47b4	¡Espía!\n¡Ve a cualquier casilla de un rival!
+edd7cf2bff63	¡Exploración!\nVe a cualquier casilla sin dueño.
+fc852b764b1c	¿Quieres cancelar esta compra?
+3e0a0ca311f8	Puedes comprar incluso la casilla de un rival. ¿Lo harás?
+e02f15f23071	¡Compra total!\n¡Paga el doble de su valor y compra cualquier casilla normal o páramo!
+83d81c207cb3	¡Cosecha!\n¡Sube el valor de las casillas cercanas!
+4f3b8b54a4ee	¡Festival! ¡Sube el valor de una de tus casillas! ¡También beneficia a las enlazadas!
+7114c2d3a28a	¡Bonificación!\n¡Ganas oro según tu rango!
+0ca79e8b3aad	¡Bonificación!\n¡Ganas oro según tu puesto entre los jugadores!
+6b6eac455b05	El riesgo es alto, pero... ¿lo intentas?
+57fed38c6c85	¡Apuesta!\n¡Un número par duplica tu oro; uno impar lo reduce a la mitad!
+d284f6e6f250	¡Bonificación!\n¡Tira para ganar oro extra!
+5d28253390c4	Has reunido todas las banderas. ¿Volver a tu Base?
+aee463a1aea7	Has obtenido una recompensa de %d de oro acumulado de los intentos de jugadores anteriores.
+27914f4f3ba1	Has recibido una recompensa de %d de oro.
+635a78ef5f92	¿Pagar el valor de esta casilla para desafiar a su dueño?
+640636f95cbf	¿Pagar %d de oro para comprar esta tierra?
+7bb9300b8fbd	Te faltan %d de oro. Vende uno de tus territorios.
+6a62e9cba8d8	Se pagará una cuota de %d de oro a %s.
+f4b39269cb37	Ahora puedes jugar con Okuni en el modo Libre.
+9b85da3adb8e	Se han añadido %d de oro a tus datos guardados.
+0ba5d8168a09	Si eliges esta opción, terminará el sugoroku y volverás a la pantalla de título. La partida actual no se guardará. ¿Continuar?
+a26a6ebdc97f	CONTINUAR
+5860c8458788	SALIR
+7babdc3163d3	¿Vender esta casilla?
+dce37b3ff80b	¿Ir a esta casilla?
+b08e9f185570	El otro tipo de minijuego empieza al sacar ciertas cartas en una casilla de santuario. Lo juega una sola persona y da recompensas si gana.
+1153c707ea1b	Hay dos tipos principales de minijuego. El primero se usa cuando un jugador desafía a otro por el control de una casilla ocupada. Se juega como un duelo entre dos.
+2f1518c7fb49	La cantidad de desafíos de cada jugador se muestra con estrellas bajo su nombre. Cuando su rango sube, el total de estrellas aumenta y se rellena.
+943cf52b0caa	La cantidad de veces que un jugador puede proponer desafíos es limitada. Por eso es importante elegir bien qué casillas merecen un desafío.
+320f990cc228	El dueño y el retador compiten entonces por el control de la casilla. Sin embargo, cuanto mayor sea su valor, mayor será la ventaja del dueño.
+38f3ce003d00	Al caer en una casilla ocupada por otro jugador, se puede pagar su valor total para desafiar a su dueño.
+5e32a33500a6	Para ganar la partida no solo es importante ocupar muchas casillas, sino también enlazarlas para aumentar su valor.
+c452dd196d3d	Cuando un jugador ocupa una casilla y alguna de las de alrededor ya es suya, el valor de las casillas sube. Cuantas más casillas enlazadas, más valiosas son.
+fcca81d7e4fa	Tras reunir las tres banderas, los jugadores pueden volver a su Base para recibir un estipendio e ingresos, y subir de nivel y de atributos. En ese momento se colocan al azar otras tres banderas en el tablero.
+60dd087198fc	Al empezar la partida se colocan al azar tres banderas en el tablero para cada jugador. Cada uno recoge las de su personaje al pasar por las casillas donde están.
+c2e3ec01c408	Al caer en un santuario, el jugador tira los dados y recibe una carta según el número que salga.\n\nLos puertos sirven para cruzar a los puertos de enfrente, en otras islas del tablero. Tras detenerse en un puerto, el jugador puede avanzar en cualquier dirección en su próximo movimiento.
+2f083a5550d1	Los páramos valen poco, pero se pueden ocupar gratis. Por lo demás, son iguales que las casillas normales.\n\nSea cual sea el tipo de casilla, cuando un jugador cae en una propia, gana oro según el valor de esa casilla.
+cf2b00fdcc1f	Al caer en una casilla normal, el jugador puede pagar su valor para ocuparla. Si la casilla ya es de otro jugador, debe pagarle a su dueño una cuota de 1/3 de su valor.
+c666a703906b	Cuando un jugador reúne sus tres banderas (consulta el tema "Las 3 banderas") y vuelve a su Base, recibe un estipendio según su rango e ingresos según el valor de las casillas que ocupa. También suben sus atributos.
+faa3cb47a3b9	El tablero de sugoroku tiene varios tipos de casillas. Cada jugador recibe una Base, que es donde empieza la partida.
+af828915e972	El objetivo del sugoroku es recorrer el tablero, ocupar territorio y ganar oro. Gana quien llegue primero a la cantidad de oro fijada como meta. La partida también termina si tres de los cuatro jugadores, o todos, quedan en bancarrota. Al terminar, los jugadores se clasifican según el oro que tengan.
+1196f8b7ee99	En el tablero grande, los puertos permiten llegar a las zonas que representan las islas japonesas de Kyūshū, Shikoku y Hokkaidō.
+f657471c6f92	Hay dos tableros de sugoroku: grande y pequeño. El grande representa todo Japón; el pequeño, solo la isla principal, Honshū. En el tablero pequeño las partidas son más cortas. Algunas cartas también cambian de un tablero a otro.
+95ccc0024a38	Si solo hay un control conectado a la consola Xbox 360, solo puede jugar una persona. Con dos o más controles conectados, pueden jugar hasta cuatro.\n\nEl sugoroku está pensado para cuatro jugadores. Si participan menos de cuatro personas, el juego controla a los demás.
+1d17571f1d88	Elige el tema que quieres ver.
+6e2510bde83b	Elige la cantidad de oro que será la meta de la partida.
+d08e0d2929bf	Elige el modo de juego de sugoroku.
+543f6098e5f0	Elige un personaje rival.
+3fb28667c6b6	Elige tu personaje con el mismo control que quieres usar durante la partida.
+66483e5fc2ff	Elige cuántos jugadores participarán en la partida.
+fc1b9cf5af7e	GANADO

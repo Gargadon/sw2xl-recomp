@@ -36,6 +36,10 @@ La ventana necesita Python 3, GTK 4 y PyGObject: `gtk4 python-gobject` (Arch), `
 
 Las secciones siguientes explican el mismo proceso a mano.
 
+### Traducción al español
+
+La carpeta `translation` parchea tu propia copia instalada para jugar con los textos en español. Consulta [translation/README.md](translation/README.md).
+
 ### Requisitos
 
 - Código fuente de ReXGlue SDK 0.15.0 para Windows AMD64 o Linux AMD64.
@@ -226,6 +230,10 @@ The window needs Python 3, GTK 4 and PyGObject: `gtk4 python-gobject` (Arch), `g
 ```
 
 The following sections explain the same process by hand.
+
+### Spanish translation
+
+The `translation` folder patches your own installed copy to play with Spanish texts. See [translation/README.md](translation/README.md) (in Spanish).
 
 ### Requirements
 
