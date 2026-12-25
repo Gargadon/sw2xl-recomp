@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $output = Join-Path $root 'out\launcher\sw2xl-launcher.exe'
-$logo = Join-Path $root 'sw2-recomp-logo.png'
+$logo = Join-Path $root 'sw2xl-recomp-logo.png'
 $sources = @(Get-ChildItem -LiteralPath $PSScriptRoot -File) + @(Get-Item -LiteralPath $logo)
 if (Test-Path -LiteralPath $output) {
     $built = (Get-Item -LiteralPath $output).LastWriteTimeUtc

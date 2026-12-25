@@ -1,4 +1,4 @@
-![Samurai Warriors 2: Xtreme Legends Recompiled Logo](sw2-recomp-logo.png)
+![Samurai Warriors 2: Xtreme Legends Recompiled Logo](sw2xl-recomp-logo.png)
 
 # sw2xl-recomp
 

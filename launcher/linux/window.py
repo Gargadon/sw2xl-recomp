@@ -87,12 +87,12 @@ class Launcher:
 
     def build(self):
         # Twice the size it is shown at, for screens with a high density.
-        image = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(self.project.root / "sw2-recomp-logo.png"), -1, 300, True)
+        image = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(self.project.root / "sw2xl-recomp-logo.png"), -1, 380, True)
         logo = Gtk.Picture.new_for_paintable(Gdk.Texture.new_for_pixbuf(image))
-        logo.set_size_request(image.get_width() // 2, 150)
+        logo.set_size_request(image.get_width() // 2, 190)
         header_logo = Gtk.ScrolledWindow(child=logo, hscrollbar_policy=Gtk.PolicyType.EXTERNAL,
                                          vscrollbar_policy=Gtk.PolicyType.EXTERNAL)
-        header_logo.set_size_request(image.get_width() // 2, 150)
+        header_logo.set_size_request(image.get_width() // 2, 190)
         self.settings_button = button("flat2", self.toggle_settings)
         self.language_button = button("flat2", self.toggle_language)
         buttons = box(False, 8, self.settings_button, self.language_button,
