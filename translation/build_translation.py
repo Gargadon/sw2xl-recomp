@@ -28,6 +28,11 @@ SECTOR = 2048
 FONT = 19                 # 512x256 DXT5, cells of 20x24, 16 per row, from 0x20
 TEXTS = ROOT / "translation" / "es"
 IMAGES = ROOT / "translation" / "images.bin"    # titles and buttons drawn as pictures
+WIDTHS = ROOT / "translation" / "widths.tsv"    # how much of each picture the game shows
+BASE_INDEX = ROOT.parent / "Samurai Warriors 2 (USA, Europe)/data/linkdata/LINKDATA_BNS_NA.IDX"
+# XL reads some of its blocks from the archive of the base game: pairs (there, here).
+# With -1 as the first number it uses its own archive, where we put them translated.
+REDIRECTS = 0x9790, 299
 SUBTITLES = range(3001, 3300)                   # where the cutscene subtitles are
 PHRASES, LOOSE_SCRIPT = 65, 2276                # generic battle lines, script without dialogue
 OFFICERS = 66                                   # records of 44 bytes: surname, given name
@@ -424,6 +429,7 @@ MODULE_TEXTS = (0x1000, 0x48000)                # read-only data with the texts
 MODULE_POINTERS = [(0x1C000, 0x2A000), (0x2D000, 0x2E000), (0x3D000, 0x3F000)]
 MODULE_SPACE = [(0x491A40, 0x4A0000), (0xD6600, 0xE0000)]     # unused, between sections
 MODULE_AT = {0x28D38: "Asedio", 0x28D3C: "Defensa"}   # there they are not part of a name
+MODULE_OLD = {0x22C5C: ("STORY MODE", "HISTORIA")}    # moved, but a screen still shows the old one
 # The code adds an article to generic units ("A Peasant"), sometimes before the whole
 # sentence, so no Spanish article fits every case: they are removed.
 MODULE_ARTICLES = {0x31330: b"A %s", 0x31338: b"a %s", 0x31540: b"The %s", 0x31548: b"the %s"}
@@ -550,7 +556,26 @@ def encode_screen(text):
     return b"".join(p.encode("latin-1") if i % 2 else encode(p) for i, p in enumerate(parts))
 
 
-def translate_module(module, table):
+def resize_pictures(image, own):
+    """Show the new pictures whole, and read the blocks in own from the archive of XL."""
+    for line in WIDTHS.read_text().splitlines():
+        at, old, new = line.split("\t")
+        at = int(at, 16)
+        if struct.unpack_from(">I", image, at)[0] != int(old):
+            raise ValueError("The sizes of the pictures are not the expected ones.")
+        struct.pack_into(">I", image, at, int(new))
+    left = dict(own)
+    for at in range(REDIRECTS[0], REDIRECTS[0] + 8 * REDIRECTS[1], 8):
+        there, here = struct.unpack_from(">2I", image, at)
+        if here in left:
+            if left.pop(here) != there:
+                raise ValueError("The blocks of the base game are not the expected ones.")
+            struct.pack_into(">i", image, at, -1)
+    if left:
+        raise ValueError("Blocks of the base game not found in SW2XL_US.dll")
+
+
+def translate_module(module, table, own):
     image = bytearray(read_module(module))
     original = bytes(image)
     pointers = {}
@@ -598,6 +623,10 @@ def translate_module(module, table):
         if original[at:at + len(article) + 1] != article + b"\0":
             raise ValueError(f"Article not found: {article}")
         image[at:at + len(article)] = b"%s".ljust(len(article), b"\0")
+    for at, (english, text) in MODULE_OLD.items():
+        if original[at:at + len(english) + 1] != english.encode() + b"\0":
+            raise ValueError(f"Text not found: {english}")
+        image[at:at + len(english)] = encode(text).ljust(len(english), b"\0")
     for pointer, text in MODULE_AT.items():
         image[pointer:pointer + 4] = struct.pack(">I", MODULE_BASE + store(encode(text)))
     # The game keeps the letters of each word in 16 places, and the length after them.
@@ -607,6 +636,7 @@ def translate_module(module, table):
         word = bytes(image[at:image.index(b"\0", at)])
         if len(word) > 16 or any(not 32 <= c <= 126 for c in word):
             raise ValueError(f"Names: 16 letters at most, without accented capitals: {decode(word)}")
+    resize_pictures(image, own)
     return write_module(module, bytes(image)), words
 
 
@@ -620,7 +650,7 @@ def write_originals(names, texts):
 
 
 def load_images():
-    """The blocks with pictures: {block: (sha1 of the original, size, pieces)}.
+    """The blocks with pictures: {block: (block of the base game or None, sha1, size, pieces)}.
 
     A piece is (offset, size), copied from the original block, or our own bytes. They
     keep the LZP2 compression of the game, so nothing has to be decompressed here.
@@ -629,22 +659,22 @@ def load_images():
     count, size = struct.unpack_from(">2I", data)
     at, drawn, blocks = 8, 8 + size, {}
     for _ in range(count):
-        block, digest, total, pieces = struct.unpack_from(">I20s2I", data, at)
-        at += 32
-        blocks[block] = digest, total, []
+        block, base, digest, total, pieces = struct.unpack_from(">2I20s2I", data, at)
+        at += 36
+        blocks[block] = None if base == 0xFFFFFFFF else base, digest, total, []
         for _ in range(pieces):
             start, length = struct.unpack_from(">2I", data, at)
             at += 8
             if start == 0xFFFFFFFF:
-                blocks[block][2].append(data[drawn:drawn + length])
+                blocks[block][3].append(data[drawn:drawn + length])
                 drawn += length
             else:
-                blocks[block][2].append((start, length))
+                blocks[block][3].append((start, length))
     return blocks
 
 
 def draw_images(data, image):
-    digest, total, pieces = image
+    _, digest, total, pieces = image
     if hashlib.sha1(data).digest() != digest:
         raise ValueError("The pictures of the game are not the expected ones.")
     new = b"".join(p if isinstance(p, bytes) else data[p[0]:p[0] + p[1]] for p in pieces)
@@ -656,7 +686,7 @@ def draw_images(data, image):
 def state(files):
     """Changes when the translation, this tool or the data of the game change."""
     digest = hashlib.sha1()
-    for path in [Path(__file__), IMAGES, *sorted(TEXTS.glob("*.tsv"))]:
+    for path in [Path(__file__), IMAGES, WIDTHS, *sorted(TEXTS.glob("*.tsv"))]:
         digest.update(path.read_bytes())
     for path in files:
         digest.update(f"{path.stat().st_size} {path.stat().st_mtime_ns}".encode())
@@ -669,7 +699,8 @@ def main():
         sys.exit("userdata has no XL content. Run build or install-dlc first.")
     link_path = index_path.with_suffix(".LNK")
     module_path = index_path.parents[2] / "SW2XL_US.dll"
-    stamp, now = TARGET / "translation.stamp", state([index_path, link_path, module_path])
+    stamp, now = TARGET / "translation.stamp", state([index_path, link_path, module_path] +
+                                                         [BASE_INDEX] * BASE_INDEX.is_file())
     if "--if-needed" in sys.argv and stamp.is_file() and stamp.read_text() == now:
         print("userdata-es is up to date.")
         return
@@ -681,15 +712,29 @@ def main():
     names = ("batallas", "tablas", "subtitulos", "frases", "escenas", "rotulos", "interfaz")
     scripts, tables, subtitles, phrases, scenes, labels, screen = texts = \
         [Table(name + ".tsv") for name in names]
-    module, words = translate_module(module_path.read_bytes(), screen)
-
     changed, images = {}, load_images()
+    if BASE_INDEX.is_file():
+        base_index = BASE_INDEX.read_bytes()
+        base_link = BASE_INDEX.with_suffix(".LNK").open("rb")
+    else:
+        print(f"Not found: {BASE_INDEX}. The stories before the battles stay in English.")
+        images = {i: image for i, image in images.items() if image[0] is None}
+
+    def read_base(i):
+        start, _, size, _ = struct.unpack_from(">4I", base_index, 16 + 16 * i)
+        base_link.seek(start * SECTOR)
+        return base_link.read(size)
+
+    borrowed = {i: image[0] for i, image in images.items() if image[0] is not None}
+    module, words = translate_module(module_path.read_bytes(), screen, borrowed)
     with link_path.open("rb") as link:
         def read(i):
             link.seek(entries[i][0] * SECTOR)
             return link.read(entries[i][2])
 
         for i, entry in enumerate(entries):
+            if i in borrowed:                   # 1 GB in all: read when they are written
+                continue
             if i in images:
                 changed[i] = draw_images(read(i), images[i])
                 continue
@@ -751,8 +796,8 @@ def main():
     temporary = out_link.with_suffix(".tmp")
     with link_path.open("rb") as link, temporary.open("wb") as out:
         for i, (start, count, size, flag) in enumerate(entries):
-            if i in changed:
-                data = changed[i]
+            if i in changed or i in borrowed:
+                data = changed[i] if i in changed else draw_images(read_base(borrowed[i]), images[i])
                 size, count = len(data), -(-len(data) // SECTOR)
                 out.write(data + b"\0" * (count * SECTOR - size))
             else:

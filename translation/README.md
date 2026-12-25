@@ -10,7 +10,7 @@ Es un parche: aquí no hay ningún archivo del juego. `build_translation.py` lee
 
 Con el juego ya instalado, abre el launcher (`launcher.cmd` en Windows, `./launcher.sh` en Linux) y pulsa **Instalar parche a Español**. Desde entonces **Jugar** abre el juego en español y actualiza el parche si cambia la traducción. Para volver al inglés, usa **Configuración > Textos del juego**. En una terminal de Linux: `./launcher.sh --spanish`.
 
-A mano, crea primero `userdata-es` (unos segundos, 2,5 GB):
+A mano, crea primero `userdata-es` (unos segundos, 3,8 GB):
 
 ```
 python translation/build_translation.py
@@ -42,9 +42,11 @@ Si el juego estaba abierto, ciérralo y vuelve a abrirlo.
 | `escenas.tsv` | líneas de las escenas y de los duelos | 466 |
 | `rotulos.tsv` | nombres de lugares que aparecen en las escenas | 41 |
 
+`images.bin` tiene además lo que el juego muestra como dibujo: menús, títulos de batalla, las 182 narraciones que presentan cada batalla y las tarjetas de victoria y derrota.
+
 Las páginas de información usan la traducción oficial al español, que ya venía en los datos del juego.
 
-`userdata` no se modifica. La versión en español está en `userdata-es` (unos 2,5 GB), con una copia de las partidas. Lo que se avance ahí no pasa a la original.
+`userdata` no se modifica. La versión en español está en `userdata-es` (unos 3,8 GB), con una copia de las partidas. Lo que se avance ahí no pasa a la original.
 
 ## Qué sigue en inglés
 
@@ -105,5 +107,7 @@ python translation/build_translation.py --preview fuente.png
 - **Oficiales:** bloque 66, registros de 44 bytes que empiezan con los números de apellido y nombre.
 - **Interfaz:** está en `SW2XL_US.dll`, que el juego carga desde los datos de usuario. La herramienta lo descifra, escribe cada texto en su sitio si cabe y, si no, en el espacio libre entre secciones, corrigiendo las direcciones. La copia de la carpeta del juego, que usa la compilación, no se toca.
 - **Fuente:** bloque 19, textura DXT5 de 512x256 con celdas de 20x24. Los bytes 0xB1 a 0xCE dibujan las letras acentuadas. El juego no mide esos bytes al partir líneas (cuentan como ancho cero), y por eso los globos saltaban tarde. `á é í ó ú ñ ¿ ¡` ocupan ahora los signos ``^ _ ` } = $ > <``, que sí se miden y que los textos del juego no usan. Solo las mayúsculas acentuadas y `ü` siguen sin medirse.
-- **Imágenes:** los menús, títulos, nombres de batallas, marcadores y botones son texturas DXT5 (`G1TG`) dentro de 22 bloques, casi todos comprimidos con LZP2. `images.bin` contiene esos rótulos dibujados de nuevo en español con tipografías libres (Paprika, Zen Maru Gothic, Merienda, Caveat Brush, Kaushan Script y Salsa, con licencia OFL) y las posiciones donde van; el resto de cada bloque se copia de tu juego. Si la huella de un bloque no coincide, la herramienta se detiene.
+- **Imágenes:** los menús, títulos, narraciones, tarjetas, marcadores y botones son texturas DXT5 (`G1TG`) dentro de 461 bloques, algunos comprimidos con LZP2. `images.bin` contiene esos rótulos dibujados de nuevo en español con tipografías libres (Paprika, Zen Maru Gothic, Merienda, Caveat Brush, Kaushan Script y Salsa, con licencia OFL) y las posiciones donde van; el resto de cada bloque se copia de tu juego. Si la huella de un bloque no coincide, la herramienta se detiene.
+- **Tamaño de las imágenes:** `SW2XL_US.dll` tiene tablas con el ancho y el alto que se muestran de cada imagen; lo que sobra se corta. `widths.tsv` contiene los valores ampliados (posición, original, nuevo).
+- **Imágenes del juego base:** XL lee 207 de esos bloques (casi todas las narraciones y tarjetas) de `LINKDATA_BNS_NA` del juego base, según una tabla de `SW2XL_US.dll` en `0x9790`. Las copias en español van en el archivo de XL y su número en la tabla pasa a `-1`, que hace que se lean de ahí. El juego elige las voces según de dónde viene el bloque, así que los números de las frases del narrador se cambian por los que usa XL (488 menos). El juego base no se modifica. Si no está en `../Samurai Warriors 2 (USA, Europe)`, la herramienta avisa y esos bloques siguen en inglés.
 - **Vocales largas:** el juego escribe `ō`, `ū` y `Ō` como `|`, `~` y `{`. En los TSV se usan las letras normales.
