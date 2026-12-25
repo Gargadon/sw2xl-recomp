@@ -1,0 +1,96 @@
+"""Usage: launcher.sh [--install] [--play] [--no-window] [ISO, patch or DLC folder ...]
+
+Without arguments it opens the window. --install and --play work in the terminal,
+also without a graphical toolkit.
+"""
+import locale
+import os
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import texts
+from installer import Installer, Project, missing_tools, plan, play
+from settings import Settings
+from sources import UserError, explain, inspect
+from texts import get
+
+
+def system_is_spanish():
+    try:
+        locale.setlocale(locale.LC_MESSAGES, "")
+    except locale.Error:
+        pass
+    names = [os.environ.get(k, "") for k in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG")]
+    return next((n for n in names if n), "").startswith("es")
+
+
+def console(project, settings, args):
+    sources = {}
+    for path in [settings[k] for k in ("iso", "tu", "dlc")] + [a for a in args if not a.startswith("--")]:
+        if path:
+            try:
+                sources.update(inspect(path)[0])
+            except UserError as error:
+                if path in args:
+                    raise
+    if "--install" in args:
+        rebuild = project.can_rebuild
+        needed = [] if rebuild else [k for k in ("iso", "tu", "dlc") if k not in sources and not (k == "iso" and project.game_ready)]
+        if needed:
+            raise UserError("err.console", ", ".join(get(k + ".title") for k in needed))
+        tools, command = missing_tools()
+        if tools:
+            sys.exit(get("need" if command else "need.manual", ", ".join(tools)) + ("\n  " + command if command else ""))
+        for key, path in sources.items():
+            settings[key] = path
+
+        def progress(value, detail):
+            if value is not None and sys.stdout.isatty():
+                print(f"\r{value:4.0%}  {detail}   ", end="", flush=True)
+
+        def step(name):
+            print("\n== " + get("step." + name))
+
+        installer = Installer(project, sources, step, progress, lambda line: None)
+        try:
+            installer.run(plan(project, rebuild, False))
+        except KeyboardInterrupt:
+            installer.cancel()
+            sys.exit("\n" + get("status.canceled"))
+        except (UserError, OSError) as error:
+            sys.exit(f"\n{explain(error)}\n{installer.log_path}")
+        print("\n" + get("status.done"))
+    if "--play" in args:
+        code, error = play(project, settings.game_options(), settings["texts"] == "es" and project.can_translate)
+        if code:
+            sys.exit(get("err.game", error))
+
+
+def main():
+    root = Path(__file__).resolve().parents[2]
+    texts.spanish = system_is_spanish()
+    project, args = Project(root), sys.argv[1:]
+    if "--help" in args or "-h" in args:
+        print(__doc__.strip())
+        return
+    file = root / "launcher.ini"
+    language = Settings(file)["language"]
+    if language:
+        texts.spanish = language == "es"
+    try:
+        if {"--install", "--play", "--no-window"} & set(args):
+            console(project, Settings(file), args)
+            return
+        try:
+            import window
+        except (ImportError, ValueError) as error:
+            sys.exit(f"{get('err.gtk')}\n{error}\n\n{__doc__.strip()}")
+        window.run(project, file, [a for a in args if not a.startswith("--")])
+    except UserError as error:
+        sys.exit(explain(error))
+
+
+if __name__ == "__main__":
+    main()

@@ -2,6 +2,10 @@
 /out/
 /build/
 /userdata/
+/userdata-es/
+/translation/work/
+/translation/originals/
+__pycache__/
 /cache/
 /dist/
 /pgo/

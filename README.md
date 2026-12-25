@@ -23,6 +23,17 @@ El launcher descarga ReXGlue SDK con sus submódulos en `rexglue-sdk`, extrae el
 
 En **Configuración** se eligen el modo de pantalla (ventana, pantalla completa sin bordes o exclusiva), el tamaño de la ventana, el monitor, la resolución interna, el suavizado, el filtrado anisotrópico, Direct3D 12 o Vulkan, el mando, la sincronización vertical y el sonido en segundo plano. Se guarda en `launcher.ini` y solo se aplica al jugar desde el launcher.
 
+### Launcher (Linux)
+
+Ejecuta `./launcher.sh` y sigue los mismos pasos: suelta el ISO, el Title Update #3 y la carpeta de DLC en la ventana, pulsa **Instalar** y después **Jugar**. Si falta algún programa para compilar, el launcher muestra la orden que lo instala en Arch, Debian/Ubuntu o Fedora. Los ajustes son los mismos, salvo que en Linux siempre se usa Vulkan y SDL.
+
+La ventana necesita Python 3, GTK 4 y PyGObject: `gtk4 python-gobject` (Arch), `gir1.2-gtk-4.0 python3-gi` (Debian y Ubuntu) o `gtk4 python3-gobject` (Fedora). Sin ellos funciona desde la terminal:
+
+```bash
+./launcher.sh --install juego.iso TU_15KU1UL_000000C000000.00000000000O3 '/ruta/a/Samurai Warriors 2 XL'
+./launcher.sh --play
+```
+
 Las secciones siguientes explican el mismo proceso a mano.
 
 ### Requisitos
@@ -140,14 +151,12 @@ El resultado predeterminado es `sw2xl-recomp/dist/sw2xl-test-bundle`.
 
 ### Linux
 
-Desde el directorio `sw2xl-recomp`, configura las rutas de ambos paquetes antes de ejecutar el script:
+Desde el directorio `sw2xl-recomp`, ejecuta el script con las rutas de ambos paquetes:
 
 ```bash
-cmake --preset linux-amd64-release \
-    '-DREXSDK_DIR=..' \
+./build.sh \
     '-DSW2_TU_PACKAGE=/path/to/TU_15KU1UL_000000C000000.00000000000O3' \
     '-DSW2_DLC_ROOT=/path/to/Samurai Warriors 2 XL'
-./build.sh
 ./run.sh
 ```
 
@@ -204,6 +213,17 @@ The easiest way to install and play:
 The launcher downloads the ReXGlue SDK with its submodules to `rexglue-sdk`, extracts the ISO to `Samurai Warriors 2 (USA, Europe)`, next to the project folder, and runs `build.ps1`. If the project is already inside the SDK, it uses that one. The original files are not modified. If you cancel or something fails, the next installation reuses what was already done; the log is in `out/launcher/logs`.
 
 **Settings** has the display mode (windowed, borderless or exclusive fullscreen), window size, monitor, internal resolution, antialiasing, anisotropic filtering, Direct3D 12 or Vulkan, controller, vertical sync and background sound. It is saved in `launcher.ini` and only applies when you play from the launcher.
+
+### Launcher (Linux)
+
+Run `./launcher.sh` and follow the same steps: drop the ISO, Title Update #3 and the DLC folder on the window, press **Install** and then **Play**. If a program needed for the build is missing, the launcher shows the command that installs it on Arch, Debian/Ubuntu or Fedora. The settings are the same, except that Linux always uses Vulkan and SDL.
+
+The window needs Python 3, GTK 4 and PyGObject: `gtk4 python-gobject` (Arch), `gir1.2-gtk-4.0 python3-gi` (Debian and Ubuntu) or `gtk4 python3-gobject` (Fedora). Without them it works from the terminal:
+
+```bash
+./launcher.sh --install game.iso TU_15KU1UL_000000C000000.00000000000O3 '/path/to/Samurai Warriors 2 XL'
+./launcher.sh --play
+```
 
 The following sections explain the same process by hand.
 
@@ -322,14 +342,12 @@ The default output is `sw2xl-recomp/dist/sw2xl-test-bundle`.
 
 ### Linux
 
-From the `sw2xl-recomp` directory, configure both package paths before running the script:
+From the `sw2xl-recomp` directory, run the script with both package paths:
 
 ```bash
-cmake --preset linux-amd64-release \
-    '-DREXSDK_DIR=..' \
+./build.sh \
     '-DSW2_TU_PACKAGE=/path/to/TU_15KU1UL_000000C000000.00000000000O3' \
     '-DSW2_DLC_ROOT=/path/to/Samurai Warriors 2 XL'
-./build.sh
 ./run.sh
 ```
 
