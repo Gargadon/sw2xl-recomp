@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="sw2xl-recomp" Width="1000" Height="720" MinWidth="860" MinHeight="660"
+        Title="sw2xl-recomp" Width="1000" Height="720" MinWidth="860" MinHeight="684"
         WindowStartupLocation="CenterScreen" Background="#FF1C1412" AllowDrop="True"
         FontFamily="Segoe UI" FontSize="14" Foreground="White" UseLayoutRounding="True">
   <Window.Resources>
@@ -101,7 +101,7 @@
 
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="226"/>
+      <RowDefinition Height="250"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
@@ -113,7 +113,7 @@
       </Canvas>
       <Path Stretch="Fill" VerticalAlignment="Bottom" Height="46" Fill="{StaticResource Red}" Data="M0,30 C300,40 700,24 1000,0 L1000,46 L0,46 Z"/>
       <Path Stretch="Fill" VerticalAlignment="Bottom" Height="38" Fill="{StaticResource Ink}" Data="M0,26 C300,36 700,24 1000,0 L1000,38 L0,38 Z"/>
-      <Image x:Name="Logo" Height="160" Margin="32,12,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <Image x:Name="Logo" Height="205" Margin="28,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,16,24,0">
         <Button x:Name="SettingsButton" Style="{StaticResource Plain}" Background="#FFF1E7E2"/>
         <Button x:Name="LanguageButton" Style="{StaticResource Plain}" Background="#FFF1E7E2" Margin="8,0,0,0"/>
