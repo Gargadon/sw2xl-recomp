@@ -429,7 +429,6 @@ MODULE_TEXTS = (0x1000, 0x48000)                # read-only data with the texts
 MODULE_POINTERS = [(0x1C000, 0x2A000), (0x2D000, 0x2E000), (0x3D000, 0x3F000)]
 MODULE_SPACE = [(0x491A40, 0x4A0000), (0xD6600, 0xE0000)]     # unused, between sections
 MODULE_AT = {0x28D38: "Asedio", 0x28D3C: "Defensa"}   # there they are not part of a name
-MODULE_OLD = {0x22C5C: ("STORY MODE", "HISTORIA")}    # moved, but a screen still shows the old one
 # The code adds an article to generic units ("A Peasant"), sometimes before the whole
 # sentence, so no Spanish article fits every case: they are removed.
 MODULE_ARTICLES = {0x31330: b"A %s", 0x31338: b"a %s", 0x31540: b"The %s", 0x31548: b"the %s"}
@@ -623,10 +622,6 @@ def translate_module(module, table, own):
         if original[at:at + len(article) + 1] != article + b"\0":
             raise ValueError(f"Article not found: {article}")
         image[at:at + len(article)] = b"%s".ljust(len(article), b"\0")
-    for at, (english, text) in MODULE_OLD.items():
-        if original[at:at + len(english) + 1] != english.encode() + b"\0":
-            raise ValueError(f"Text not found: {english}")
-        image[at:at + len(english)] = encode(text).ljust(len(english), b"\0")
     for pointer, text in MODULE_AT.items():
         image[pointer:pointer + 4] = struct.pack(">I", MODULE_BASE + store(encode(text)))
     # The game keeps the letters of each word in 16 places, and the length after them.
