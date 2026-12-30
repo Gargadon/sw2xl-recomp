@@ -144,9 +144,9 @@ namespace Sw2Launcher
         List<Step> steps = new List<Step>();
         readonly Queue<string> logLines = new Queue<string>();
         CancellationTokenSource work;
-        string logPath, message;
+        string logPath, message, version = "";
         Tools tools;  // Null until they are checked.
-        bool installingTools, showSettings, playing, checking, translating, voicing, closing;
+        bool installingTools, showSettings, playing, checking, translating, voicing, updating, closing;
 
         T Find<T>(string name) where T : class { return (T)Window.FindName(name); }
         TextBlock Text(string name) { return Find<TextBlock>(name); }
@@ -188,6 +188,8 @@ namespace Sw2Launcher
             Button("OtherButton").Click += (s, e) => { if (showSettings) { settings.Reset(); BuildSettings(); } else Install(true); };
             Button("PatchButton").Click += (s, e) => InstallPatch();
             Button("VoicesButton").Click += (s, e) => PickVoices();
+            Button("UpdateLauncherButton").Click += (s, e) => UpdateLauncher();
+            Button("UpdateSdkButton").Click += (s, e) => UpdateSdk();
             Button("LogButton").Click += (s, e) => { if (logPath != null) Process.Start("notepad.exe", Tools.Quote(logPath)); };
             Button("GetToolsButton").Click += (s, e) => InstallTools();
             Button("CheckButton").Click += async (s, e) => { await CheckTools(); };
@@ -218,17 +220,19 @@ namespace Sw2Launcher
 
         static Stream Resource(string name) { return Assembly.GetExecutingAssembly().GetManifestResourceStream(name); }
 
-        bool Busy { get { return work != null || playing || checking || installingTools || translating || voicing; } }
+        bool Busy { get { return work != null || playing || checking || installingTools || translating || voicing || updating; } }
         bool Spanish { get { return settings["texts"] == "es" && project.CanTranslate; } }
         bool Japanese { get { return settings["voices"] == "ja" && project.HasVoices; } }
         bool HasNewDlc { get { return sources.ContainsKey(SourceKind.Dlc); } }
 
-        public async Task Start(string[] paths)
+        public async Task Start(string[] paths, bool updated)
         {
+            try { await Task.Run(() => Installer.Recover(project)); }
+            catch (Exception error) { MessageBox.Show(Window, Explain(error), "sw2xl-recomp", MessageBoxButton.OK, MessageBoxImage.Error); }
             await CheckTools();
             var saved = new[] { "iso", "tu", "dlc" }.Select(k => settings[k]).Where(p => p != "" && (File.Exists(p) || Directory.Exists(p)));
             if (!project.Built) await Add(saved.ToArray());
-            message = null;
+            message = updated && !project.SdkOutdated && settings["rebuild"] != "true" ? Texts.Get("status.updated", version) : null;
             Refresh();
             if (paths.Length > 0) await Add(paths);
         }
@@ -236,6 +240,7 @@ namespace Sw2Launcher
         async Task CheckTools()
         {
             tools = await Task.Run(() => Tools.Find());
+            version = await Task.Run(() => new Updater(project, tools).Version());
             Refresh();
         }
 
@@ -249,6 +254,50 @@ namespace Sw2Launcher
             catch (Exception error) { message = Explain(error); }
             await CheckTools();
             installingTools = false;
+            Refresh();
+        }
+
+        async void UpdateLauncher()
+        {
+            if (Busy) return;
+            updating = true;
+            message = null;
+            Refresh();
+            try
+            {
+                var rebuild = await Task.Run(() => new Updater(project, tools).Update());
+                if (rebuild == null) message = Texts.Get("status.current");
+                else
+                {
+                    if (rebuild == true) settings["rebuild"] = "true";
+                    // launcher.cmd compiles the new one, which needs this one closed.
+                    var command = "Wait-Process -Id " + Process.GetCurrentProcess().Id + " -ErrorAction SilentlyContinue; & '" +
+                        Path.Combine(project.Root, "launcher.cmd").Replace("'", "''") + "' --updated";
+                    Process.Start(new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -Command " + Tools.Quote(command))
+                        { UseShellExecute = false, WorkingDirectory = project.Root });
+                    Window.Close();
+                    return;
+                }
+            }
+            catch (Exception error) { message = Explain(error); }
+            updating = false;
+            Refresh();
+        }
+
+        async void UpdateSdk()
+        {
+            if (Busy) return;
+            if (project.SdkOutdated) { Install(true, true); return; }
+            updating = true;
+            message = null;
+            Refresh();
+            try
+            {
+                string tag = project.SdkTag, newest = await Task.Run(() => new Updater(project, tools).NewestSdk());
+                message = newest == tag ? Texts.Get("status.sdkcurrent", tag) : Texts.Get("status.sdknewer", tag, newest);
+            }
+            catch (Exception error) { message = Explain(error); }
+            updating = false;
             Refresh();
         }
 
@@ -376,11 +425,11 @@ namespace Sw2Launcher
             return missing;
         }
 
-        public async void Install(bool rebuild)
+        public async void Install(bool rebuild, bool update = false)
         {
             if (Busy || Missing().Count > 0) return;
             bool dlcOnly = !rebuild && project.Built && HasNewDlc && project.CanInstallDlc;
-            steps = Installer.Plan(project, project.CanRebuild, dlcOnly);
+            steps = Installer.Plan(project, project.CanRebuild, dlcOnly, update);
             stepItems = steps.Select(s => new Item { Title = Texts.Get("step." + s) }).ToList();
             Find<ItemsControl>("Steps").ItemsSource = stepItems;
             logLines.Clear();
@@ -420,14 +469,15 @@ namespace Sw2Launcher
             {
                 await Task.Run(() => installer.Run(steps));
                 foreach (var item in stepItems) item.State = "Ok";
-                sources.Clear();
-                message = Texts.Get("status.done");
+                if (!dlcOnly) settings["rebuild"] = "false";
+                if (!update) sources.Clear();
+                message = update ? Texts.Get("status.sdkupdated", project.SdkTag) : Texts.Get("status.done");
             }
-            catch (OperationCanceledException) { message = Texts.Get("status.canceled"); }
+            catch (OperationCanceledException) { message = Texts.Get(update ? "status.sdkkept" : "status.canceled"); }
             catch (Exception error)
             {
                 if (current >= 0) stepItems[current].State = "Error";
-                message = Explain(error);
+                message = Explain(error) + (update ? " " + Texts.Get("status.sdkkept") : "");
             }
             logPath = installer.LogPath;
             work.Dispose();
@@ -524,6 +574,15 @@ namespace Sw2Launcher
             for (int i = 0; i < stepItems.Count; i++) stepItems[i].Title = Texts.Get("step." + steps[i]);
             Text("SettingsHeading").Text = Texts.Get("settings");
             Text("SettingsNote").Text = Texts.Get("settings.note") + (project.CanTranslate ? Texts.Get("texts.note") : "") + (project.HasVoices ? Texts.Get("voices.note") : "");
+            bool outdated = project.SdkOutdated;
+            Text("UpdatesHeading").Text = Texts.Get("updates");
+            Text("LauncherVersion").Text = Texts.Get("updates.launcher", version == "" ? Texts.Get("updates.unknown") : version);
+            Text("SdkVersion").Text = Texts.Get(outdated ? "updates.sdkold" : "updates.sdk", project.SdkInUse ?? "-", project.SdkTag);
+            Button("UpdateLauncherButton").Content = Texts.Get("update.launcher");
+            Button("UpdateSdkButton").Content = Texts.Get("update.sdk");
+            Button("UpdateLauncherButton").IsEnabled = !Busy && tools != null;
+            // Installing the game already downloads the right version.
+            Button("UpdateSdkButton").IsEnabled = built && !Busy && tools != null && (!outdated || tools.VisualStudio != null);
             Button("LanguageButton").Content = Texts.Get("language");
             Button("SettingsButton").Content = Texts.Get("settings");
             Button("SettingsButton").Visibility = When(!showSettings);
@@ -556,8 +615,8 @@ namespace Sw2Launcher
             Button("LogButton").Visibility = When(!working && !showSettings && logPath != null);
 
             if (working) return;  // The installer writes its own status.
-            Text("Status").Text = checking ? Texts.Get("checking") : installingTools ? Texts.Get("status.tools") : voicing ? Texts.Get("status.voicing") : translating ? Texts.Get("status.translating") : playing ? Texts.Get("status.playing") : showSettings ? "" : message ??
-                (built ? HasNewDlc ? Texts.Get("status.dlc") : Texts.Get("status.ready", project.Saves(Spanish, Japanese))
+            Text("Status").Text = checking ? Texts.Get("checking") : installingTools ? Texts.Get("status.tools") : voicing ? Texts.Get("status.voicing") : translating ? Texts.Get("status.translating") : playing ? Texts.Get("status.playing") : updating ? Texts.Get("status.updating") : showSettings ? message ?? "" : message ??
+                (built ? HasNewDlc ? Texts.Get("status.dlc") : outdated ? Texts.Get("status.sdkold", project.SdkTag) : settings["rebuild"] == "true" ? Texts.Get("status.rebuild") : Texts.Get("status.ready", project.Saves(Spanish, Japanese))
                 : resume ? Texts.Get("status.resume")
                 : missing.Count > 0 ? Texts.Get("status.missing", string.Join(", ", missing.Select(k => cards[k].Title)), 3 - missing.Count)
                 : needed.Count > 0 ? Texts.Get("status.needtools") : Texts.Get("status.install", project.GameDir));
@@ -613,7 +672,7 @@ namespace Sw2Launcher
             };
             launcher.Window.Loaded += async (s, e) =>
             {
-                await launcher.Start(args.Where(a => !a.StartsWith("--")).ToArray());
+                await launcher.Start(args.Where(a => !a.StartsWith("--")).ToArray(), args.Contains("--updated"));
                 if (args.Contains("--start")) launcher.Install(false);
             };
             app.Run(launcher.Window);

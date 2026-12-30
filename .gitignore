@@ -69,4 +69,5 @@ Thumbs.db
 # launcher.cmd: the SDK it downloads and the choices of the player.
 /rexglue-sdk/
 /rexglue-sdk.partial/
+/rexglue-sdk.old/
 /launcher.ini

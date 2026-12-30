@@ -1,4 +1,5 @@
 """The window: accepts the files, runs the installer and starts the game."""
+import os
 import threading
 from pathlib import Path
 
@@ -9,7 +10,8 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
 import texts  # noqa: E402
-from installer import Canceled, Installer, missing_tools, plan, play, set_voices, translate  # noqa: E402
+from installer import (Canceled, Installer, missing_tools, newest_sdk, plan, play, project_version, recover,  # noqa: E402
+                       set_voices, translate, update_project)
 from settings import COLUMNS, Settings  # noqa: E402
 from sources import explain, inspect  # noqa: E402
 from texts import get  # noqa: E402
@@ -66,11 +68,12 @@ def box(vertical, spacing, *children, **options):
 
 
 class Launcher:
-    def __init__(self, app, project, file, paths):
+    def __init__(self, app, project, file, paths, updated):
         self.project = project
         monitors = Gdk.Display.get_default().get_monitors().get_n_items()
         self.settings = Settings(file, monitors)
         self.sources, self.packages = {}, 0
+        self.version = ""
         self.tools = None                       # until they are checked
         self.installer, self.steps, self.current, self.log_path = None, [], -1, None
         self.message, self.show_settings, self.busy, self.closing = "", False, "", False
@@ -81,7 +84,7 @@ class Launcher:
         self.window.connect("close-request", self.on_close)
         self.refresh()
         self.window.present()
-        self.start(paths)
+        self.start(paths, updated)
 
     # -- Widgets ------------------------------------------------------------------------
 
@@ -135,7 +138,14 @@ class Launcher:
         # Settings page
         self.settings_heading, self.settings_note = label("heading"), label("soft")
         self.columns = box(False, 36, homogeneous=True, margin_top=10, margin_bottom=10)
+        self.updates_heading = label("cardtitle", margin_top=14)
+        self.launcher_text, self.sdk_text = label("soft"), label("soft", margin_top=6)
+        self.launcher_button = button("flat2", self.update_launcher)
+        self.sdk_button = button("flat2", self.update_sdk)
         settings = box(True, 6, self.settings_heading, self.columns, self.settings_note)
+        # It goes under the last column, which has room left.
+        self.updates = box(True, 6, self.updates_heading, self.launcher_text, self.launcher_button,
+                           self.sdk_text, self.sdk_button)
 
         self.pages = Gtk.Stack(vexpand=True, margin_top=16, margin_bottom=12, margin_start=32, margin_end=32)
         for name, page in (("install", install), ("work", work), ("settings", settings)):
@@ -162,6 +172,8 @@ class Launcher:
         self.build_settings()
 
     def build_settings(self):
+        if self.updates.get_parent():
+            self.updates.get_parent().remove(self.updates)
         while self.columns.get_first_child():
             self.columns.remove(self.columns.get_first_child())
         for keys in COLUMNS:
@@ -183,6 +195,7 @@ class Launcher:
                 choice.connect("notify::selected", lambda w, _, key=key, values=values: self.change(key, values[w.get_selected()]))
                 column.append(label("soft", label=get(key), margin_top=4))
                 column.append(choice)
+        column.append(self.updates)
 
     def change(self, key, value):
         self.settings[key] = value
@@ -213,16 +226,20 @@ class Launcher:
 
     def find_tools(self):
         self.tools = missing_tools()
+        self.version = project_version(self.project)
 
-    def start(self, paths):
+    def start(self, paths, updated):
         saved = [] if self.project.built else [p for p in (self.settings[k] for k in KINDS) if p and Path(p).exists()]
 
         def work():
+            recover(self.project)
             self.find_tools()
             return self.recognize(saved)[0]
 
         def done(found):
             self.sources.update(found)
+            if updated and not self.project.sdk_outdated and self.settings["rebuild"] != "true":
+                self.message = get("status.updated", self.version)
             if paths:
                 self.add(paths)
 
@@ -311,12 +328,12 @@ class Launcher:
             return []
         return [k for k in KINDS if k not in self.sources and not (k == "iso" and self.project.game_ready)]
 
-    def install(self, rebuild):
-        if self.busy or self.missing():
+    def install(self, rebuild, update=False):
+        if self.busy or self.installer or self.missing():
             return
         project = self.project
         dlc_only = not rebuild and project.built and "dlc" in self.sources and project.can_install_dlc
-        self.steps, self.current = plan(project, project.can_rebuild, dlc_only), -1
+        self.steps, self.current = plan(project, project.can_rebuild, dlc_only, update), -1
         self.message, self.show_settings = "", False
         self.log.get_buffer().set_text("")
         ui = lambda function: lambda *args: GLib.idle_add(lambda: function(*args) and False)
@@ -337,9 +354,16 @@ class Launcher:
             if isinstance(result, str):
                 self.message = get("status." + result)
                 if result == "done":
-                    self.sources.clear()
+                    if not dlc_only:
+                        self.settings["rebuild"] = "false"
+                    if update:
+                        self.message = get("status.sdkupdated", project.sdk_tag)
+                    else:
+                        self.sources.clear()
+                elif update:
+                    self.message = get("status.sdkkept")
             else:
-                self.message = explain(result)
+                self.message = explain(result) + (" " + get("status.sdkkept") if update else "")
             if self.closing:
                 self.window.destroy()
 
@@ -400,6 +424,29 @@ class Launcher:
             self.message = get("status.patched")
 
         self.background("translating", lambda: translate(self.project, again=True), done)
+
+    def update_launcher(self):
+        def done(rebuild):
+            if rebuild is None:
+                self.message = get("status.current")
+                return
+            if rebuild:
+                self.settings["rebuild"] = "true"
+            # The new files only take effect in a new process.
+            os.execv("/usr/bin/env", ["env", "bash", str(self.project.root / "launcher.sh"), "--updated"])
+
+        self.background("updating", lambda: update_project(self.project), done)
+
+    def update_sdk(self):
+        if self.project.sdk_outdated:
+            self.install(True, update=True)
+            return
+
+        def done(newest):
+            tag = self.project.sdk_tag
+            self.message = get("status.sdkcurrent", tag) if newest == tag else get("status.sdknewer", tag, newest)
+
+        self.background("updating", lambda: newest_sdk(self.project), done)
 
     def ask_voices(self):
         dialog = Gtk.AlertDialog(message=get("voices.install"), detail=get("voices.need"),
@@ -489,6 +536,15 @@ class Launcher:
         self.settings_heading.set_text(get("settings"))
         self.settings_note.set_text(get("settings.note") + (get("texts.note") if self.project.can_translate else "") +
                                     (get("voices.note") if self.project.has_voices else ""))
+        self.updates_heading.set_text(get("updates"))
+        self.launcher_text.set_text(get("updates.launcher", self.version or get("updates.unknown")))
+        self.launcher_button.set_label(get("update.launcher"))
+        self.launcher_button.set_sensitive(not self.busy)
+        outdated = project.sdk_outdated
+        self.sdk_text.set_text(get("updates.sdkold" if outdated else "updates.sdk", project.sdk_in_use or "-", project.sdk_tag))
+        self.sdk_button.set_label(get("update.sdk"))
+        # Installing the game already downloads the right version.
+        self.sdk_button.set_sensitive(built and not self.busy and self.tools is not None and not (outdated and self.tools[0]))
         self.language_button.set_label(get("language"))
         self.settings_button.set_label(get("settings"))
         self.settings_button.set_visible(not self.show_settings)
@@ -525,8 +581,10 @@ class Launcher:
         self.status.set_text(
             get("checking") if self.busy == "checking" else
             get("status." + self.busy) if self.busy else
-            "" if self.show_settings else self.message or (
+            self.message if self.show_settings else self.message or (
                 get("status.dlc") if built and new_dlc else
+                get("status.sdkold", project.sdk_tag) if outdated else
+                get("status.rebuild") if built and self.settings["rebuild"] == "true" else
                 get("status.ready", self.saves()) if built else
                 get("status.resume") if resume else
                 get("status.missing", titles, 3 - len(missing)) if missing else
@@ -536,7 +594,7 @@ class Launcher:
         return self.project.saves(*self.chosen())
 
 
-def run(project, file, paths):
+def run(project, file, paths, updated=False):
     # Its own instance each time: the files of a second call must not be lost.
     app = Gtk.Application(application_id="io.github.gargadon.sw2xl", flags=Gio.ApplicationFlags.NON_UNIQUE)
 
@@ -544,7 +602,7 @@ def run(project, file, paths):
         style = Gtk.CssProvider()
         style.load_from_data(CSS.encode())
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-        app.launcher = Launcher(app, project, file, [str(Path(p).absolute()) for p in paths])
+        app.launcher = Launcher(app, project, file, [str(Path(p).absolute()) for p in paths], updated)
 
     app.connect("activate", activate)
     app.run([])

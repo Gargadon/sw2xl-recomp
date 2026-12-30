@@ -1,6 +1,6 @@
 # sw2xl-recomp - Samurai Warriors 2: Xtreme Legends for ReXGlue
 #
-# The SDK provides rexglue_project and the rexglue_setup_* functions (0.15.0+).
+# The SDK provides rexglue_project and the rexglue_setup_* functions (0.16.0+).
 
 cmake_minimum_required(VERSION 3.25)
 project(sw2xl_recomp LANGUAGES CXX)
@@ -51,7 +51,7 @@ if(REXSDK_DIR)
         sw2_isolate_outputs("${REXSDK_DIR}")
     endif()
 else()
-    find_package(rexglue 0.15.0 REQUIRED CONFIG)
+    find_package(rexglue 0.16.0 REQUIRED CONFIG)
 endif()
 rexglue_project(samurai_warriors_2 OUTPUT_DIR generated/default)
 

@@ -202,6 +202,15 @@
             <StackPanel x:Name="ColumnC" Grid.Column="4"/>
           </Grid>
           <TextBlock x:Name="SettingsNote" Foreground="#FF5A4A44" TextWrapping="Wrap" Margin="0,4,0,0"/>
+          <TextBlock x:Name="UpdatesHeading" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Ink}" Margin="0,20,0,8"/>
+          <DockPanel Margin="0,0,0,8">
+            <Button x:Name="UpdateLauncherButton" DockPanel.Dock="Right" Style="{StaticResource Plain}" Background="#FFF1E7E2"/>
+            <TextBlock x:Name="LauncherVersion" Foreground="#FF5A4A44" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+          </DockPanel>
+          <DockPanel>
+            <Button x:Name="UpdateSdkButton" DockPanel.Dock="Right" Style="{StaticResource Plain}" Background="#FFF1E7E2"/>
+            <TextBlock x:Name="SdkVersion" Foreground="#FF5A4A44" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+          </DockPanel>
         </StackPanel>
       </ScrollViewer>
     </Border>

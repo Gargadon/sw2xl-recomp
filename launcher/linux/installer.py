@@ -1,4 +1,5 @@
 """Finds what is already prepared, runs the steps that are missing and starts the game."""
+import fcntl
 import os
 import re
 import shutil
@@ -12,8 +13,12 @@ from pathlib import Path
 from sources import DiscImage, UserError
 
 SDK_URL = "https://github.com/rexglue/rexglue-sdk.git"
+PROJECT_URL = "https://github.com/Gargadon/sw2xl-recomp.git"
 UPDATE = "Samurai Warriors 2 Title Update #3"
 BUILD = "out/build/linux-amd64-release"
+CODE = ("generated/default", "generated/sw2xl_us")
+# A change in these files of the project needs a new build of the game.
+BUILD_FILES = re.compile(r"src/|generated/|CMakeLists\.txt$|CMakePresets\.json$|patch-|[^/]+\.toml$")
 
 
 class Canceled(Exception):
@@ -32,12 +37,45 @@ class Project:
         return all((self.root / f).is_file() for f in files)
 
     @staticmethod
-    def is_sdk(path):                           # keep in step with build.sh
-        return (path / "CMakeLists.txt").is_file() and (path / "include/rex").is_dir()
+    def sdk_version(path):
+        """The version of the SDK in that folder, or None when there is none."""
+        if not (path / "CMakeLists.txt").is_file() or not (path / "include/rex").is_dir():
+            return None
+        if (path / ".sw2-version").is_file():   # written when the launcher downloads it
+            return (path / ".sw2-version").read_text("utf-8").strip()
+        found = re.search(r"(?m)^ *VERSION (\d[\d.]*)", (path / "CMakeLists.txt").read_text("utf-8", "replace"))
+        return "v" + found[1] if found else "v?"
+
+    def is_sdk(self, path):                     # keep in step with build-env.sh
+        version, wanted = self.sdk_version(path), self.sdk_tag
+        if version is None or (path / ".sw2-version").is_file():
+            return version == wanted
+        # v0.16.1 calls itself 0.16.0, so the last number is not compared.
+        return version.rpartition(".")[0] == wanted.rpartition(".")[0]
 
     @property
     def sdk(self):
         return self.root.parent if self.is_sdk(self.root.parent) else self.local_sdk
+
+    @property
+    def build_sdk(self):
+        """The folder of the SDK that the build uses, as CMake saved it."""
+        cache = self.root / BUILD / "CMakeCache.txt"
+        found = cache.is_file() and re.search(r"(?m)^REXSDK_DIR:\w+=(.+)$", cache.read_text("utf-8", "replace"))
+        return Path(found[1]).resolve() if found else self.sdk.resolve()
+
+    @property
+    def sdk_in_use(self):
+        """The version that built the game, or the one that would be used."""
+        for path in (self.build_sdk, self.sdk, self.root.parent):
+            version = self.sdk_version(path)
+            if version:
+                return version
+        return None
+
+    @property
+    def sdk_outdated(self):                     # the game was built with another version
+        return self.built and not (self.sdk_ready and self.build_sdk == self.sdk.resolve())
 
     @property
     def sdk_tag(self):
@@ -65,7 +103,7 @@ class Project:
 
     @property
     def can_rebuild(self):                      # the first build got past code generation
-        return self.prepared and self.sdk_ready and self.has(
+        return self.prepared and self.sdk_ready and self.build_sdk == self.sdk.resolve() and self.has(
             BUILD + "/CMakeCache.txt", "generated/default/sources.cmake",
             "generated/default/dll_targets.cmake", "generated/sw2xl_us/sources.cmake")
 
@@ -129,9 +167,103 @@ def missing_tools():
     return missing, ""
 
 
-def plan(project, rebuild, dlc_only):
+def git(project, *args):
+    """Runs git in the project. Returns the exit code and the last line it wrote."""
+    result = subprocess.run(["git", "-C", str(project.root), *args], stdin=subprocess.DEVNULL, capture_output=True,
+                            text=True, errors="replace", env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C.UTF-8"})
+    return result.returncode, (result.stdout.strip() or result.stderr.strip()).split("\n")[-1]
+
+
+def project_version(project):
+    """Number of the version and, with git, its commit and date."""
+    file = project.root / "launcher/version.txt"
+    version = file.read_text("utf-8").strip() if file.is_file() else ""
+    if not (project.root / ".git").exists() or not shutil.which("git"):
+        return version
+    code, text = git(project, "log", "-1", "--format=(%h, %cs)")
+    return version if code else f"{version} {text}".strip()
+
+
+def update_project(project):
+    """Brings the project to the published version, without overwriting changes of the user.
+    Returns None when it was up to date, True when the game has to be built again, or False."""
+    if not shutil.which("git"):
+        raise UserError("err.nogit")
+    # Without this check git would use the SDK that contains the project.
+    if not (project.root / ".git").exists():
+        raise UserError("err.notclone")
+    code, error = git(project, "fetch", "--quiet", "--no-tags", PROJECT_URL, "main")
+    if code:
+        raise UserError("err.update", error)
+    if git(project, "merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD")[0] == 0:
+        return None
+    if git(project, "merge-base", "--is-ancestor", "HEAD", "FETCH_HEAD")[0]:
+        raise UserError("err.diverged")
+    changed = subprocess.run(["git", "-C", str(project.root), "diff", "--name-only", "HEAD", "FETCH_HEAD"],
+                             capture_output=True, text=True, check=True).stdout.splitlines()
+    if git(project, "merge", "--ff-only", "--quiet", "FETCH_HEAD")[0]:
+        raise UserError("err.changed")
+    return any(BUILD_FILES.match(name) for name in changed)
+
+
+def newest_sdk(project):
+    """The last official version of ReXGlue, which may be too new for this project."""
+    result = subprocess.run(["git", "ls-remote", "--tags", "--refs", SDK_URL], stdin=subprocess.DEVNULL, capture_output=True,
+                            text=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if result.returncode:
+        raise UserError("err.update", result.stderr.strip().split("\n")[-1])
+    versions = re.findall(r"refs/tags/v(\d+)\.(\d+)\.(\d+)$", result.stdout, re.M)
+    return "v" + ".".join(max(versions, key=lambda v: [int(n) for n in v])) if versions else project.sdk_tag
+
+
+def lock(project):
+    """An open file while no other launcher is installing, or None."""
+    project.logs.mkdir(parents=True, exist_ok=True)
+    file = (project.logs.parent / "install.lock").open("w")
+    try:
+        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return file
+    except OSError:
+        file.close()
+        return None
+
+
+def old(path):
+    return path.with_name(path.name + ".old")
+
+
+def recover(project):
+    """Finishes what an update left halfway when the computer or the launcher stopped."""
+    paths = [p for p in [project.root / f for f in (BUILD, *CODE)] + [project.local_sdk] if old(p).exists()]
+    held = paths and lock(project)
+    if not held:
+        return
+    with held:
+        # The mark is written once the new build is complete.
+        put_back(project, paths, finished=(project.root / BUILD / "sw2-updated").is_file())
+
+
+def put_back(project, paths, finished):
+    for path in paths:
+        if finished:
+            shutil.rmtree(old(path))
+            continue
+        if path == project.local_sdk and path.exists():
+            # The next attempt continues with it instead of downloading it again.
+            partial = path.with_name("rexglue-sdk.partial")
+            if partial.exists():
+                shutil.rmtree(partial)
+            path.rename(partial)
+        elif path.exists():
+            shutil.rmtree(path)
+        old(path).rename(path)
+
+
+def plan(project, rebuild, dlc_only, update=False):
     if dlc_only:
         return ["Dlc"]
+    if update:
+        return ([] if project.sdk_ready else ["Sdk"]) + ["Code", "Compile"]
     return ([] if project.sdk_ready else ["Sdk"]) + ([] if project.game_ready else ["Game"]) \
         + ([] if rebuild else ["Prepare"]) + ["Compile"]
 
@@ -144,6 +276,7 @@ class Installer:
         self.project, self.sources = project, sources
         self.on_step, self.on_progress, self.on_line = on_step, on_progress, on_line
         self.stop, self.process, self.failure = threading.Event(), None, ""
+        self.lock, self.replaced = None, []
         project.logs.mkdir(parents=True, exist_ok=True)
         self.log_path = project.logs / time.strftime("install-%Y%m%d-%H%M%S.log")
 
@@ -159,18 +292,32 @@ class Installer:
             raise Canceled()
 
     def run(self, steps):
-        with self.log_path.open("w", encoding="utf-8", buffering=1) as self.log:
+        self.lock = lock(self.project)
+        if not self.lock:
+            raise UserError("err.busy")
+        with self.lock, self.log_path.open("w", encoding="utf-8", buffering=1) as self.log:
             try:
                 for step in steps:
-                    if step == "Compile" and "Prepare" in steps:
+                    if step == "Compile" and ("Prepare" in steps or "Code" in steps):
                         continue                # build.sh does both and says when it goes on
                     self.begin(step)
                     {"Sdk": self.download_sdk, "Game": self.extract_game, "Prepare": self.prepare,
+                     "Code": self.update_code,
                      "Compile": lambda: self.script("rebuild.sh"),
                      "Dlc": lambda: self.script("install-dlc.sh", "--dlc-root", self.sources["dlc"])}[step]()
             except BaseException as error:
                 self.log.write("Canceled.\n" if isinstance(error, Canceled) else f"{error!r}\n")
+                put_back(self.project, self.replaced, finished=False)
                 raise
+            if self.replaced:
+                (self.project.root / BUILD / "sw2-updated").touch()
+                put_back(self.project, self.replaced, finished=True)
+
+    def replace(self, path):
+        """Keeps the folder until everything has finished. It comes back if something fails."""
+        if path.exists():
+            path.rename(old(path))
+            self.replaced.append(path)
 
     def begin(self, step):
         self.check_canceled()
@@ -181,9 +328,14 @@ class Installer:
     def prepare(self):
         self.script("build.sh", f"-DSW2_TU_PACKAGE={self.sources['tu']}", f"-DSW2_DLC_ROOT={self.sources['dlc']}")
 
+    def update_code(self):
+        for name in (BUILD, *CODE):
+            self.replace(self.project.root / name)
+        self.script("build.sh", "-DSW2_PREPARE_GAME=OFF")
+
     def download_sdk(self):
         sdk = self.project.sdk
-        if (sdk / "include").is_dir():
+        if self.project.is_sdk(sdk):
             if not (sdk / ".git").exists():
                 raise UserError("err.sdkincomplete", sdk)
             self.update_submodules(sdk)
@@ -203,7 +355,10 @@ class Installer:
                     shutil.rmtree(data)
                     shutil.rmtree(partial / path, ignore_errors=True)
             self.update_submodules(partial, "--force")
-            if sdk.is_dir():
+            (partial / ".sw2-version").write_text(tag + "\n", "utf-8")
+            if self.project.sdk_version(sdk):   # another version
+                self.replace(sdk)
+            elif sdk.is_dir():
                 sdk.rmdir()                     # only succeeds when empty
             partial.rename(sdk)
         if not self.project.sdk_ready:
@@ -246,6 +401,7 @@ class Installer:
         # Without a terminal nobody could answer a question.
         self.process = subprocess.Popen(args, cwd=self.project.root, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT, text=True, errors="replace", start_new_session=True,
+                                        pass_fds=[self.lock.fileno()],     # held until the compilers stop
                                         env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C.UTF-8"})
         if self.stop.is_set():                  # canceled while it was starting
             self.cancel()

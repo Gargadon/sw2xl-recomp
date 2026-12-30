@@ -2,7 +2,7 @@
 set -euo pipefail
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-sdk_root=$(dirname -- "$script_dir")
+source "$script_dir/build-env.sh"
 profile_dir="$script_dir/pgo/raw"
 
 mkdir -p -- "$profile_dir"

@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 namespace Sw2Launcher
 {
-    public enum Step { Sdk, Game, Prepare, Compile, Dlc }
+    public enum Step { Sdk, Game, Prepare, Code, Compile, Dlc }
 
     public class Project
     {
@@ -26,10 +26,47 @@ namespace Sw2Launcher
         public string LogDir { get { return At(@"out\launcher\logs"); } }
 
         // Keep these rules in step with build-env.ps1.
-        static bool IsSdk(string path)
+        public bool IsSdk(string path)
         {
-            return File.Exists(Path.Combine(path, "CMakeLists.txt")) && Directory.Exists(Path.Combine(path, @"include\rex"));
+            string version = SdkVersion(path), wanted = SdkTag;
+            if (version == null || File.Exists(Path.Combine(path, VersionMark))) return version == wanted;
+            // v0.16.1 calls itself 0.16.0, so the last number is not compared.
+            return Regex.Replace(version, @"\.\d+$", "") == Regex.Replace(wanted, @"\.\d+$", "");
         }
+        public const string VersionMark = ".sw2-version";  // Written when the launcher downloads the SDK.
+        // The version of the SDK in that folder, or null when there is none.
+        public static string SdkVersion(string path)
+        {
+            string list = Path.Combine(path, "CMakeLists.txt"), mark = Path.Combine(path, VersionMark);
+            if (!File.Exists(list) || !Directory.Exists(Path.Combine(path, @"include\rex"))) return null;
+            if (File.Exists(mark)) return File.ReadAllText(mark).Trim();
+            var match = Regex.Match(File.ReadAllText(list), @"(?m)^ *VERSION (\d[\d.]*)");
+            return "v" + (match.Success ? match.Groups[1].Value : "?");
+        }
+        // The folder of the SDK that the build uses, as CMake saved it.
+        string BuildSdk
+        {
+            get
+            {
+                var cache = Path.Combine(BuildDir, "CMakeCache.txt");
+                var match = File.Exists(cache) ? Regex.Match(File.ReadAllText(cache), @"(?m)^REXSDK_DIR:\w+=([^\r\n]+)") : Match.Empty;
+                return Path.GetFullPath(match.Success ? match.Groups[1].Value : SdkDir);
+            }
+        }
+        bool SameSdk
+        {
+            get { return string.Equals(BuildSdk.TrimEnd('\\'), Path.GetFullPath(SdkDir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase); }
+        }
+        // The version that built the game, or the one that would be used.
+        public string SdkInUse
+        {
+            get { return SdkVersion(BuildSdk) ?? SdkVersion(SdkDir) ?? SdkVersion(Path.GetDirectoryName(Root)); }
+        }
+        // The game was built with another version.
+        public bool SdkOutdated { get { return Built && !(SdkReady && SameSdk); } }
+        public string BuildDir { get { return At(@"out\build\win-amd64-release"); } }
+        public string UpdateMark { get { return Path.Combine(BuildDir, "sw2-updated"); } }
+        public string[] CodeDirs { get { return new[] { BuildDir, At(@"generated\default"), At(@"generated\sw2xl_us") }; } }
         public string SdkDir
         {
             get
@@ -78,7 +115,7 @@ namespace Sw2Launcher
         {
             get
             {
-                return Prepared && SdkReady && new[] { @"out\build\win-amd64-release\CMakeCache.txt", @"generated\default\sources.cmake",
+                return Prepared && SdkReady && SameSdk && new[] { @"out\build\win-amd64-release\CMakeCache.txt", @"generated\default\sources.cmake",
                     @"generated\default\dll_targets.cmake", @"generated\sw2xl_us\sources.cmake" }.All(f => File.Exists(At(f)));
             }
         }
@@ -276,10 +313,11 @@ namespace Sw2Launcher
 
     public class Installer
     {
-        const string SdkUrl = "https://github.com/rexglue/rexglue-sdk.git";
+        public const string SdkUrl = "https://github.com/rexglue/rexglue-sdk.git";
         readonly Project project;
         readonly CancellationToken cancel;
         readonly string git, python;
+        readonly List<string> replaced = new List<string>();
         StreamWriter log;
 
         public string Iso, Update, Dlc;
@@ -297,20 +335,79 @@ namespace Sw2Launcher
             this.cancel = cancel;
         }
 
-        public static List<Step> Plan(Project project, bool rebuild, bool dlcOnly)
+        public static List<Step> Plan(Project project, bool rebuild, bool dlcOnly, bool update)
         {
             var steps = new List<Step>();
             if (dlcOnly) { steps.Add(Step.Dlc); return steps; }
             if (!project.SdkReady) steps.Add(Step.Sdk);
+            if (update) { steps.Add(Step.Code); steps.Add(Step.Compile); return steps; }
             if (!project.GameReady) steps.Add(Step.Game);
             if (!rebuild) steps.Add(Step.Prepare);
             steps.Add(Step.Compile);
             return steps;
         }
 
+        // An open file while no other launcher is installing, or null.
+        static FileStream Lock(Project project)
+        {
+            Directory.CreateDirectory(project.LogDir);
+            var file = Path.Combine(Path.GetDirectoryName(project.LogDir), "install.lock");
+            try { return new FileStream(file, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+            catch (IOException) { return null; }
+        }
+
+        static string Old(string path) { return path + ".old"; }
+
+        // Finishes what an update left halfway when the computer or the launcher stopped.
+        public static void Recover(Project project)
+        {
+            var paths = project.CodeDirs.Concat(new[] { project.LocalSdk }).Where(p => Directory.Exists(Old(p))).ToList();
+            if (paths.Count == 0) return;
+            using (var held = Lock(project))
+                // The mark is written once the new build is complete.
+                if (held != null) PutBack(project, paths, File.Exists(project.UpdateMark));
+        }
+
+        static void PutBack(Project project, List<string> paths, bool finished)
+        {
+            foreach (var path in paths)
+            {
+                if (finished) { Delete(Old(path)); continue; }
+                if (Directory.Exists(path))
+                {
+                    if (path == project.LocalSdk)
+                    {
+                        // The next attempt continues with it instead of downloading it again.
+                        var partial = path + ".partial";
+                        if (Directory.Exists(partial)) Delete(partial);
+                        MoveWithRetry(path, partial);
+                    }
+                    else Delete(path);
+                }
+                MoveWithRetry(Old(path), path);
+            }
+        }
+
+        // Keeps the folder until everything has finished. It comes back if something fails.
+        void Replace(string path)
+        {
+            if (!Directory.Exists(path)) return;
+            MoveWithRetry(path, Old(path));
+            replaced.Add(path);
+        }
+
         public void Run(List<Step> steps)
         {
             Directory.CreateDirectory(project.LogDir);
+            using (var held = Lock(project))
+            {
+                if (held == null) throw new UserError("err.busy");
+                RunLocked(steps);
+            }
+        }
+
+        void RunLocked(List<Step> steps)
+        {
             LogPath = Path.Combine(project.LogDir, "install-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".log");
             using (log = new StreamWriter(LogPath, false, new UTF8Encoding(false)) { AutoFlush = true })
             {
@@ -323,13 +420,25 @@ namespace Sw2Launcher
                         Begin(Step.Prepare);
                         RunScript("build.ps1", new[] { "-TitleUpdatePackage", Update, "-DlcRoot", Dlc });
                     }
+                    else if (steps.Contains(Step.Code))
+                    {
+                        Begin(Step.Code);
+                        foreach (var folder in project.CodeDirs) Replace(folder);
+                        RunScript("build.ps1", new[] { "-Prepared" });
+                    }
                     else if (steps.Contains(Step.Compile)) { Begin(Step.Compile); RunScript("rebuild.ps1", new string[0]); }
                     if (steps.Contains(Step.Dlc)) { Begin(Step.Dlc); RunScript("install-dlc.ps1", new[] { "-DlcRoot", Dlc }); }
                 }
                 catch (Exception error)
                 {
                     Write(error is OperationCanceledException ? "Canceled." : error.ToString());
+                    PutBack(project, replaced, false);
                     throw;
+                }
+                if (replaced.Count > 0)
+                {
+                    File.WriteAllText(project.UpdateMark, "");
+                    PutBack(project, replaced, true);
                 }
             }
         }
@@ -351,7 +460,7 @@ namespace Sw2Launcher
         {
             if (git == null) throw new UserError("err.nogit");
             var sdk = project.SdkDir;
-            if (Directory.Exists(Path.Combine(sdk, "include")))
+            if (project.IsSdk(sdk))
             {
                 if (!Directory.Exists(Path.Combine(sdk, ".git"))) throw new UserError("err.sdkincomplete", sdk);
                 Submodules(sdk, false);
@@ -367,7 +476,9 @@ namespace Sw2Launcher
                         Tools.Quote(partial), GitLine), "git clone");
                 RemoveBrokenSubmodules(partial);
                 Submodules(partial, true);
-                if (Directory.Exists(sdk)) Directory.Delete(sdk);  // Only succeeds when empty.
+                File.WriteAllText(Path.Combine(partial, Project.VersionMark), project.SdkTag + "\n");
+                if (Project.SdkVersion(sdk) != null) Replace(sdk);  // Another version.
+                else if (Directory.Exists(sdk)) Directory.Delete(sdk);  // Only succeeds when empty.
                 MoveWithRetry(partial, sdk);
             }
             if (!project.SdkReady) throw new UserError("err.sdkincomplete", sdk);

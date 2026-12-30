@@ -6,7 +6,7 @@
 
 ## Español
 
-Recompilación para PC de **Samurai Warriors 2: Xtreme Legends** (USA/Europe) con ReXGlue SDK 0.15.0. El proyecto arranca el juego base con **Title Update #3** y carga `SW2XL_US.dll` como módulo XL. El objetivo es jugar XL en PC; el juego base y la actualización son requisitos técnicos de esa ejecución.
+Recompilación para PC de **Samurai Warriors 2: Xtreme Legends** (USA/Europe) con ReXGlue SDK 0.16.1. El proyecto arranca el juego base con **Title Update #3** y carga `SW2XL_US.dll` como módulo XL. El objetivo es jugar XL en PC; el juego base y la actualización son requisitos técnicos de esa ejecución.
 
 Los identificadores generados `samurai_warriors_2` y `samurai_warriors_2_SW2XL_US` se conservan porque forman parte de la ABI y del código generado de ReXGlue. El nombre público del repositorio, el bundle y la documentación es `sw2xl-recomp`.
 
@@ -36,6 +36,15 @@ La ventana necesita Python 3, GTK 4 y PyGObject: `gtk4 python-gobject` (Arch), `
 
 Las secciones siguientes explican el mismo proceso a mano.
 
+### Actualizar
+
+En **Configuración** del launcher:
+
+- **Actualizar launcher** trae la última versión del proyecto, que incluye el launcher, y lo vuelve a abrir. Necesita que hayas descargado el proyecto con `git clone`, y nunca sobrescribe tus cambios. Si hay mejoras para el juego, avisa de que pulses **Recompilar**.
+- **Actualizar ReXGlue** vuelve a compilar el juego con la versión de ReXGlue indicada en `samurai_warriors_2_manifest.toml`, que es la probada con el juego. La descarga en `rexglue-sdk`, dentro del proyecto, y no toca el SDK que ya tuvieras. Si cancelas o algo falla, el juego queda como estaba. Las partidas no cambian.
+
+En Linux también sirven `./launcher.sh --update-launcher` y `./launcher.sh --update-rexglue`.
+
 ### Traducción al español
 
 Con el juego instalado, pulsa **Instalar parche a Español** en el launcher. Parchea tu propia copia, en una carpeta aparte y con partidas aparte. Consulta [translation/README.md](translation/README.md).
@@ -46,7 +55,7 @@ Pulsa **Instalar voces en japonés** en el launcher y elige la carpeta o el ISO 
 
 ### Requisitos
 
-- Código fuente de ReXGlue SDK 0.15.0 para Windows AMD64 o Linux AMD64.
+- Código fuente de ReXGlue SDK 0.16.1 para Windows AMD64 o Linux AMD64.
 - Visual Studio 2026 Community con C++ (Windows), LLVM/Clang, CMake 3.25+ y Ninja.
 - Git y Python 3. ReXGlue usa Python para compilar glslang.
 
@@ -205,7 +214,7 @@ Para el flujo habitual basta con `build` la primera vez, `rebuild` para las mejo
 
 ## English
 
-PC recompilation of **Samurai Warriors 2: Xtreme Legends** (USA/Europe) using ReXGlue SDK 0.15.0. The project boots the base game with **Title Update #3** and loads `SW2XL_US.dll` as the XL module. The goal is to play XL on PC; the base game and the update are technical requirements for that.
+PC recompilation of **Samurai Warriors 2: Xtreme Legends** (USA/Europe) using ReXGlue SDK 0.16.1. The project boots the base game with **Title Update #3** and loads `SW2XL_US.dll` as the XL module. The goal is to play XL on PC; the base game and the update are technical requirements for that.
 
 The generated identifiers `samurai_warriors_2` and `samurai_warriors_2_SW2XL_US` are kept because they are part of ReXGlue's ABI and generated code. The public name of the repository, bundle and documentation is `sw2xl-recomp`.
 
@@ -235,6 +244,15 @@ The window needs Python 3, GTK 4 and PyGObject: `gtk4 python-gobject` (Arch), `g
 
 The following sections explain the same process by hand.
 
+### Update
+
+In the launcher **Settings**:
+
+- **Update launcher** brings the latest version of the project, launcher included, and opens it again. The project must have been downloaded with `git clone`, and your changes are never overwritten. If there are improvements for the game, it tells you to press **Rebuild**.
+- **Update ReXGlue** builds the game again with the ReXGlue version set in `samurai_warriors_2_manifest.toml`, the one tested with the game. It is downloaded to `rexglue-sdk`, inside the project, and an SDK you already had is not touched. If you cancel or something fails, the game stays as it was. Saved games do not change.
+
+On Linux `./launcher.sh --update-launcher` and `./launcher.sh --update-rexglue` do the same.
+
 ### Spanish translation
 
 With the game installed, press **Install Spanish patch** in the launcher. It patches your own copy, in a separate folder with separate saved games. See [translation/README.md](translation/README.md) (in Spanish).
@@ -245,7 +263,7 @@ Press **Install Japanese voices** in the launcher and choose the folder or ISO o
 
 ### Requirements
 
-- ReXGlue SDK 0.15.0 source code for Windows AMD64 or Linux AMD64.
+- ReXGlue SDK 0.16.1 source code for Windows AMD64 or Linux AMD64.
 - Visual Studio 2026 Community with C++ (Windows), LLVM/Clang, CMake 3.25+ and Ninja.
 - Git and Python 3. ReXGlue uses Python to build glslang.
 
