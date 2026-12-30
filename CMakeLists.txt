@@ -212,6 +212,57 @@ if(TARGET samurai_warriors_2_SW2XL_US)
     add_dependencies(samurai_warriors_2 sw2_patch_xl_codegen)
 endif()
 
+# Movies: a small FFmpeg with only the WMV9 decoder, built from the sources that
+# come with the SDK. The one of the SDK has no video decoders and is private to it.
+# An installed SDK has no sources, and the library of the game decodes the movies.
+set(sw2_ffmpeg "${REXSDK_DIR}/thirdparty/FFmpeg")
+if(REXSDK_DIR AND EXISTS "${sw2_ffmpeg}/libavcodec/vc1dec.c")
+    enable_language(C)
+    set(sw2_movie_sources src/movie_decoder.c)
+    foreach(name IN ITEMS
+        allcodecs avcodec avpacket bitstream bitstream_filters blockdsp bsf codec_desc
+        codec_par decode encode error_resilience faanidct h263 h263data h263dec h263dsp
+        h264chroma hpeldsp idctdsp intrax8 intrax8dsp ituh263dec jrevdct mathtables me_cmp
+        mpeg4video mpeg4videodec mpeg_er mpegpicture mpegutils mpegvideo mpegvideodata
+        mpegvideodsp mpegvideo_motion msmpeg4 msmpeg4data msmpeg4dec null_bsf options
+        profiles pthread pthread_frame pthread_slice qpeldsp rl simple_idct startcode utils
+        vc1 vc1_block vc1data vc1dec vc1dsp vc1_loopfilter vc1_mc videodsp wmv2data
+        wmv2dsp)
+        list(APPEND sw2_movie_sources "${sw2_ffmpeg}/libavcodec/${name}.c")
+    endforeach()
+    foreach(name IN ITEMS
+        avstring bprint buffer channel_layout cpu dict error eval fifo file_open frame
+        hwcontext imgutils log mathematics mem opt parseutils pixdesc random_seed rational
+        reverse samplefmt sha slicethread time utils video_enc_params)
+        list(APPEND sw2_movie_sources "${sw2_ffmpeg}/libavutil/${name}.c")
+    endforeach()
+    set(SW2_VC1_SOURCE "${sw2_ffmpeg}/libavcodec/vc1_pred.c")
+    set(SW2_VC1_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/movie_ffmpeg/vc1_pred.c")
+    include("${CMAKE_CURRENT_SOURCE_DIR}/src/movie_ffmpeg/patch-vc1.cmake")
+    set_source_files_properties("${SW2_VC1_OUTPUT}" PROPERTIES
+        INCLUDE_DIRECTORIES "${sw2_ffmpeg}/libavcodec")
+    list(APPEND sw2_movie_sources "${SW2_VC1_OUTPUT}")
+    add_library(sw2_movie_decoder STATIC ${sw2_movie_sources})
+    # src/movie_ffmpeg goes first: its config.h and lists replace those of FFmpeg.
+    target_include_directories(sw2_movie_decoder PRIVATE src/movie_ffmpeg "${sw2_ffmpeg}"
+        "${sw2_ffmpeg}/compat/atomics/$<IF:$<BOOL:${WIN32}>,win32,gcc>")
+    target_compile_definitions(sw2_movie_decoder PRIVATE HAVE_AV_CONFIG_H _USE_MATH_DEFINES)
+    # The toolchain of the SDK leaves the Release flags empty.
+    target_compile_options(sw2_movie_decoder PRIVATE
+        -w $<$<CONFIG:Release>:-O3> $<$<CONFIG:Release>:-DNDEBUG>)
+    set_target_properties(sw2_movie_decoder PROPERTIES
+        C_VISIBILITY_PRESET hidden POSITION_INDEPENDENT_CODE ON)
+    if(WIN32)
+        target_link_libraries(sw2_movie_decoder PRIVATE bcrypt)
+    endif()
+    target_sources(samurai_warriors_2 PRIVATE src/movie_hook.cpp)
+    target_link_libraries(samurai_warriors_2 PRIVATE sw2_movie_decoder)
+    if(TARGET samurai_warriors_2_SW2XL_US)
+        target_sources(samurai_warriors_2_SW2XL_US PRIVATE src/movie_hook_xl.cpp)
+        target_link_libraries(samurai_warriors_2_SW2XL_US PRIVATE sw2_movie_decoder)
+    endif()
+endif()
+
 # Retain native function addresses for diagnosing Windows crash dumps.
 if(WIN32)
     target_link_options(samurai_warriors_2 PRIVATE "-Wl,/MAP")
