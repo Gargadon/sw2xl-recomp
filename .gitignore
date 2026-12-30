@@ -3,6 +3,8 @@
 /build/
 /userdata/
 /userdata-es/
+/userdata-ja/
+/voices-ja/
 /translation/work/
 /translation/originals/
 __pycache__/

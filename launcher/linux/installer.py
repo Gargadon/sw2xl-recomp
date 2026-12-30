@@ -86,6 +86,17 @@ class Project:
     def translated(self):
         return self.has("userdata-es/translation.stamp")
 
+    @property
+    def can_change_voices(self):
+        return self.has("voices/build_voices.py") and self.can_translate
+
+    @property
+    def has_voices(self):
+        return self.can_change_voices and self.has("voices-ja/ready.json")
+
+    def saves(self, spanish, japanese):
+        return self.root / ("userdata-es" if spanish else "userdata-ja" if japanese else "userdata")
+
 
 # Program or library that the build needs, and its package in each family of systems.
 PACKAGES = {
@@ -273,11 +284,23 @@ def translate(project, again=False):
         raise UserError("err.translation", (result.stderr.strip() or result.stdout.strip()).split("\n")[-1])
 
 
-def play(project, options, spanish):
+def set_voices(project, spanish, japanese, game=None):
+    """Installs the Japanese voices from that game, or prepares the voices chosen before."""
+    result = subprocess.run([sys.executable, str(project.root / "voices/build_voices.py"),
+                             "--texts", "es" if spanish else "original", "--voices", "ja" if japanese else "en"] +
+                            (["--from", str(game)] if game else ["--if-needed"]),
+                            capture_output=True, text=True, errors="replace")
+    if result.returncode:
+        raise UserError("err.voices", (result.stderr.strip() or result.stdout.strip()).split("\n")[-1])
+
+
+def play(project, options, spanish, japanese):
     """Starts the game and waits for it. Returns the exit code and the last lines."""
     if spanish:
         translate(project)
-        options = [*options, f"--app.user_root={project.root / 'userdata-es'}"]
+    if japanese or spanish and project.has("voices/build_voices.py"):
+        set_voices(project, spanish, japanese)
+    options = [*options, f"--app.user_root={project.saves(spanish, japanese)}"]
     result = subprocess.run(["bash", str(project.root / "run.sh"), *options], stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
     return result.returncode, result.stderr.strip().split("\n")[-1]

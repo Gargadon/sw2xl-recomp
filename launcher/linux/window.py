@@ -9,7 +9,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
 import texts  # noqa: E402
-from installer import Canceled, Installer, missing_tools, plan, play, translate  # noqa: E402
+from installer import Canceled, Installer, missing_tools, plan, play, set_voices, translate  # noqa: E402
 from settings import COLUMNS, Settings  # noqa: E402
 from sources import explain, inspect  # noqa: E402
 from texts import get  # noqa: E402
@@ -147,11 +147,12 @@ class Launcher:
         self.log_button = button("flat2", self.open_log)
         self.other_button = button("flat2", self.other_action)
         self.patch_button = button("flat2", self.install_patch)
+        self.voices_button = button("flat2", self.ask_voices)
         self.main_button = button("main", self.main_action)
-        for item in (self.log_button, self.other_button, self.patch_button):
+        for item in (self.log_button, self.other_button, self.patch_button, self.voices_button):
             item.set_valign(Gtk.Align.CENTER)
         footer = box(True, 10, self.bar, box(False, 10, self.status, self.log_button, self.other_button,
-                                           self.patch_button, self.main_button))
+                                           self.patch_button, self.voices_button, self.main_button))
         footer.add_css_class("footer")
         self.window.set_child(box(True, 0, header, self.pages, footer))
 
@@ -174,6 +175,8 @@ class Launcher:
                     column.append(check)
                     continue
                 if key == "texts" and not self.project.has("translation/build_translation.py"):
+                    continue
+                if key == "voices" and not self.project.has_voices:
                     continue
                 choice = Gtk.DropDown.new_from_strings([name(v) for v in values])
                 choice.set_selected(values.index(self.settings[key]))
@@ -373,7 +376,7 @@ class Launcher:
                                        label=f"{MARKS[mark]}  {get('step.' + step)}"))
 
     def play(self):
-        spanish = self.settings["texts"] == "es" and self.project.can_translate
+        spanish, japanese = self.chosen()
         self.window.minimize()
 
         def done(result):
@@ -382,8 +385,13 @@ class Launcher:
                 self.message = get("err.game", error)
             self.window.present()
 
-        self.background("translating" if spanish else "playing",
-                        lambda: play(self.project, self.settings.game_options(), spanish), done)
+        self.background("voicing" if japanese else "translating" if spanish else "playing",
+                        lambda: play(self.project, self.settings.game_options(), spanish, japanese), done)
+
+    def chosen(self):
+        """If the texts are in Spanish and the voices in Japanese."""
+        return (self.settings["texts"] == "es" and self.project.can_translate,
+                self.settings["voices"] == "ja" and self.project.has_voices)
 
     def install_patch(self):
         def done(_):
@@ -392,6 +400,49 @@ class Launcher:
             self.message = get("status.patched")
 
         self.background("translating", lambda: translate(self.project, again=True), done)
+
+    def ask_voices(self):
+        dialog = Gtk.AlertDialog(message=get("voices.install"), detail=get("voices.need"),
+                                 buttons=[get("back"), get("voices.iso"), get("voices.folder")], cancel_button=0,
+                                 default_button=2)
+
+        def answered(source, result):
+            try:
+                answer = source.choose_finish(result)
+            except GLib.Error:
+                return
+            if answer in (1, 2):
+                self.pick_voices(folder=answer == 2)
+
+        dialog.choose(self.window, None, answered)
+
+    def pick_voices(self, folder):
+        dialog = Gtk.FileDialog(title=get("voices.pick"))
+
+        def picked(source, result):
+            try:
+                file = source.select_folder_finish(result) if folder else source.open_finish(result)
+            except GLib.Error:                  # closed without choosing
+                return
+            if file.get_path() and not self.busy:
+                self.install_voices(file.get_path())
+
+        (dialog.select_folder if folder else dialog.open)(self.window, None, picked)
+
+    def install_voices(self, game):
+        spanish = self.chosen()[0]
+
+        def work():
+            if spanish:
+                translate(self.project)
+            set_voices(self.project, spanish, True, game)
+
+        def done(_):
+            self.settings["voices"] = "ja"
+            self.build_settings()
+            self.message = get("status.voiced")
+
+        self.background("voicing", work, done)
 
     def open_log(self):
         Gtk.FileLauncher.new(Gio.File.new_for_path(str(self.log_path))).launch(self.window, None, None)
@@ -436,7 +487,8 @@ class Launcher:
         self.intro.set_text(get("intro.ready" if built else "intro.drop"))
         self.work_heading.set_text(get("work"))
         self.settings_heading.set_text(get("settings"))
-        self.settings_note.set_text(get("settings.note") + (get("texts.note") if self.project.can_translate else ""))
+        self.settings_note.set_text(get("settings.note") + (get("texts.note") if self.project.can_translate else "") +
+                                    (get("voices.note") if self.project.has_voices else ""))
         self.language_button.set_label(get("language"))
         self.settings_button.set_label(get("settings"))
         self.settings_button.set_visible(not self.show_settings)
@@ -463,6 +515,8 @@ class Launcher:
             built and not self.busy and self.tools is not None and not needed and project.can_rebuild))
         self.patch_button.set_label(get("patch.again" if project.translated else "patch.install"))
         self.patch_button.set_visible(built and project.can_translate and not self.busy and not self.show_settings)
+        self.voices_button.set_label(get("voices.again" if project.has_voices else "voices.install"))
+        self.voices_button.set_visible(built and project.can_change_voices and not self.busy and not self.show_settings)
         self.log_button.set_label(get("openlog"))
         self.log_button.set_visible(self.log_path is not None and not working and not self.show_settings)
         if working:
@@ -479,8 +533,7 @@ class Launcher:
                 get("status.needtools") if needed else get("status.install", project.game)))
 
     def saves(self):
-        spanish = self.settings["texts"] == "es" and self.project.can_translate
-        return self.project.root / ("userdata-es" if spanish else "userdata")
+        return self.project.saves(*self.chosen())
 
 
 def run(project, file, paths):

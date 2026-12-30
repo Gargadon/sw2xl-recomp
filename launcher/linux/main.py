@@ -1,7 +1,8 @@
-"""Usage: launcher.sh [--install] [--spanish] [--play] [--no-window] [ISO, patch or DLC folder ...]
+"""Usage: launcher.sh [--install] [--spanish] [--japanese=GAME] [--play] [--no-window] [ISO, patch or DLC folder ...]
 
 Without arguments it opens the window. --install, --spanish (installs the Spanish
-patch) and --play work in the terminal, also without a graphical toolkit.
+patch), --japanese=GAME (installs the Japanese voices from the folder or ISO of Sengoku
+Musou 2 with Moushouden) and --play work in the terminal, also without a graphical toolkit.
 """
 import locale
 import os
@@ -11,7 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 import texts
-from installer import Installer, Project, missing_tools, plan, play, translate
+from installer import Installer, Project, missing_tools, plan, play, set_voices, translate
 from settings import Settings
 from sources import UserError, explain, inspect
 from texts import get
@@ -69,8 +70,19 @@ def console(project, settings, args):
         translate(project, again=True)
         settings["texts"] = "es"
         print(get("status.patched"))
+    spanish = settings["texts"] == "es" and project.can_translate
+    game = next((a.partition("=")[2] for a in args if a.startswith("--japanese=")), None)
+    if game is not None:
+        if not project.can_change_voices:
+            raise UserError("err.notinstalled")
+        print(get("status.voicing"))
+        if spanish:
+            translate(project)
+        set_voices(project, spanish, True, Path(game).absolute())
+        settings["voices"] = "ja"
+        print(get("status.voiced"))
     if "--play" in args:
-        code, error = play(project, settings.game_options(), settings["texts"] == "es" and project.can_translate)
+        code, error = play(project, settings.game_options(), spanish, settings["voices"] == "ja" and project.has_voices)
         if code:
             sys.exit(get("err.game", error))
 
@@ -87,7 +99,7 @@ def main():
     if language:
         texts.spanish = language == "es"
     try:
-        if {"--install", "--spanish", "--play", "--no-window"} & set(args):
+        if {"--install", "--spanish", "--japanese", "--play", "--no-window"} & {a.partition("=")[0] for a in args}:
             console(project, Settings(file), args)
             return
         try:

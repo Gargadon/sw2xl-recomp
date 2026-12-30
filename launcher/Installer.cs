@@ -103,6 +103,10 @@ namespace Sw2Launcher
                     .Any(d => Directory.GetDirectories(d).Any(p => File.Exists(Path.Combine(p, "SW2XL_US.dll"))));
             }
         }
+        public string VoicesTool { get { return At(@"voices\build_voices.py"); } }
+        public bool CanChangeVoices { get { return File.Exists(VoicesTool) && CanTranslate; } }
+        public bool HasVoices { get { return CanChangeVoices && File.Exists(At(@"voices-ja\ready.json")); } }
+        public string Saves(bool spanish, bool japanese) { return At(spanish ? "userdata-es" : japanese ? "userdata-ja" : "userdata"); }
         public bool Translated { get { return File.Exists(Path.Combine(SpanishData, "translation.stamp")); } }
         public bool CanInstallDlc { get { return File.Exists(At(@"out\build\win-amd64-release\sw2_install_dlc.exe")); } }
     }
@@ -226,8 +230,20 @@ namespace Sw2Launcher
         // Installs or updates the Spanish patch. Only again repeats it when it is up to date.
         public void Translate(Project project, bool again)
         {
+            RunPython(project, Quote(project.TranslationTool) + (again ? "" : " --if-needed"), "err.translation");
+        }
+
+        // Installs the Japanese voices from that game, or prepares the voices chosen before.
+        public void SetVoices(Project project, bool spanish, bool japanese, string game)
+        {
+            RunPython(project, Quote(project.VoicesTool) + " --texts " + (spanish ? "es" : "original") + " --voices " + (japanese ? "ja" : "en") +
+                (game == null ? " --if-needed" : " --from " + Quote(game)), "err.voices");
+        }
+
+        void RunPython(Project project, string arguments, string failure)
+        {
             if (Python == null) throw new UserError("err.nopython");
-            var info = new ProcessStartInfo(Python, "-X utf8 " + Quote(project.TranslationTool) + (again ? "" : " --if-needed"))
+            var info = new ProcessStartInfo(Python, "-X utf8 " + arguments)
             {
                 UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = project.Root,
                 RedirectStandardError = true, RedirectStandardOutput = true, StandardErrorEncoding = Encoding.UTF8
@@ -239,7 +255,7 @@ namespace Sw2Launcher
                 process.BeginOutputReadLine();
                 var error = process.StandardError.ReadToEnd().Trim();
                 process.WaitForExit();
-                if (process.ExitCode != 0) throw new UserError("err.translation", error.Split('\n').Last().Trim());
+                if (process.ExitCode != 0) throw new UserError(failure, error.Split('\n').Last().Trim());
             }
         }
 

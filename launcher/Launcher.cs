@@ -52,6 +52,7 @@ namespace Sw2Launcher
         public static readonly Choice[] Choices =
         {
             new Choice { Key = "texts", Default = "original", Values = new[] { "original", "es" }, Label = v => Texts.Get("texts." + v) },
+            new Choice { Key = "voices", Default = "en", Values = new[] { "en", "ja" }, Label = v => Texts.Get("voices." + v) },
             new Choice { Key = "mode", Default = "window", Values = new[] { "window", "borderless", "exclusive" }, Label = v => Texts.Get("mode." + v) },
             new Choice { Key = "size", Default = "1280x720", Values = new[] { "1280x720", "1600x900", "1920x1080", "2560x1440", "3840x2160" }, Label = v => v.Replace("x", " × ") },
             new Choice { Key = "monitor", Default = "0", Label = v => Texts.Get("monitor.item", int.Parse(v) + 1),
@@ -145,7 +146,7 @@ namespace Sw2Launcher
         CancellationTokenSource work;
         string logPath, message;
         Tools tools;  // Null until they are checked.
-        bool installingTools, showSettings, playing, checking, translating, closing;
+        bool installingTools, showSettings, playing, checking, translating, voicing, closing;
 
         T Find<T>(string name) where T : class { return (T)Window.FindName(name); }
         TextBlock Text(string name) { return Find<TextBlock>(name); }
@@ -156,6 +157,7 @@ namespace Sw2Launcher
             this.project = project;
             settings = new Settings(Path.Combine(project.Root, "launcher.ini"));
             if (project.Translated) Settings.Choices.First(c => c.Key == "texts").Default = "es";
+            if (project.HasVoices) Settings.Choices.First(c => c.Key == "voices").Default = "ja";
             Texts.Spanish = settings["language"] == "" ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" : settings["language"] == "es";
             Window = (Window)XamlReader.Load(Resource("Window.xaml"));
             Find<Image>("Logo").Source = BitmapFrame.Create(Resource("logo.png"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
@@ -185,6 +187,7 @@ namespace Sw2Launcher
             Button("MainButton").Click += (s, e) => MainAction();
             Button("OtherButton").Click += (s, e) => { if (showSettings) { settings.Reset(); BuildSettings(); } else Install(true); };
             Button("PatchButton").Click += (s, e) => InstallPatch();
+            Button("VoicesButton").Click += (s, e) => PickVoices();
             Button("LogButton").Click += (s, e) => { if (logPath != null) Process.Start("notepad.exe", Tools.Quote(logPath)); };
             Button("GetToolsButton").Click += (s, e) => InstallTools();
             Button("CheckButton").Click += async (s, e) => { await CheckTools(); };
@@ -215,8 +218,9 @@ namespace Sw2Launcher
 
         static Stream Resource(string name) { return Assembly.GetExecutingAssembly().GetManifestResourceStream(name); }
 
-        bool Busy { get { return work != null || playing || checking || installingTools || translating; } }
+        bool Busy { get { return work != null || playing || checking || installingTools || translating || voicing; } }
         bool Spanish { get { return settings["texts"] == "es" && project.CanTranslate; } }
+        bool Japanese { get { return settings["voices"] == "ja" && project.HasVoices; } }
         bool HasNewDlc { get { return sources.ContainsKey(SourceKind.Dlc); } }
 
         public async Task Start(string[] paths)
@@ -263,6 +267,44 @@ namespace Sw2Launcher
             }
             catch (Exception error) { message = Explain(error); }
             translating = false;
+            Refresh();
+        }
+
+        // Asks for the Japanese game, as a folder or as an ISO.
+        async void PickVoices()
+        {
+            if (Busy) return;
+            string game = null;
+            var answer = MessageBox.Show(Window, Texts.Get("voices.need") + "\n\n" + Texts.Get("voices.answers"), Texts.Get("voices.install"),
+                MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+            if (answer == MessageBoxResult.Yes)
+            {
+                using (var dialog = new Forms.FolderBrowserDialog { Description = Texts.Get("voices.pick"), ShowNewFolderButton = false })
+                    if (dialog.ShowDialog() == Forms.DialogResult.OK) game = dialog.SelectedPath;
+            }
+            else if (answer == MessageBoxResult.No)
+            {
+                var dialog = new Microsoft.Win32.OpenFileDialog { Title = Texts.Get("voices.pick"), Filter = Texts.Get("filter.iso") };
+                if (dialog.ShowDialog(Window) == true) game = dialog.FileName;
+            }
+            if (game == null) return;
+            bool spanish = Spanish;
+            voicing = true;
+            message = null;
+            Refresh();
+            try
+            {
+                await Task.Run(() =>
+                {
+                    if (spanish) tools.Translate(project, false);
+                    tools.SetVoices(project, spanish, true, game);
+                });
+                settings["voices"] = "ja";
+                BuildSettings();
+                message = Texts.Get("status.voiced");
+            }
+            catch (Exception error) { message = Explain(error); }
+            voicing = false;
             Refresh();
         }
 
@@ -398,16 +440,25 @@ namespace Sw2Launcher
         {
             if (Busy) return;
             var options = settings.GameOptions().ToList();
-            if (Spanish)
+            bool spanish = Spanish, japanese = Japanese;
+            if (spanish || japanese)
             {
-                translating = true;
+                translating = !japanese;
+                voicing = japanese;
                 message = null;
                 Refresh();
-                try { await Task.Run(() => tools.Translate(project, false)); }
+                try
+                {
+                    await Task.Run(() =>
+                    {
+                        if (spanish) tools.Translate(project, false);
+                        if (japanese || File.Exists(project.VoicesTool)) tools.SetVoices(project, spanish, japanese, null);
+                    });
+                }
                 catch (Exception error) { message = Explain(error); }
-                translating = false;
+                translating = voicing = false;
                 if (message != null) { Refresh(); return; }
-                options.Add("--app.user_root=" + project.SpanishData);
+                options.Add("--app.user_root=" + project.Saves(spanish, japanese));
             }
             playing = true;
             message = null;
@@ -472,7 +523,7 @@ namespace Sw2Launcher
             Text("WorkHeading").Text = Texts.Get("work");
             for (int i = 0; i < stepItems.Count; i++) stepItems[i].Title = Texts.Get("step." + steps[i]);
             Text("SettingsHeading").Text = Texts.Get("settings");
-            Text("SettingsNote").Text = Texts.Get("settings.note") + (project.CanTranslate ? Texts.Get("texts.note") : "");
+            Text("SettingsNote").Text = Texts.Get("settings.note") + (project.CanTranslate ? Texts.Get("texts.note") : "") + (project.HasVoices ? Texts.Get("voices.note") : "");
             Button("LanguageButton").Content = Texts.Get("language");
             Button("SettingsButton").Content = Texts.Get("settings");
             Button("SettingsButton").Visibility = When(!showSettings);
@@ -499,12 +550,14 @@ namespace Sw2Launcher
             other.Visibility = When(showSettings || (built && !Busy && tools != null && tools.VisualStudio != null && project.CanRebuild));
             Button("PatchButton").Content = Texts.Get(project.Translated ? "patch.again" : "patch.install");
             Button("PatchButton").Visibility = When(built && !Busy && !showSettings && tools != null && project.CanTranslate);
+            Button("VoicesButton").Content = Texts.Get(project.HasVoices ? "voices.again" : "voices.install");
+            Button("VoicesButton").Visibility = When(built && !Busy && !showSettings && tools != null && project.CanChangeVoices);
             Button("LogButton").Content = Texts.Get("openlog");
             Button("LogButton").Visibility = When(!working && !showSettings && logPath != null);
 
             if (working) return;  // The installer writes its own status.
-            Text("Status").Text = checking ? Texts.Get("checking") : installingTools ? Texts.Get("status.tools") : translating ? Texts.Get("status.translating") : playing ? Texts.Get("status.playing") : showSettings ? "" : message ??
-                (built ? HasNewDlc ? Texts.Get("status.dlc") : Texts.Get("status.ready", Spanish ? project.SpanishData : Path.Combine(project.Root, "userdata"))
+            Text("Status").Text = checking ? Texts.Get("checking") : installingTools ? Texts.Get("status.tools") : voicing ? Texts.Get("status.voicing") : translating ? Texts.Get("status.translating") : playing ? Texts.Get("status.playing") : showSettings ? "" : message ??
+                (built ? HasNewDlc ? Texts.Get("status.dlc") : Texts.Get("status.ready", project.Saves(Spanish, Japanese))
                 : resume ? Texts.Get("status.resume")
                 : missing.Count > 0 ? Texts.Get("status.missing", string.Join(", ", missing.Select(k => cards[k].Title)), 3 - missing.Count)
                 : needed.Count > 0 ? Texts.Get("status.needtools") : Texts.Get("status.install", project.GameDir));
@@ -514,12 +567,13 @@ namespace Sw2Launcher
         {
             var columns = new[] { Find<StackPanel>("ColumnA"), Find<StackPanel>("ColumnB"), Find<StackPanel>("ColumnC") };
             foreach (var column in columns) column.Children.Clear();
-            var places = new[] { new[] { "texts", "mode", "size", "monitor" }, new[] { "scale", "aa", "aniso" }, new[] { "api", "pad", "vsync", "keyboard", "mute" } };
+            var places = new[] { new[] { "texts", "voices", "mode", "size" }, new[] { "monitor", "scale", "aa", "aniso" }, new[] { "api", "pad", "vsync", "keyboard", "mute" } };
             for (int i = 0; i < places.Length; i++)
                 foreach (var key in places[i])
                 {
                     var choice = Settings.Choices.First(c => c.Key == key);
                     if (key == "texts" && !File.Exists(project.TranslationTool)) continue;
+                    if (key == "voices" && !project.HasVoices) continue;
                     if (choice.Label == null)
                     {
                         var check = new CheckBox { Content = Texts.Get(key), IsChecked = settings[key] == "true" };

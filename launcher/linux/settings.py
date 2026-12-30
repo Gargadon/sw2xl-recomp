@@ -3,6 +3,7 @@ from texts import get
 
 CHOICES = {                                     # key: (default, values, name of each value)
     "texts": ("original", ("original", "es"), lambda v: get("texts." + v)),
+    "voices": ("en", ("en", "ja"), lambda v: get("voices." + v)),
     "mode": ("window", ("window", "borderless", "exclusive"), lambda v: get("mode." + v)),
     "size": ("1280x720", ("1280x720", "1600x900", "1920x1080", "2560x1440", "3840x2160"), lambda v: v.replace("x", " × ")),
     "monitor": ("0", ("0",), lambda v: get("monitor.item", int(v) + 1)),
@@ -13,7 +14,7 @@ CHOICES = {                                     # key: (default, values, name of
     "keyboard": ("true", ("true", "false"), None),
     "mute": ("false", ("true", "false"), None),
 }
-COLUMNS = (("texts", "mode", "size", "monitor"), ("scale", "aa", "aniso"), ("vsync", "keyboard", "mute"))
+COLUMNS = (("texts", "voices", "mode", "size"), ("monitor", "scale", "aa", "aniso"), ("vsync", "keyboard", "mute"))
 
 
 class Settings:
@@ -28,6 +29,8 @@ class Settings:
         # The stamp says that the Spanish patch is installed.
         patched = (file.parent / "userdata-es/translation.stamp").is_file()
         self.choices["texts"] = "es" if patched else "original", values, label
+        _, values, label = CHOICES["voices"]
+        self.choices["voices"] = "ja" if (file.parent / "voices-ja/ready.json").is_file() else "en", values, label
         if file.is_file():
             for line in file.read_text("utf-8-sig").splitlines():
                 key, equal, value = line.partition("=")

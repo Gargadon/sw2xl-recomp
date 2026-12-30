@@ -40,6 +40,10 @@ Las secciones siguientes explican el mismo proceso a mano.
 
 Con el juego instalado, pulsa **Instalar parche a Español** en el launcher. Parchea tu propia copia, en una carpeta aparte y con partidas aparte. Consulta [translation/README.md](translation/README.md).
 
+### Voces en japonés
+
+Pulsa **Instalar voces en japonés** en el launcher y elige la carpeta o el ISO de *Sengoku Musou 2 with Moushouden* (Japón, Xbox 360). Cambia las voces, los sonidos de batalla y las cinemáticas, con los textos en inglés o en español. Consulta [voices/README.md](voices/README.md).
+
 ### Requisitos
 
 - Código fuente de ReXGlue SDK 0.15.0 para Windows AMD64 o Linux AMD64.
@@ -234,6 +238,10 @@ The following sections explain the same process by hand.
 ### Spanish translation
 
 With the game installed, press **Install Spanish patch** in the launcher. It patches your own copy, in a separate folder with separate saved games. See [translation/README.md](translation/README.md) (in Spanish).
+
+### Japanese voices
+
+Press **Install Japanese voices** in the launcher and choose the folder or ISO of *Sengoku Musou 2 with Moushouden* (Japan, Xbox 360). It changes the voices, battle sounds and movies, with English or Spanish texts. See [voices/README.md](voices/README.md) (in Spanish).
 
 ### Requirements
 
